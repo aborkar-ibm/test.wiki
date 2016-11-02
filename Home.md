@@ -1,91 +1,61 @@
-# Building Beats
+# Building pm2 v2.0.18
 
-Beats 5.0.0 can be built and tested on Linux on z Systems for RHEL 7.2 by following these instructions.
+
+The instructions provided below specify the steps to build pm2 v2.0.18 on Linux on the IBM z Systems for RHEL 7.1/7.2.
 
 _**General Notes:**_  
-
 i) _When following the steps below please use a standard permission user unless otherwise specified._
 
-ii) _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
+#### Section 1: Install the Dependencies
 
+* RHEL 7.1/7.2
 
-### Prerequisites (RHEL 7.2)
- 
-* Go 1.7.1
-       -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7).
+            sudo yum install -y wget
 
-* Docker >=1.10.0
-       -- Instructions for building Docker can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html).
+* Install Nodejs 
 
-* Python >=2.7.9
-      -- Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
+	Download the IBM Node.js SDK for Linux on System z 64-bit binary from [here](https://developer.ibm.com/node/sdk/#v12) and use the command below to install Node.js
+		
+			chmod +x ibm-1.2.0.15-node-v0.12.16-linux-s390x.bin
+			./ibm-1.2.0.15-node-v0.12.16-linux-s390x.bin
+	
+	_**Note:** Nodejs requires java ibm jdk to be installed_ 
 
-* Docker-Compose >= 1.7.0
-      -- Instructions for building Docker-Compose can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Docker-Compose).
- 
+	Follow screen instruction to install `Node.js` to a folder (for example, `IBM_NODE_HOME`) and set PATH
+	
+			export PATH=$PATH:<IBM_NODE_HOME>/ibm/node/bin
 
- 
-### Step 1 : Install the Dependencies 
-* RHEL 7.2
+		
+#### Section 2: Installing pm2
+            
+1. Install pm2
 
-    ```
-     sudo yum install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x  python-setuptools
-    ```
-   * Install virtualenv for Python
-   ``` 
-       sudo easy_install pip
-       sudo pip install virtualenv 
-   ````    
-    
+        npm install pm2@2.0.18 -g     
 
-### Step 2 : Build and Install Beats 
-```
-export GOPATH=$HOME
-mkdir -p $GOPATH/src/github.com/elastic
-cd $GOPATH/src/github.com/elastic
-git clone https://github.com/elastic/beats.git
-cd beats
-git checkout v5.0.0
-```
-Currently there are 5 Beats: filebeat, packetbeat, metricbeat, winlogbeat, libbeat.
-Compile and generate configuration files for a particular Beat by using the commands as shown below. 
+2. Verification 
 
-* For Packetbeat:
-```
-cd $GOPATH/src/github.com/elastic/beats/packetbeat
-make
-make update
-```
-
-* For Winlogbeat:
-```
-cd $GOPATH/src/github.com/elastic/beats/winlogbeat
-make
-make update
-```
-
-* For Filebeat:
-```
-cd $GOPATH/src/github.com/elastic/beats/filebeat
-make
-make update
-```
-
-* For Metricbeat:
-```
-cd $GOPATH/src/github.com/elastic/beats/metricbeat
-make
-make update
-```
-
-* For Libbeat:
-```
-cd $GOPATH/src/github.com/elastic/beats/libbeat
-make
-make update
-```
-
-
-###Reference:
-https://github.com/elastic/beats/blob/v5.0.0/CONTRIBUTING.md
+    1. Create a file `app.js`
+	    ```
+        var http = require('http');
+        var server = http.createServer(function (request, response) {
+          response.writeHead(200, {"Content-Type": "text/plain"});
+          response.end("Welcome to pm2\n");
+        });
+        server.listen(80);
+         console.log("Server running at http://127.0.0.1:80/");
+       ``` 
+       
+    2. Run the application 
+      
+		    pm2 start app.js
+      
+		_**Note:** The application server will be started and serving at `http://127.0.0.1:80/`_
+	3. Monitor the application
+      
+			  pm2 monit
+      
+### References:
+ http://pm2.keymetrics.io/			
+			
+   

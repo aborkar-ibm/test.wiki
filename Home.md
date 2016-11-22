@@ -1,109 +1,123 @@
-# Building Beats
+# Building SaltStack [v2016.3.3]
 
-Beats 5.0.0 can be built and tested on Linux on z Systems for RHEL 7.2 , SLES 12-SP1 and Ubuntu 16.04 by following these instructions.
+The following build instructions have been tested with SaltStack v2016.3.3 on RHEL 6.8/7.1/7.2, SLES 11-SP3/12/12-SP1 and Ubuntu 16.04/16.10 on IBM z Systems.
 
-_**General Notes:**_  
+_**General notes:**_ 
 
-* _When following the steps below please use a standard permission user unless otherwise specified._
-
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
-
+* When following the steps below please use a standard permission user unless otherwise specified.  
+* A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it.
 
 ### Prerequisites 
- 
-* Go 1.7.1 (RHEL 7.2 , SLES 12-SP1 and Ubuntu 16.04)
-       -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7).
 
-* Docker >=1.10.0 (RHEL 7.2 , SLES 12-SP1 ) 
-       -- Instructions for building Docker can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html).
+* RHEL 6.8/ SLES 11-SP3
 
-* Python >=2.7.9 (RHEL 7.2 , SLES 12-SP1) 
-      -- Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
+    * Python >=2.7.X
+      -- Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x)
 
-* Docker-Compose >= 1.7.0  (RHEL 7.2 , SLES 12-SP1 and Ubuntu 16.04)
-      -- Instructions for building Docker-Compose can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Docker-Compose).
- 
+    * Configure pip2.7 as pip:
+      ```
+      wget --no-check-certificate https://bootstrap.pypa.io/ez_setup.py  
+      sudo /usr/local/bin/python2.7 ez_setup.py   
+      sudo /usr/local/bin/easy_install-2.7 pip 
+      ```
 
-### Step 1 : Install the Dependencies 
+### Step 1 : Install the Dependencies
 
-* RHEL 7.2 
+* RHEL 6.8/7.1/7.2
+        
+		sudo yum install git wget tar python-virtualenv.noarch make which svn bzip2 unzip gcc gcc-c++ python-devel make autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl libtool libbz2-devel
 
-    ```
-    sudo yum install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x  python-setuptools
-    ```
-   * Install virtualenv for Python
-   ``` 
-   sudo easy_install pip
-   sudo pip install virtualenv 
-   ````  
+     * Install ```pip``` using below command (Only for RHEL 7.1/7.2)
+
+           `sudo easy_install pip`
+
+     * Few packages that are missing from distribution repo can be installed using pip
+
+             sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
+
+* SLES 11-SP3
+
+		sudo zypper install git tar bzip2 unzip python-devel make autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml gcc-c++ libbz2-devel
+
+     * Few packages that are missing from distribution repo can be installed using pip
+
+             sudo pip install 'cryptography==1.4'
+             sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
+
+* SLES 12/12-SP1
+
+		sudo zypper install git tar bzip2 unzip python-devel make autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml gcc-c++ libbz2-devel
+
+     * Install ```pip``` using below command
+
+           `sudo easy_install pip`
+
+     * Few packages that are missing from distribution repo can be installed using pip
+
+             sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
+
+
+* Ubuntu 16.04/16.10
+
+		sudo apt-get install git wget tar make bzip2 unzip gcc python python-dev python-setuptools python-lxml python-ldap libxslt1-dev libffi-dev openssl libtool g++ libssl-dev 
+
+    * Install ```pip``` using below command
+
+           `sudo easy_install pip`
+
+    * Few packages that are missing from distribution repo can be installed using pip
+
+             sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado 
+
+           
+### Step 2 : Clone the repository and Install SaltStack
+
+       cd /<source_root>/
+       git clone https://github.com/saltstack/salt
+       cd salt        
+       git checkout v2016.3.3
+       cd ..
+       sudo pip install -e ./salt  
+       USE_SETUPTOOLS=1 sudo easy_install salt
+
+### Step 3 : Configure SaltStack to run self-contained version
+
+       mkdir -p /<source_root>/etc/salt/
+       cd /<source_root>/
+       cp ./salt/conf/master ./salt/conf/minion /<source_root>/etc/salt/
+       cd /<source_root>/etc/salt/ 
+
+   * Edit master Conf File  
+      * Uncomment `user: root` value
+      * Uncomment and change the `root_dir: /` value to point to `root_dir: /<source_root>/`
+      * Change the publish_port and ret_port values if required
+
+   * Edit minion Conf File  
+      * Uncomment `user: root` value
+      * Uncomment and change the `root_dir: /` value to point to `root_dir: /<source_root>/`
+      * Uncomment and change the master: salt value to point at localhost
+      * If the ret_port value in the master config file is changed than, set the same value to master_port value in the minion config file
+
+   * Start the master and minion, accept the minion's key, and verify your local Salt installation is working
+
+        cd /<source_root>/
+        sudo salt-master -c ./etc/salt -d 
+        sudo salt-minion -c ./etc/salt -d 
+        sudo salt-key -c ./etc/salt -L 
+        sudo salt-key -c ./etc/salt -A 
+        sudo salt -c ./etc/salt '*' test.ping  
+      
+### Step 4 : Unit and Integration tests (optional)
+    
+       cd /<source_root>/salt
+       sudo pip install git+https://github.com/saltstack/salt-testing.git#egg=SaltTesting
+       sudo pip install -r requirements/dev_python27.txt (Only for RHEL6 and SLES11)
+       sudo ./setup.py test
+
+_**Note:** Test failures seen in the following modules can be ignore as these are not related to Linux on z system:_ 
+           _Module Tests, State Tests, Shell Tests, NetAPI Tests, Salt Unit Test_
   
-* SLES 12-SP1
+### References: 
 
-    ```
-    sudo zypper install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x  python-setuptools
-    ```
-   * Install virtualenv for Python
-   ``` 
-   sudo easy_install pip
-   sudo pip install virtualenv 
-   ````    
-
-* Ubuntu 16.04 
-
-    ```
-    sudo apt-get update
-    sudo apt-get install -y git make wget tar gcc docker python python-setuptools libcap-dev
-    ```
-   * Install virtualenv for Python
-   ``` 
-   sudo easy_install pip
-   sudo pip install virtualenv 
-   ```` 
-
-### Step 2 : Build and Install Beats 
-  ```
-    export GOPATH=$HOME
-    mkdir -p $GOPATH/src/github.com/elastic
-    cd $GOPATH/src/github.com/elastic
-    git clone https://github.com/elastic/beats.git
-    cd beats
-    git checkout v5.0.0
-  ```
-
-### Step 3 : Compile, test and generate configuration files for Beats
-Currently there are 4 Beats: filebeat, packetbeat, metricbeat and libbeat.
-To compile, test and generate configuration files for a particular Beat use the commands as shown below.
-
-  ```
-    cd $GOPATH/src/github.com/elastic/beats/<beat_name>
-    make
-    make unit-tests
-    make system-tests
-    make integration-tests
-    make update
-  ```
-
-For example, for Packetbeat:
-   ```
-   cd $GOPATH/src/github.com/elastic/beats/packetbeat
-   make
-   make unit-tests
-   make system-tests
-   make integration-tests
-   make update
-   ```
-
-### Step 4 : To start individual Beats
-To run a Beat use the command as shown below. 
-  ```
-  cd $GOPATH/src/github.com/elastic/beats/<beat_name>
-  sudo ./<beat_name> -e -c <beat_name>.yml -d "publish" 
-  ```
-For example, for Packetbeat:
-  ```
-  cd $GOPATH/src/github.com/elastic/beats/packetbeat
-  sudo ./packetbeat -e -c packetbeat.yml -d "publish"
-  ```
-  
-###Reference:
-https://github.com/elastic/beats/blob/v5.0.0/CONTRIBUTING.md
+https://docs.saltstack.com/en/latest/topics/development/hacking.html   
+https://docs.saltstack.com/en/latest/topics/installation/index.html

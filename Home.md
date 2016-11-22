@@ -1,6 +1,6 @@
 # Building SaltStack
 
-The following build instructions have been tested with SaltStack v2016.3.3 on RHEL 6.8/7.1/7.2, SLES 11-SP3/12/12-SP1 and Ubuntu 16.04/16.10 on IBM z Systems.
+The following build instructions have been tested with SaltStack v2016.3.3 on RHEL 6.8, RHEL 7.1/7.2, SLES 11-SP3, SLES 12/12-SP1 and Ubuntu 16.04/16.10 on IBM z Systems.
 
 _**General notes:**_ 
 
@@ -9,7 +9,7 @@ _**General notes:**_
 
 ### Prerequisites 
 
-* RHEL 6.8/ SLES 11-SP3
+* RHEL 6.8/SLES 11-SP3
 
     * Python >=2.7.X
       -- Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x)
@@ -23,7 +23,7 @@ _**General notes:**_
 
 ### Step 1 : Install the Dependencies
 
-* RHEL 6.8/7.1/7.2
+* RHEL 6.8, RHEL 7.1/7.2
         
 		sudo yum install git wget tar python-virtualenv.noarch make which svn bzip2 unzip gcc gcc-c++ python-devel make autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl libtool libbz2-devel
 

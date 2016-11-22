@@ -1,4 +1,4 @@
-# Building SaltStack [v2016.3.3]
+# Building SaltStack
 
 The following build instructions have been tested with SaltStack v2016.3.3 on RHEL 6.8/7.1/7.2, SLES 11-SP3/12/12-SP1 and Ubuntu 16.04/16.10 on IBM z Systems.
 

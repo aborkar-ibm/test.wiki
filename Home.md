@@ -115,7 +115,7 @@ _**General notes:**_
        sudo pip install -r requirements/dev_python27.txt (Only for RHEL6 and SLES11)
        sudo ./setup.py test
 
-_**Note:** Test failures seen in the following modules can be ignore as these are not related to Linux on z system:_ 
+_**Note:** Test failures seen in the following modules can be ignore as these are not related to Linux on z Systems:_ 
            _Module Tests, State Tests, Shell Tests, NetAPI Tests, Salt Unit Test_
   
 ### References: 

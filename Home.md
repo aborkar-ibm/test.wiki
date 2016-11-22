@@ -34,7 +34,7 @@ _**General notes:**_
 
      * Few packages that are missing from distribution repo can be installed using pip
 
-             sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
+            `sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado`
 
 * SLES 11-SP3
 
@@ -42,8 +42,8 @@ _**General notes:**_
 
      * Few packages that are missing from distribution repo can be installed using pip
 
-             sudo pip install 'cryptography==1.4'
-             sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
+            `sudo pip install 'cryptography==1.4'`
+            `sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado`
 
 * SLES 12/12-SP1
 
@@ -55,7 +55,7 @@ _**General notes:**_
 
      * Few packages that are missing from distribution repo can be installed using pip
 
-             sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
+            `sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado`
 
 
 * Ubuntu 16.04/16.10
@@ -68,7 +68,7 @@ _**General notes:**_
 
     * Few packages that are missing from distribution repo can be installed using pip
 
-             sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado 
+            `sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado`
 
            
 ### Step 2 : Clone the repository and Install SaltStack

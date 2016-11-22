@@ -11,8 +11,9 @@ _**General notes:**_
 
 * RHEL 6.8/SLES 11-SP3
 
-    * Python >=2.7.X
-      -- Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x)
+    * Python >= 2.7.x
+      
+	  Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x)
 
     * Configure pip2.7 as pip:
       ```

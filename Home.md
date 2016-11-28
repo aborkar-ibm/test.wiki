@@ -1,148 +1,88 @@
-# Building SaltStack
+#Setting up Exec healthz server
 
-Below versions of SaltStack(Salt) are available in respective distributions at the time of this recipe creation:  
+The Exec healthz server is a sidecar container meant to serve as a liveness-exec-over-http bridge. It isolates pods from the idiosyncrasies of container runtime exec implementations. 
 
-* Ubuntu 16.04 has  2015.8.8  
-* Ubuntu 16.10 has  2016.3.1
+The instructions provided below specify the steps to build Exec healthz server version 0.7.0 on IBM z Systems for RHEL 7.2/7.3, SLES 12-SP1/12-SP2 and Ubuntu 16.04/16.10
 
-The instructions provided below specify the steps to build SaltStack v2016.3.3 on IBM z Systems for RHEL 6.8, RHEL 7.1/7.2, SLES 11-SP3, SLES 12/12-SP1 and Ubuntu 16.04/16.10.
+### Prerequisites
+  * Go (RHEL 7.2/7.3 & SLES 12-SP1/12-SP2)
+  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7)
+  
+  * Docker (RHEL 7.2/7.3)
+     -- Instructions for building docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html)
 
-_**General notes:**_ 
+_**General Notes:**_  
+* _When following the steps below please use a standard permission user with sudo access unless otherwise specified_
 
-* When following the steps below please use a standard permission user unless otherwise specified.  
-* A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it.
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it_
 
-### Prerequisites 
+# Setting up Exec healthz server
 
-* RHEL 6.8/SLES 11-SP3
+###  Step 1: Install the Dependencies
 
-    * Python >= 2.7.x
-      
-	  Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x)
+* RHEL 7.2/7.3
 
-    * Configure pip2.7 as pip:
-      ```
-      wget --no-check-certificate https://bootstrap.pypa.io/ez_setup.py  
-      sudo /usr/local/bin/python2.7 ez_setup.py   
-      sudo /usr/local/bin/easy_install-2.7 pip 
-      ```
+        sudo yum install wget gcc tar git make
 
-### Step 1: Install the dependencies
+* SLES 12-SP1/12-SP2
 
-* RHEL 6.8, RHEL 7.1/7.2
-        
-		sudo yum install git wget tar python-virtualenv.noarch make which svn bzip2 unzip gcc gcc-c++ python-devel make autoconf net-tools ssh python-setuptools python-lxml python-ldap sqlite-devel openldap-devel libxslt-devel openssl-devel libffi-devel openssl libtool libbz2-devel
-
-     * Install ```pip``` using below command (Only for RHEL 7.1/7.2)
-
-           `sudo easy_install pip`
-
-     * Few packages that are missing from distribution repo can be installed using pip
-
-            sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
-
-* SLES 11-SP3
-
-		sudo zypper install git tar bzip2 unzip python-devel make autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml gcc-c++ libbz2-devel
-
-     * Few packages that are missing from distribution repo can be installed using pip
-
-            sudo pip install 'cryptography==1.4'
-            sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
-
-* SLES 12/12-SP1
-
-            sudo zypper install git tar bzip2 unzip python-devel make autoconf net-tools wget python-setuptools python-lxml python-ldap libxslt-devel gcc openssl libopenssl-devel libffi-devel python-xml gcc-c++ libbz2-devel
-
-     * Install ```pip``` using below command
-
-           `sudo easy_install pip`
-
-     * Few packages that are missing from distribution repo can be installed using pip 
-
-            sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado
-
+        sudo zypper install wget gcc tar git make docker
 
 * Ubuntu 16.04/16.10
 
-		sudo apt-get install git wget tar make bzip2 unzip gcc python python-dev python-setuptools python-lxml python-ldap libxslt1-dev libffi-dev openssl libtool g++ libssl-dev 
+        sudo apt-get install wget gcc tar git make docker golang
 
-    * Install ```pip``` using below command
-    ```
-        sudo easy_install pip
-    ```
-
-    * Few packages that are missing from distribution repo can be installed using pip 
-
-    ```
-        sudo pip install paramiko httplib2 passlib nose mock mercurial six patch django call coverage==3.7.1 coveralls funcsigs pyzmq PyYAML pycrypto msgpack-python jinja2 psutil futures tornado`
-    ```
-           
-### Step 2: Clone the repository and install SaltStack 
+### Step 2: Download contrib source code
 
         cd /<source_root>/
-        git clone https://github.com/saltstack/salt
-        cd salt        
-        git checkout v2016.3.3
-        cd ..
-        sudo pip install -e ./salt  
-        USE_SETUPTOOLS=1 sudo easy_install salt
-  
+        git clone https://github.com/linux-on-ibm-z/contrib.git
+        cd contrib
+        git checkout 0.7.0-s390x
 
-### Step 3: Configure SaltStack to run self-contained version 
+### Step 3: Test Health Server setup(Optional)
 
-  
-        mkdir -p /<source_root>/etc/salt/
-        cd /<source_root>/
-        cp ./salt/conf/master ./salt/conf/minion /<source_root>/etc/salt/
-        cd /<source_root>/etc/salt/ 
-  
-   * Edit config file `master` as shown below 
+   _**Note:** Build golang image for s390x with below content(based on dockerfile from [official site](https://github.com/docker-library/golang/blob/4fd5df86eea53623b1009b3621b40a97f9f359e5/1.7/Dockerfile))_
 
-    ```diff
-    -	    #user: root
-    +	    user: root
-    -	    #root_dir: /
-    +	    root_dir: /<src_root>/
+        FROM s390x/ubuntu:16.04
 
-    ```
-    _**Note**_:  Change the publish_port and ret_port values if required  
+        # gcc for cgo
+        RUN apt-get update && apt-get install -y --no-install-recommends \
+                        wget \
+                        g++ \
+                        gcc \
+                        libc6-dev \
+                        make \
+                        pkg-config \
+                && rm -rf /var/lib/apt/lists/*
 
-   * Edit config file `minion` as shown below  
+        ENV GOLANG_VERSION 1.7.3
+        ENV GOLANG_DOWNLOAD_URL https://golang.org/dl/go$GOLANG_VERSION.linux-s390x.tar.gz
 
-    ```diff
-    -	    #master: salt
-    +	    master: localhost
-    -	    #user: root
-    +	    user: root
-    -	    #root_dir: /
-    +	    root_dir: /<src_root>/
+        RUN wget "$GOLANG_DOWNLOAD_URL" --no-check-certificate \
+                && mv go$GOLANG_VERSION.linux-s390x.tar.gz golang.tar.gz \
+                && tar -C /usr/local -xzf golang.tar.gz \
+                && rm golang.tar.gz
 
-    ```
-      _**Note**_: If the ret_port value in the master config file is changed than, set the same value to master_port value in the minion config file
+        ENV GOPATH /go
+        ENV PATH $GOPATH/bin:/usr/local/go/bin:$PATH
 
-   * Start the master and minion, accept the minion's key, and verify your local Salt installation is working 
+        RUN mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 777 "$GOPATH"
+        WORKDIR $GOPATH
 
-  
-        cd /<source_root>/
-        sudo salt-master -c ./etc/salt -d 
-        sudo salt-minion -c ./etc/salt -d 
-        sudo salt-key -c ./etc/salt -L 
-        sudo salt-key -c ./etc/salt -A 
-        sudo salt -c ./etc/salt '*' test.ping  
-  
-      
-### Step 4: Unit and integration tests (optional)
-    
-        cd /<source_root>/salt
-        sudo pip install git+https://github.com/saltstack/salt-testing.git#egg=SaltTesting
-        sudo pip install -r requirements/dev_python27.txt (Only for RHEL6 and SLES11)
-        sudo ./setup.py test
+        COPY go-wrapper /usr/local/bin/
 
-_**Note:** Test failures seen in the following modules can be ignore as these are not related to IBM z Systems:_ 
-           _Module Tests, State Tests, Shell Tests, NetAPI Tests, Salt Unit Test_
-  
-### References: 
+  Command to build golang image
 
-https://docs.saltstack.com/en/latest/topics/development/hacking.html   
-https://docs.saltstack.com/en/latest/topics/installation/index.html
+        docker build -t golang:1.7 .
+
+_**Note:**_
+
+  _* go-wrapper can be found at https://github.com/docker-library/golang, please checkout go-wrapper in the same folder as dockerfile_
+
+  _* Use ARCH=s390x as command line argument while making docker containers_
+
+Refer [here](https://github.com/linux-on-ibm-z/contrib/tree/0.7.0-s390x/exec-healthz) for trying out various examples
+
+### References:
+* https://hub.docker.com/r/brunswickheads/kubernetes-s390x/
+* http://kubernetes.io/

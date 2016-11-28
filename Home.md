@@ -1,74 +1,137 @@
-# Building Heapster
+# Building kube-dns 
 
-The instructions provided below specify the steps to build Heapster 1.1.0 on IBM z Systems for RHEL 7.2/7.3, SLES 12-SP1/12-SP2 and Ubuntu 16.04/16.10
 
-### Prerequisites
-  * Go (RHEL 7.2/7.3 & SLES 12-SP1/12-SP2)
+The instructions provided below specify the steps to build kube-dns 1.6 on IBM z Systems for RHEL 7.2/7.3,SLES 12-SP1/12-SP2 and Ubuntu 16.04/16.10
+
+### Prerequisites:
+  * Go (For RHEL 7.2/7.3 and SLES 12-SP1/12-SP2)
   -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified_
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it_
+* _A directory /\<source_root\>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
-#### Step 1: Install the Dependencies
+###  Step 1: Install the dependencies
+   
+   * RHEL 7.2/7.3
 
-* RHEL 7.2/7.3
+        sudo yum install -y git gcc-c++ which iptables make
 
-        sudo yum install -y git make wget gcc tar
+    Install docker by following instruction [here](https://www.ibm.com/developerworks/linux/linux390/docker.html)
 
-* SLES 12-SP1/12-SP2
+   * SLES 12-SP1/12-SP2
 
-        sudo zypper install -y git make wget gcc tar
-		
-* Ubuntu 16.04/16.10
-		
-		sudo apt-get install -y golang git make tar
-		
-#### Step 2: Build and install Heapster
+        sudo zypper install -y git gcc-c++ which iptables make docker
 
- * Setup Environment variable and source folder to build the package
+   * Ubuntu 16.04/16.10
 
-        export GOPATH=/<source_root>/
-        export PATH=$GOPATH/bin:$PATH
-        mkdir -p /<source_root>/src/k8s.io/     
+        sudo apt-get install -y git make iptables gcc wget tar flex subversion binutils-dev bzip2 build-essential vim golang-go docker
 
- * Download Heapster source code
+###  Step 2: Set environment variables
 
-        cd /<source_root>/src/k8s.io/
-        git clone https://github.com/linux-on-ibm-z/heapster.git
-        cd heapster
-        git checkout v1.1.0-s390x
+	export GOPATH=/<source_root>/kubernetes
+    export PATH=$PATH:$GOPATH/bin:$GOPATH/_output/local/go/bin
 
-* Checkout the dependency `boltdb/bolt v1.3.0` otherwise build will fail with `undefined: maxMapSize & invalid array bound maxMapSize`
+###  Step 3: Download the source code and replace sys package
 
-        rm -rf /<source_root>/src/k8s.io/heapster/vendor/github.com/boltdb/bolt
-        cd /<source_root>/src/k8s.io/heapster/vendor/github.com/boltdb/
-        git clone https://github.com/boltdb/bolt.git
-        cd bolt
-        git checkout v1.3.0
+	cd /<source_root>/
+	git clone https://github.com/linux-on-ibm-z/kubernetes.git
+    cd kubernetes
+    git checkout v1.4.0-s390x
+    go get -u github.com/jteeuwen/go-bindata/go-bindata
+    cd vendor/golang.org/x 
+    mv sys sys.bak 
+    git clone https://github.com/linux-on-ibm-z/sys.git         
 
-* Build Heapster
+###  Step 4: Edit Makefile in Kubernetes `/<source_root>/kubernetes/Makefile`
+ 
 
-        cd /<source_root>/src/k8s.io/heapster
-        make ARCH=s390x
+  ```diff
 
-* Run test cases(Optional)
-        
-        cd /<source_root>/src/k8s.io/heapster
-        make test-unit test-unit-cov ARCH=s390x
+@@ -39,7 +39,7 @@ MAKEFLAGS += --no-builtin-rules
+#   Constants used throughout.
+    .EXPORT_ALL_VARIABLES:
+    OUT_DIR ?= _output
+-   BIN_DIR := $(OUT_DIR)/bin
++   BIN_DIR := $(OUT_DIR)/local/go/bin
+    PRJ_SRC_PATH := k8s.io/kubernetes
+    GENERATED_FILE_PREFIX := zz_generated.
+ 
+  ```
+   
+###  Step 5: Build Kubernetes
 
-_**Note:** Test case "TestMonascaUnhealthy", failure is observed, change the URL as below for test case to pass._
-      
-  Edit file `/<source_root>/src/k8s.io/heapster/metrics/sinks/monasca/monasca_client_test.go`
+    cd /<source_root>/kubernetes
+	make ARCH=s390x
+
+###  Step 6: Edit `/<source_root>/kubernetes/build/kube-dns/Makefile`
 
 ```diff
-@@ -104,7 +104,7 @@
-func TestMonascaUnhealthy(t *testing.T) {
-    // setup
-    ksClientMock := new(keystoneClientMock)
--   monURL, _ := url.Parse("http://unexisting.monasca.com")
-+   monURL, _ := url.Parse("http://127.0.0.1:9")
-    sut := &ClientImpl{ksClient: ksClientMock, monascaURL: monURL}
-    ksClientMock.On("GetToken").Return(testToken, nil).Once()
+@@ -49,7 +49,7 @@ all: container
+ 
+ container:
+ 	# Copy the content in this dir to the temp dir
+-	cp $(KUBE_ROOT)/_output/dockerized/bin/$(PLATFORM)/$(ARCH)/kube-dns $(TEMP_DIR)
++	cp /<source_root>/kubernetes/_output/local/go/bin/kube-dns $(TEMP_DIR)
+ 	cp $(KUBE_ROOT)/build/kube-dns/Dockerfile $(TEMP_DIR)
+ 
+ 	# Replace BASEIMAGE with the real base image
+
 ```
+###  Step 7: Build kube-dns image
+
+	cd /<source_root>/kubernetes/build/kube-dns 
+    make ARCH=s390x
+
+### Step 8: Test the kube-dns image (Optional)
+
+####Run kube-dns in Kubernetes pod
+
+* Build Kubernetes using steps mentioned  [here] (https://github.com/linux-on-ibm-z/docs/wiki/Building-Kubernetes) till step 4(Build Kubernetes).
+
+* Follow steps mentioned [here] (https://github.com/linux-on-ibm-z/docs/wiki/Building-Kubernetes) from Running Kubernetes on a single host machine section to start the cluster.
+
+* Create file busybox.yaml with the following contents
+
+         apiVersion: v1
+         kind: Pod
+         metadata:
+           name: busybox
+           namespace: default
+         spec:
+           containers:
+           - image: s390x/busybox
+             command:
+               - sleep
+               - "3600"
+             imagePullPolicy: IfNotPresent
+             name: busybox
+           restartPolicy: Always
+    
+  _**NOTE:** kubectl binary and busybox.yaml should be in the same folder_
+
+* Create pod using the below command
+
+        kubectl create -f busybox.yaml
+
+* Wait for this pod to go into the running state
+
+       You can get pods status using the below command
+
+         kubectl get pods busybox
+
+       You should see:
+
+         NAME      READY     STATUS    RESTARTS   AGE
+         busybox   1/1       Running   0          <some-time>
+
+* Validate DNS works
+
+       Once that pod is running, excute `kubectl get services kubernetes`. The below output is seen:
+
+          NAME         CLUSTER-IP   EXTERNAL-IP   PORT(S)   AGE
+          kubernetes   10.0.0.1     <none>        443/TCP   29m
+
+### References:
+http://kubernetes.io/docs/admin/dns/

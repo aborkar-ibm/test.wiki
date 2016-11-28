@@ -39,7 +39,7 @@ _**General Notes:**_
 
 ### Step 3: Test Health Server setup(Optional)
 
-   _**Note:** Build golang image for s390x with below content(based on dockerfile from [official site](https://github.com/docker-library/golang/blob/4fd5df86eea53623b1009b3621b40a97f9f359e5/1.7/Dockerfile))_
+   _**Note:** Build golang image for s390x with below content(based on dockerfile from [here](https://github.com/docker-library/golang/blob/4fd5df86eea53623b1009b3621b40a97f9f359e5/1.7/Dockerfile))_
 
         FROM s390x/ubuntu:16.04
 

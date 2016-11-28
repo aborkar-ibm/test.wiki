@@ -1,8 +1,6 @@
-#Setting up Exec healthz server
+#Setting up exechealthz
 
-The Exec healthz server is a sidecar container meant to serve as a liveness-exec-over-http bridge. It isolates pods from the idiosyncrasies of container runtime exec implementations. 
-
-The instructions provided below specify the steps to build Exec healthz server version 0.7.0 on IBM z Systems for RHEL 7.2/7.3, SLES 12-SP1/12-SP2 and Ubuntu 16.04/16.10
+The instructions provided below specify the steps to build exechealthz version 0.7.0 on IBM z Systems for RHEL 7.2/7.3, SLES 12-SP1/12-SP2 and Ubuntu 16.04/16.10
 
 ### Prerequisites
   * Go (RHEL 7.2/7.3 & SLES 12-SP1/12-SP2)
@@ -16,7 +14,7 @@ _**General Notes:**_
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it_
 
-# Setting up Exec healthz server
+# Setting up exechealthz
 
 ###  Step 1: Install the Dependencies
 

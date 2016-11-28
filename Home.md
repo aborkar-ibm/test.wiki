@@ -49,6 +49,3 @@ _When following the steps below please use a standard permission user unless oth
 
 
    _**Note**: Test case `github.com/coreos/flannel/remote` failure is not related to Linux on z Systems_
-
-* Reference   
- [Example: For setting up Docker networking with flannel](https://developer.ibm.com/recipes/tutorials/docker-networking-with-flannel/)

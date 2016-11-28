@@ -90,7 +90,7 @@ _**General Notes:**_
 
 * Build Kubernetes using steps mentioned  [here] (https://github.com/linux-on-ibm-z/docs/wiki/Building-Kubernetes) till step 4(Build Kubernetes).
 
-* Follow steps mentioned [here] (https://github.com/linux-on-ibm-z/docs/wiki/Building-Kubernetes) from Running Kubernetes on a single host machine section to start the cluster.
+* Follow steps mentioned [here] (https://github.com/linux-on-ibm-z/docs/wiki/Building-Kubernetes) from "Running Kubernetes on a single host machine" section to start the cluster.
 
 * Create file busybox.yaml with the following contents
 

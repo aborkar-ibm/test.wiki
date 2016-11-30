@@ -1,88 +1,191 @@
-#Setting up Exec healthz server
+<!---PACKAGE:Apache Mesos--->
+<!---DISTRO:SLES 12:0.28.x--->
+<!---DISTRO:RHEL 7.1:0.28.x--->
+<!---DISTRO:Ubuntu 16.x:0.28.x--->
 
-The Exec healthz server is a sidecar container meant to serve as a liveness-exec-over-http bridge. It isolates pods from the idiosyncrasies of container runtime exec implementations. 
+# Building Apache Mesos
+The instructions provided below specify the steps to build Apache Mesos version 1.0.x on IBM z Systems for RHEL 7.2, SLES 12-SP1 and Ubuntu 16.04. 
 
-The instructions provided below specify the steps to build Exec healthz server version 0.7.0 on IBM z Systems for RHEL 7.2/7.3, SLES 12-SP1/12-SP2 and Ubuntu 16.04/16.10
 
-### Prerequisites
-  * Go (RHEL 7.2/7.3 & SLES 12-SP1/12-SP2)
-  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7)
-  
-  * Docker (RHEL 7.2/7.3)
-     -- Instructions for building docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html)
+##### General Notes:
+i) When following the steps below please use a standard permission user unless otherwise specified.
 
-_**General Notes:**_  
-* _When following the steps below please use a standard permission user with sudo access unless otherwise specified_
+ii) A directory  ```/<source_root>/ ``` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it.
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it_
+## Step 1 : Building and Installing Apache Mesos
+####1.1) Install dependencies
+•	RHEL 7.2 
+```
+sudo yum install -y make git tar wget java-1.8.0-openjdk-devel gcc gcc-c++ patch libzip-devel zlib-devel libcurl-devel apr apr-util apr-devel subversion subversion-devel cyrus-sasl-md5 python-devel which autoconf automake libtool bzip2
+```
+##### Set environment variables
+```
+export JAVA_HOME=/usr/lib/jvm/java-1.8.0
+export PATH=/usr/lib/jvm/java-1.8.0/bin:$PATH
+```
+•	SLES 12-SP1 
+```
+sudo zypper install -y wget tar gcc gcc-c++ git patch java-1_8_0-openjdk-devel libzypp-devel libapr1 libapr1-devel subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel libclang autoconf automake libtool bzip2
+```
+##### Set environment variables
+```
+export JAVA_HOME=/usr/lib64/jvm/java-1.8.0
+export PATH=/usr/lib64/jvm/java-1.8.0/bin:$PATH
+```
+•	Ubuntu 16.04
+```
+sudo apt-get install -y tar wget git build-essential python-dev openjdk-8-jdk libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev autoconf automake libtool bzip2
+```
 
-# Setting up Exec healthz server
+##### Install Maven using the following steps on SLES 12-SP1 and RHEL 7.2 only
+```
+cd /<source_root>/
+wget http://apache.parentingamerica.com/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
+tar zxvf apache-maven-3.3.9-bin.tar.gz
+export PATH=/<source_root>/apache-maven-3.3.9/bin:$PATH
+```
 
-###  Step 1: Install the Dependencies
+####1.2) Download source code and apply patch as given below 
+```
+cd /<source_root>/
+git clone https://github.com/linux-on-ibm-z/mesos
+cd mesos/
+git checkout 1.0.x
+wget https://reviews.apache.org/r/51053/diff/raw/
+git apply index.html
+```
 
-* RHEL 7.2/7.3
+####1.3) Build and Install Apache Mesos
+```
+cd /<source_root>/mesos
+./bootstrap
+mkdir build
+cd build
+../configure
+make
+sudo make install
+```
 
-        sudo yum install wget gcc tar git make
+## Step 2: Testing (Optional)
+####2.1) Prerequisites
+Hadoop and Docker are prerequisites for Apache Mesos test cases. 
+Hadoop can be installed from [link](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Hadoop-2.7.1).
 
-* SLES 12-SP1/12-SP2
+Test cases need to be executed as root user.
+####2.2)  Instructions for preparing the images required for Mesos test cases are given below.
+Create a file with name as Dockerfile with content given below for each image. 
+And command to create image from Dockerfile is
+```
+docker build -t <name_of_image> .
+```
+Content of Dockerfile for image name alpine
+```
+FROM s390x/busybox
 
-        sudo zypper install wget gcc tar git make docker
+RUN mkdir /sbin
+RUN ln -s /bin/ifconfig /sbin/ifconfig
 
-* Ubuntu 16.04/16.10
+```
+Content of Dockerfile for image name mesosphere/alpine-expect
+```
+FROM s390x/debian
 
-        sudo apt-get install wget gcc tar git make docker golang
+RUN apt-get update
+RUN apt-get install -y expect
+```
+Content of Dockerfile for image name mesosphere/inky 
+```
+FROM s390x/busybox
 
-### Step 2: Download contrib source code
+CMD ["inky"]
+ENTRYPOINT ["echo"]
+```
+Content of Dockerfile for image name mesosphere/test-executor and tnachen/test-executor 
+```
+FROM sles:12
 
-        cd /<source_root>/
-        git clone https://github.com/linux-on-ibm-z/contrib.git
-        cd contrib
-        git checkout 0.7.0-s390x
+RUN zypper install -y wget tar git make
+WORKDIR /root
+RUN wget https://storage.googleapis.com/golang/go1.7.1.linux-s390x.tar.gz
+RUN tar -xzf go1.7.1.linux-s390x.tar.gz
+ENV PATH $PATH:/root/go/bin
+ENV GOROOT /root/go
+ENV GOPATH /root
+ENV CC gcc
 
-### Step 3: Test Health Server setup(Optional)
+RUN mkdir -p src/github.com/mesos/mesos-go
+WORKDIR /root/src
+RUN git clone https://github.com/tnachen/go-mesos.git github.com/mesos/mesos-go
+WORKDIR /root/src/github.com/mesos/mesos-go/examples/
+RUN go get github.com/tools/godep
+ENV PATH $PATH:/root/bin
+RUN godep restore && go install ./...
+RUN sed -i 's/RACE := -race//g' Makefile
+RUN sed -i 's/$(RACE)//g' Makefile
+RUN make
+RUN cp /root/src/github.com/mesos/mesos-go/examples/_output/executor /bin/test-executor
+```
+####2.3) In file ```/<source_root>/mesos/src/slave/flags.cpp``` at line number 139 the value can be either changed to your docker registry url or you can save your images as tar files to path /opt/docker/images as given below
+```
+mkdir -p /opt/docker/images
+docker pull s390x/debian
+mkdir /opt/docker/images/s390x
+docker save s390x/debian >> /opt/docker/images/s390x/debian.tar
+# Save alpine image created in previous step
+docker save alpine >> /opt/docker/images/alpine.tar
+# Save the mesosphere/inky image created in previous step
+mkdir /opt/docker/images/mesosphere
+docker save mesosphere/inky >> /opt/docker/images/mesosphere/inky.tar
+``` 
+####2.4)In file ```/<source_root>/mesos/src/tests/containerizer/rootfs.hpp``` modify the following
+•	RHEL 7.2 
+```
+-      "/lib/x86_64-linux-gnu",
+-      "/lib64/ld-linux-x86-64.so.2",
++      "/usr/lib",
++      "/usr/lib64",
++      "/lib",
++      "/lib64",
++      "/lib64/ld64.so.1",
+```
+•	SLES 12-SP1 
+```
+-      "/lib/x86_64-linux-gnu",
+-      "/lib64/ld-linux-x86-64.so.2",
++      "/usr/lib64/libpcre.so.1",
++      "/lib",
++      "/lib64",
++      "/lib64/ld64.so.1",
+```
+•	Ubuntu 16.04
+```
+-      "/lib/x86_64-linux-gnu",
+-      "/lib64/ld-linux-x86-64.so.2",
++      "/lib",
++      "/lib64/",
+```
+####2.5) Run test cases
+```
+make check -k
+```
+## Step 3: Run Apache Mesos
+####3.1)Start master
+```
+cd /<source_root>/mesos/build
+./bin/mesos-master.sh --ip=<ip_address> --work_dir=/var/lib/mesos
+```
+Note: Ensure work directory exists and has required permissions
 
-   _**Note:** Build golang image for s390x with below content(based on dockerfile from [official site](https://github.com/docker-library/golang/blob/4fd5df86eea53623b1009b3621b40a97f9f359e5/1.7/Dockerfile))_
+####3.2)Start slave
+```
+cd /<source_root>/mesos/build
+./bin/mesos-slave.sh --master=<ip_address>:5050 --work_dir=/var/lib/mesos
+```
 
-        FROM s390x/ubuntu:16.04
+####3.3)Web UI
 
-        # gcc for cgo
-        RUN apt-get update && apt-get install -y --no-install-recommends \
-                        wget \
-                        g++ \
-                        gcc \
-                        libc6-dev \
-                        make \
-                        pkg-config \
-                && rm -rf /var/lib/apt/lists/*
+Open "http://\<ip_address\>:5050" in your browser.
 
-        ENV GOLANG_VERSION 1.7.3
-        ENV GOLANG_DOWNLOAD_URL https://golang.org/dl/go$GOLANG_VERSION.linux-s390x.tar.gz
+## Reference:
 
-        RUN wget "$GOLANG_DOWNLOAD_URL" --no-check-certificate \
-                && mv go$GOLANG_VERSION.linux-s390x.tar.gz golang.tar.gz \
-                && tar -C /usr/local -xzf golang.tar.gz \
-                && rm golang.tar.gz
-
-        ENV GOPATH /go
-        ENV PATH $GOPATH/bin:/usr/local/go/bin:$PATH
-
-        RUN mkdir -p "$GOPATH/src" "$GOPATH/bin" && chmod -R 777 "$GOPATH"
-        WORKDIR $GOPATH
-
-        COPY go-wrapper /usr/local/bin/
-
-  Command to build golang image
-
-        docker build -t golang:1.7 .
-
-_**Note:**_
-
-  _* go-wrapper can be found at https://github.com/docker-library/golang, please checkout go-wrapper in the same folder as dockerfile_
-
-  _* Use ARCH=s390x as command line argument while making docker containers_
-
-Refer [here](https://github.com/linux-on-ibm-z/contrib/tree/0.7.0-s390x/exec-healthz) for trying out various examples
-
-### References:
-* https://hub.docker.com/r/brunswickheads/kubernetes-s390x/
-* http://kubernetes.io/
+[http://mesos.apache.org/](http://mesos.apache.org/)

@@ -164,11 +164,14 @@ More information on the Kubernetes is available at http://kubernetes.io/ and the
         $ docker tag brunswickheads/kubernetes-s390x:latest gcr.io/google_containers/pause-s390x:3.0
    ```
   
-2. Create pause image by follwoing the instructions mentioned [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Pause)
+2. Create pause image by following the instructions mentioned [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Pause)
 
-**Step 4:** Build instructions for kube-dns on s390x can be found [here] (https://github.com/linux-on-ibm-z/docs/wiki/Building-kube-dns) (Optional)
+After performing all the above steps, kubectl (binary will be found at `/<source_root>/kubernetes/_output/local/go/bin/`) command can be used for various purpose like deploying application, getting cluster nodes etc. More info about kubectl can be found [here](http://kubernetes.io/docs/user-guide/kubectl-overview/)
+
+### Building kube-dns (Optional)
+
+Build instructions for kube-dns on s390x can be found [here] (https://github.com/linux-on-ibm-z/docs/wiki/Building-kube-dns)
 
 ### References:
-http://kubernetes.io/docs/user-guide/kubectl/kubectl/
-
+http://kubernetes.io/
 

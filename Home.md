@@ -1,177 +1,238 @@
-<!---PACKAGE:Kubernetes--->
-<!---DISTRO:SLES 12:1.4.x--->
-<!---DISTRO:RHEL 7.1:1.4.x--->
-<!---DISTRO:Ubuntu 16.x:1.4.x--->
+<!---PACKAGE:Apache Mesos--->
+<!---DISTRO:SLES 12:0.28.x--->
+<!---DISTRO:RHEL 7.1:0.28.x--->
+<!---DISTRO:Ubuntu 16.x:0.28.x--->
 
-# Building Kubernetes
+# Building Apache Mesos
+The instructions provided below specify the steps to build Apache Mesos version 1.0.2 on IBM z Systems for RHEL 7.2, SLES 12-SP1 and Ubuntu 16.04. 
 
-The instructions provided below specify the steps to build Kubernetes Version v1.4.5 on Linux on the IBM z Systems for RHEL 7.1/7.2/7.3, SLES 12/12-SP1 and Ubuntu 16.04/16.10 .
 
-More information on the Kubernetes is available at http://kubernetes.io/ and the source code can be obtained from https://github.com/kubernetes/kubernetes.
+_**General Notes:**_  
+* _When following the steps below please use a standard permission user unless otherwise specified_
 
-### Prerequisites:
-  * Go (For RHEL 7.1/7.2/7.3 and SLES 12/12-SP1)
-  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7).
-  * Docker
-  -- Instructions for installing Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html).
+* _A directory /\<source_root\>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it_
 
-### _**General Note:**_
-*  _When following the steps below please use a standard permission user unless otherwise specified._
 
-* _A directory /\<source_root\>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
-
-### Building and Installing Kubernetes
-1. Install following dependencies
-   
-   For RHEL 7.1/7.2/7.3:
-    ```
-        $ sudo yum install --nogpgcheck -y git gcc-c++ which iptables make
-    ```
-   For 12/12-SP1:
-    ```
-        $ sudo zypper install -y git gcc-c++ which iptables make
-    ```
-   For Ubuntu 16.04/16.10:
-    ```
-        $ sudo apt-get install -y git make iptables gcc wget tar flex subversion binutils-dev bzip2 build-essential vim golang-go
-    ```
-
-2. Set environment variables
-    ```
-	    $ export GOPATH=/<source_root>/kubernetes
-	    $ export PATH=$PATH:$GOPATH/bin:$GOPATH/_output/local/go/bin
-	```	
-	
-3. Clone the source code and replace sys package
-    ``` 
-        $ cd /<source_root>/
-        $ git clone https://github.com/kubernetes/kubernetes.git
-        $ cd /<source_root>/kubernetes
-        $ git checkout v1.4.5
-        $ go get -u github.com/jteeuwen/go-bindata/go-bindata
-        $ cd /<source_root>/kubernetes/vendor/golang.org/x 
-        $ mv sys sys.bak 
-        $ git clone https://github.com/linux-on-ibm-z/sys.git 
-        $ cd /<source_root>/kubernetes
-    ```
-
-4. Build Kubernetes
+## Step 1: Building and Installing Apache Mesos
+#####1.1) Install dependencies
+* RHEL 7.2 
 
     ```
-        $ make
+     sudo yum install -y make git tar wget java-1.8.0-openjdk-devel gcc gcc-c++ patch libzip-devel zlib-devel libcurl-devel apr apr-util apr-devel subversion subversion-devel cyrus-sasl-md5 python-devel which autoconf automake libtool bzip2
     ```
-**Note:** *Execute the following commands if you get the error message `cannot touch '_output/bin/deepcopy-gen': No such file or directory`.* 
+    #####Set environment variables
+    ```
+    export JAVA_HOME=/usr/lib/jvm/java-1.8.0
+    export PATH=/usr/lib/jvm/java-1.8.0/bin:$PATH
+    ```
+* SLES 12-SP1 
 
     ```
-        $ mkdir -p _output/bin
-        $ touch _output/bin/deepcopy-gen
-        $ touch _output/bin/conversion-gen
-        $ chmod 777 _output/bin/deepcopy-gen
-        $ chmod 777 _output/bin/conversion-gen
+    sudo zypper install -y wget tar gcc gcc-c++ git patch java-1_8_0-openjdk-devel libzypp-devel libapr1 libapr1-devel subversion subversion-devel cyrus-sasl-devel cyrus-sasl-crammd5 python-devel libclang autoconf automake libtool bzip2
+    ```
+    ##### Set environment variables
+    ```
+    export JAVA_HOME=/usr/lib64/jvm/java-1.8.0
+    export PATH=/usr/lib64/jvm/java-1.8.0/bin:$PATH
+    ```
+* Ubuntu 16.04
+
+    ```
+    sudo apt-get install -y tar wget git build-essential python-dev openjdk-8-jdk libcurl4-nss-dev libsasl2-dev libsasl2-modules maven libapr1-dev libsvn-dev zlib1g-dev libssl-dev autoconf automake libtool bzip2
     ```
 
-5. Run test suites (Optional)
+*  Install Maven using the following steps on SLES 12-SP1 and RHEL 7.2 only
+
     ```
-        $ make test
+    cd /<source_root>/
+    wget http://apache.parentingamerica.com/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
+    tar zxvf apache-maven-3.3.9-bin.tar.gz
+    export PATH=/<source_root>/apache-maven-3.3.9/bin:$PATH
     ```
-    **Note:** *Below changes are required to pass Kubernetes test cases on   Linux on z*
-    
-  * If test case execution fails because of `File system loop detected`, remove the `symlinkRecursiveParent` 
- 
- 	 ```
- 	    $ rm ./src/github.com/jteeuwen/go-bindata/testdata/symlinkRecursiveParent/symlinkTarget
-	 ```
 
-  * If `k8s.io/kubernetes/pkg/util/net` test case fails then add fields in `tls.Config` coming from Go 1.7 as shown [here](https://github.com/nhlfr/kubernetes/commit/c690ded4f7baaa55d8995ca22ef2f4093b28b4c0). 
+#####1.2) Download source code and apply patch as given below
+```
+    cd /<source_root>/
+    git clone https://github.com/linux-on-ibm-z/mesos
+    cd mesos/
+    git checkout 1.0.x
+    wget https://reviews.apache.org/r/51053/diff/raw/
+    git apply index.html
+```      
 
-  * If `k8s.io/kubernetes/pkg/volume` test case failure is observed then edit the following line in a file `/<source_root>/kubernetes/pkg/volume/metrics_du_test.go`.
-   
- 	 From
-     ```
- 	    const expectedBlockSize = 4096
-	 ```
-     To
- 	 ```
- 	    const expectedBlockSize = 0
-	 ```
- 
+#####1.3) Build and Install Apache Mesos
+```
+    cd /<source_root>/mesos
+    ./bootstrap
+    mkdir build
+    cd build
+    ../configure
+    make
+    sudo make install
+```
 
-### Running Kubernetes on a single host machine
+## Step 2: Testing (Optional)
+#####2.1) Prerequisites
+Hadoop and Docker are prerequisites for Apache Mesos test cases. 
+Hadoop can be installed from [link](https://github.com/linux-on-ibm-z/docs/wiki/Building-Apache-Hadoop-2.7.1).
 
-**Note:** *Please use root user to run services.* 
+Test cases need to be executed as root user.
+#####2.2)  Steps to prepare images required for Apache Mesos test cases
 
-**Step 1:** Kubernetes has a dependency on etcd service. Please follow the below steps to run etcd service.
+Test cases of Apache Mesos uses the following images: alpine, mesosphere/alpine-expect, mesosphere/inky, mesosphere/test-executor and tnachen/test-executor. Dockerfiles for each of these images is given below 
 
-1. Install etcd
+* Dockerfile for image alpine
+    ```
+    FROM s390x/busybox
 
-  * For RHEL/SLES 
-	
-	Instructions for building etcd can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-etcd).
-		
-  * For Ubuntu 16.04/16.10
-	```
-		$ sudo apt-get install etcd
-	```
+    RUN mkdir /sbin
+    RUN ln -s /bin/ifconfig /sbin/ifconfig
 
-2. Run etcd service
+    ```
+* Dockerfile for image mesosphere/alpine-expect
+    ```
+    FROM s390x/debian
 
-   * For RHEL/SLES
-	```
-        $ ./bin/etcd -advertise-client-urls=http://127.0.0.1:4001 -advertise-client-urls=http://127.0.0.1:4001 -listen-client-urls=http://0.0.0.0:4001 --data-dir=/var/etcd/data &
-	```
+    RUN apt-get update
+    RUN apt-get install -y expect
+    ```
+* Dockerfile for image mesosphere/inky 
+    ```
+    FROM s390x/busybox
 
-   * For Ubuntu 16.04/16.10
-	```
-        $ etcd --addr=127.0.0.1:4001 --bind-addr=0.0.0.0:4001 --data-dir=/var/etcd/data &
-	```
+    CMD ["inky"]
+    ENTRYPOINT ["echo"]
+    ```
+* Dockerfile for image mesosphere/test-executor and tnachen/test-executor 
+    ```
+    FROM sles:12
 
-**Step 2:** Start Kubernetes services.
-  
+    RUN zypper install -y wget tar git make
+    WORKDIR /root
+    RUN wget https://storage.googleapis.com/golang/go1.7.1.linux-s390x.tar.gz
+    RUN tar -xzf go1.7.1.linux-s390x.tar.gz
+    ENV PATH $PATH:/root/go/bin
+    ENV GOROOT /root/go
+    ENV GOPATH /root
+    ENV CC gcc
 
-1. Start `apiserver` service
-   ``` 
-        $ cd /<source_root>/kubernetes/_output/local/go/bin/
-        $ ./hyperkube apiserver --portal_net=10.0.0.1/24 --address=0.0.0.0 --insecure-bind-address=0.0.0.0 --etcd_servers=http://127.0.0.1:4001 --v=2 &
-   ```
+    RUN mkdir -p src/github.com/mesos/mesos-go
+    WORKDIR /root/src
+    RUN git clone https://github.com/tnachen/go-mesos.git github.com/mesos/mesos-go
+    WORKDIR /root/src/github.com/mesos/mesos-go/examples/
+    RUN go get github.com/tools/godep
+    ENV PATH $PATH:/root/bin
+    RUN godep restore && go install ./...
+    RUN sed -i 's/RACE := -race//g' Makefile
+    RUN sed -i 's/$(RACE)//g' Makefile
+    RUN make
+    RUN cp /root/src/github.com/mesos/mesos-go/examples/_output/executor /bin/test-executor
+    ```
 
-2. Start `kubelet` service
-   ```
-        $ ./hyperkube kubelet --root-dir=/var/data/kubelet --hostname-override="127.0.0.1" --address="0.0.0.0" --api-servers=http://localhost:8080 &
-   ```
+* Command to create image from Dockerfile is
+    ```
+    docker build -t <name_of_image> .
+    ```
 
-3. Start `controller` service
-   ``` 
-        $ ./hyperkube controller-manager --master=127.0.0.1:8080 --v=2 &
-   ```
+#####2.3) Modify docker_registry flag
+In file ```/<source_root>/mesos/src/slave/flags.cpp```, docker_registry flag is by default set to local path ```/opt/docker/images```, where images are expected to be saved using docker save as given below. This flag can either be modified to any other local path or docker registry server URL as follows
+```diff
+@@ -136,7 +136,7 @@ mesos::internal::slave::Flags::Flags()
+       "registry server url (i.e: `https://registry.docker.io`), or a local\n"
+       "path (i.e: `/tmp/docker/images`) in which Docker image archives\n"
+       "(result of `docker save`) are stored.",
+-      "/opt/docker/images");
++      "<docker_registry_url/any_local_path>");
 
-4. Start `scheduler` service
-   ```
-        $ ./hyperkube scheduler --master=127.0.0.1:8080 --v=2 &
-   ```
+``` 
+ Steps to save images to ```/opt/docker/images```
+```
+mkdir -p /opt/docker/images
+docker pull s390x/debian
+mkdir /opt/docker/images/s390x
+docker save s390x/debian >> /opt/docker/images/s390x/debian.tar
+# Save alpine image created in previous step
+docker save alpine >> /opt/docker/images/alpine.tar
+# Save the mesosphere/inky image created in previous step
+mkdir /opt/docker/images/mesosphere
+docker save mesosphere/inky >> /opt/docker/images/mesosphere/inky.tar
+``` 
+#####2.4) Modify ```/<source_root>/mesos/src/tests/containerizer/rootfs.hpp``` file 
+* RHEL 7.2 
 
-5. Start `proxy` service
-   ``` 
-        $ ./hyperkube proxy --master=http://127.0.0.1:8080 --v=2 &
-   ```
+    ```diff
+    @@ -107,8 +107,11 @@ public:
+           "/bin/sh",
+           "/bin/sleep",
+           "/usr/bin/sh",
+    -      "/lib/x86_64-linux-gnu",
+    -      "/lib64/ld-linux-x86-64.so.2",
+    +      "/usr/lib",
+    +      "/usr/lib64",
+    +      "/lib",
+    +      "/lib64",
+    +      "/lib64/ld64.so.1",
+           "/lib64/libc.so.6",
+           "/lib64/libdl.so.2",
+           "/lib64/libtinfo.so.5",
+    ```
+* SLES 12-SP1 
 
-**Step 3:** Build pause
+    ```diff
+    @@ -107,8 +107,10 @@ public:
+           "/bin/sh",
+           "/bin/sleep",
+           "/usr/bin/sh",
+    -      "/lib/x86_64-linux-gnu",
+    -      "/lib64/ld-linux-x86-64.so.2",
+    +      "/usr/lib64/libpcre.so.1",
+    +      "/lib",
+    +      "/lib64",
+    +      "/lib64/ld64.so.1",
+           "/lib64/libc.so.6",
+           "/lib64/libdl.so.2",
+           "/lib64/libtinfo.so.5",
+    ```
 
-**Note:** *Kubernetes requires `gcr.io/google_containers/pause-s390x:3.0` image while deploying an application in a Kubernets pod. Following are 2 ways to create the required pause image.* 
- 
-1. Pull the image from repository and tag it to `gcr.io/google_containers/pause-s390x:3.0`
-   ``` 
-        $ docker pull brunswickheads/kubernetes-s390x
-        $ docker tag brunswickheads/kubernetes-s390x:latest gcr.io/google_containers/pause-s390x:3.0
-   ```
-  
-2. Create pause image by following the instructions mentioned [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Pause)
+* Ubuntu 16.04
 
-After performing all the above steps, kubectl (binary will be found at `/<source_root>/kubernetes/_output/local/go/bin/`) command can be used for various purpose like deploying application, getting cluster nodes etc. More info about kubectl can be found [here](http://kubernetes.io/docs/user-guide/kubectl-overview/)
+    ```diff
+@@ -107,8 +107,8 @@ public:
+       "/bin/sh",
+       "/bin/sleep",
+       "/usr/bin/sh",
+-      "/lib/x86_64-linux-gnu",
+-      "/lib64/ld-linux-x86-64.so.2",
++      "/lib",
++      "/lib64/",
+       "/lib64/libc.so.6",
+       "/lib64/libdl.so.2",
+       "/lib64/libtinfo.so.5",
 
-### Building kube-dns (Optional)
+    ```
 
-Build instructions for kube-dns can be found [here] (https://github.com/linux-on-ibm-z/docs/wiki/Building-kube-dns)
+#####2.5) Run test cases
+```
+make check -k
+```
+## Step 3: Run Apache Mesos
+#####3.1)Start master
+```
+cd /<source_root>/mesos/build
+./bin/mesos-master.sh --ip=<ip_address> --work_dir=/var/lib/mesos
+```
+Note: Ensure work directory exists and has required permissions
 
-### References:
-http://kubernetes.io/
+#####3.2)Start slave
+```
+cd /<source_root>/mesos/build
+./bin/mesos-slave.sh --master=<ip_address>:5050 --work_dir=/var/lib/mesos
+```
 
+#####3.3)Web UI
+
+Open "http://\<ip_address\>:5050" in your browser.
+
+## Reference:
+
+[http://mesos.apache.org/](http://mesos.apache.org/)

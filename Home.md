@@ -1,116 +1,177 @@
-# Building Beats
+<!---PACKAGE:Kubernetes--->
+<!---DISTRO:SLES 12:1.4.x--->
+<!---DISTRO:RHEL 7.1:1.4.x--->
+<!---DISTRO:Ubuntu 16.x:1.4.x--->
 
-Beats 5.0.0 can be built and tested on Linux on z Systems for RHEL 7.1/7.2 , SLES 12/12-SP1 and Ubuntu 16.04 by following these instructions.
+# Building Kubernetes
 
-_**General Notes:**_  
+The instructions provided below specify the steps to build Kubernetes Version v1.4.5 on Linux on the IBM z Systems for RHEL 7.1/7.2/7.3, SLES 12/12-SP1 and Ubuntu 16.04/16.10 .
 
-* _When following the steps below please use a standard permission user unless otherwise specified._
+More information on the Kubernetes is available at http://kubernetes.io/ and the source code can be obtained from https://github.com/kubernetes/kubernetes.
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+### Prerequisites:
+  * Go (For RHEL 7.1/7.2/7.3 and SLES 12/12-SP1)
+  -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7).
+  * Docker
+  -- Instructions for installing Docker can be found [here](https://www.ibm.com/developerworks/linux/linux390/docker.html).
 
+### _**General Note:**_
+*  _When following the steps below please use a standard permission user unless otherwise specified._
 
-### Prerequisites 
- 
-* Go 1.7.1 (RHEL 7.1/7.2 , SLES 12/12-SP1 and Ubuntu 16.04)
+* _A directory /\<source_root\>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
-       -- Instructions for building Go can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7).
+### Building and Installing Kubernetes
+1. Install following dependencies
+   
+   For RHEL 7.1/7.2/7.3:
+    ```
+        $ sudo yum install --nogpgcheck -y git gcc-c++ which iptables make
+    ```
+   For 12/12-SP1:
+    ```
+        $ sudo zypper install -y git gcc-c++ which iptables make
+    ```
+   For Ubuntu 16.04/16.10:
+    ```
+        $ sudo apt-get install -y git make iptables gcc wget tar flex subversion binutils-dev bzip2 build-essential vim golang-go
+    ```
 
-* Docker >=1.10.0 (RHEL 7.1/7.2 , SLES 12/12-SP1 ) 
-       
-       -- Instructions for building Docker can be found [here](http://www.ibm.com/developerworks/linux/linux390/docker.html).
+2. Set environment variables
+    ```
+	    $ export GOPATH=/<source_root>/kubernetes
+	    $ export PATH=$PATH:$GOPATH/bin:$GOPATH/_output/local/go/bin
+	```	
+	
+3. Clone the source code and replace sys package
+    ``` 
+        $ cd /<source_root>/
+        $ git clone https://github.com/kubernetes/kubernetes.git
+        $ cd /<source_root>/kubernetes
+        $ git checkout v1.4.5
+        $ go get -u github.com/jteeuwen/go-bindata/go-bindata
+        $ cd /<source_root>/kubernetes/vendor/golang.org/x 
+        $ mv sys sys.bak 
+        $ git clone https://github.com/linux-on-ibm-z/sys.git 
+        $ cd /<source_root>/kubernetes
+    ```
 
-* Python >=2.7.9 (RHEL 7.1/7.2 , SLES 12/12-SP1)
- 
-      -- Instructions for building Python can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-2.7.x).
-
-* Docker-Compose >= 1.7.0  (RHEL 7.1/7.2 , SLES 12/12-SP1 and Ubuntu 16.04)
-
-      -- Instructions for building Docker-Compose can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Docker-Compose).
- 
-
-### Step 1 : Install the Dependencies 
-
-* RHEL 7.1/7.2 
+4. Build Kubernetes
 
     ```
-    sudo yum install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x  python-setuptools
+        $ make
     ```
-   * Install virtualenv for Python
-   ``` 
-   sudo easy_install pip
-   sudo pip install virtualenv 
-   ````  
+**Note:** *Execute the following commands if you get the error message `cannot touch '_output/bin/deepcopy-gen': No such file or directory`.* 
+
+    ```
+        $ mkdir -p _output/bin
+        $ touch _output/bin/deepcopy-gen
+        $ touch _output/bin/conversion-gen
+        $ chmod 777 _output/bin/deepcopy-gen
+        $ chmod 777 _output/bin/conversion-gen
+    ```
+
+5. Run test suites (Optional)
+    ```
+        $ make test
+    ```
+    **Note:** *Below changes are required to pass Kubernetes test cases on   Linux on z*
+    
+  * If test case execution fails because of `File system loop detected`, remove the `symlinkRecursiveParent` 
+ 
+ 	 ```
+ 	    $ rm ./src/github.com/jteeuwen/go-bindata/testdata/symlinkRecursiveParent/symlinkTarget
+	 ```
+
+  * If `k8s.io/kubernetes/pkg/util/net` test case fails then add fields in `tls.Config` coming from Go 1.7 as shown [here](https://github.com/nhlfr/kubernetes/commit/c690ded4f7baaa55d8995ca22ef2f4093b28b4c0). 
+
+  * If `k8s.io/kubernetes/pkg/volume` test case failure is observed then edit the following line in a file `/<source_root>/kubernetes/pkg/volume/metrics_du_test.go`.
+   
+ 	 From
+     ```
+ 	    const expectedBlockSize = 4096
+	 ```
+     To
+ 	 ```
+ 	    const expectedBlockSize = 0
+	 ```
+ 
+
+### Running Kubernetes on a single host machine
+
+**Note:** *Please use root user to run services.* 
+
+**Step 1:** Kubernetes has a dependency on etcd service. Please follow the below steps to run etcd service.
+
+1. Install etcd
+
+  * For RHEL/SLES 
+	
+	Instructions for building etcd can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-etcd).
+		
+  * For Ubuntu 16.04/16.10
+	```
+		$ sudo apt-get install etcd
+	```
+
+2. Run etcd service
+
+   * For RHEL/SLES
+	```
+        $ ./bin/etcd -advertise-client-urls=http://127.0.0.1:4001 -advertise-client-urls=http://127.0.0.1:4001 -listen-client-urls=http://0.0.0.0:4001 --data-dir=/var/etcd/data &
+	```
+
+   * For Ubuntu 16.04/16.10
+	```
+        $ etcd --addr=127.0.0.1:4001 --bind-addr=0.0.0.0:4001 --data-dir=/var/etcd/data &
+	```
+
+**Step 2:** Start Kubernetes services.
   
-* SLES 12/12-SP1
 
-    ```
-    sudo zypper install -y git make wget tar gcc libpcap.s390x libpcap-devel.s390x  python-setuptools
-    ```
-   * Install virtualenv for Python
+1. Start `apiserver` service
    ``` 
-   sudo easy_install pip
-   sudo pip install virtualenv 
-   ````    
-
-* Ubuntu 16.04 
-
-    ```
-    sudo apt-get update
-    sudo apt-get install -y git make wget tar gcc docker python python-setuptools libcap-dev libpcap0.8-dev
-    ```
-   * Install virtualenv for Python
-   ``` 
-   sudo easy_install pip
-   sudo pip install virtualenv 
-   ```` 
-
-### Step 2 : Build and Install Beats 
-  ```
-    export GOPATH=$HOME
-    mkdir -p $GOPATH/src/github.com/elastic
-    cd $GOPATH/src/github.com/elastic
-    git clone https://github.com/elastic/beats.git
-    cd beats
-    git checkout v5.0.0
-  ```
-
-### Step 3 : Compile, test and generate configuration files for Beats
-Currently there are 4 Beats: filebeat, packetbeat, metricbeat and libbeat.
-To compile, test and generate configuration files for a particular Beat use the commands as shown below.
-
-  ```
-    cd $GOPATH/src/github.com/elastic/beats/<beat_name>
-    make
-    make unit-tests
-    make system-tests
-    make integration-tests
-    make update
-  ```
-  _**Note:**_ libbeat is used as a base for developing customized Beats. Hence, ```make update``` cannot be executed for this beat.
-   ```make update``` command can be used only for filebeat, packetbeat and metricbeat.
-
-For example, for Packetbeat:
-   ```
-   cd $GOPATH/src/github.com/elastic/beats/packetbeat
-   make
-   make unit-tests
-   make system-tests
-   make integration-tests
-   make update
+        $ cd /<source_root>/kubernetes/_output/local/go/bin/
+        $ ./hyperkube apiserver --portal_net=10.0.0.1/24 --address=0.0.0.0 --insecure-bind-address=0.0.0.0 --etcd_servers=http://127.0.0.1:4001 --v=2 &
    ```
 
-### Step 4 : To start individual Beats
-To run a Beat use the command as shown below. 
-  ```
-  cd $GOPATH/src/github.com/elastic/beats/<beat_name>
-  sudo ./<beat_name> -e -c <beat_name>.yml -d "publish" 
-  ```
-For example, for Packetbeat:
-  ```
-  cd $GOPATH/src/github.com/elastic/beats/packetbeat
-  sudo ./packetbeat -e -c packetbeat.yml -d "publish"
-  ```
-  _**Note:**_ Above command cannot be used for libbeat.
+2. Start `kubelet` service
+   ```
+        $ ./hyperkube kubelet --root-dir=/var/data/kubelet --hostname-override="127.0.0.1" --address="0.0.0.0" --api-servers=http://localhost:8080 &
+   ```
+
+3. Start `controller` service
+   ``` 
+        $ ./hyperkube controller-manager --master=127.0.0.1:8080 --v=2 &
+   ```
+
+4. Start `scheduler` service
+   ```
+        $ ./hyperkube scheduler --master=127.0.0.1:8080 --v=2 &
+   ```
+
+5. Start `proxy` service
+   ``` 
+        $ ./hyperkube proxy --master=http://127.0.0.1:8080 --v=2 &
+   ```
+
+**Step 3:** Build pause
+
+**Note:** *Kubernetes requires `gcr.io/google_containers/pause-s390x:3.0` image while deploying an application in a Kubernets pod. Following are 2 ways to create the required pause image.* 
+ 
+1. Pull the image from repository and tag it to `gcr.io/google_containers/pause-s390x:3.0`
+   ``` 
+        $ docker pull brunswickheads/kubernetes-s390x
+        $ docker tag brunswickheads/kubernetes-s390x:latest gcr.io/google_containers/pause-s390x:3.0
+   ```
   
-###Reference:
-https://github.com/elastic/beats/blob/v5.0.0/CONTRIBUTING.md
+2. Create pause image by following the instructions mentioned [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Pause)
+
+After performing all the above steps, kubectl (binary will be found at `/<source_root>/kubernetes/_output/local/go/bin/`) command can be used for various purpose like deploying application, getting cluster nodes etc. More info about kubectl can be found [here](http://kubernetes.io/docs/user-guide/kubectl-overview/)
+
+### Building kube-dns (Optional)
+
+Build instructions for kube-dns can be found [here] (https://github.com/linux-on-ibm-z/docs/wiki/Building-kube-dns)
+
+### References:
+http://kubernetes.io/
+

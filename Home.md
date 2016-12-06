@@ -83,7 +83,7 @@ To compile, test and generate configuration files for a particular Beat use the 
   make unit-tests
   make system-tests
   make integration-tests
-  make update (only for filebeat, packetbeat, topbeat)
+  make update 
   ```
   _**Note:**_ libbeat is used as a base for developing customized Beats. Hence, ```make update``` cannot be executed for this beat.
 

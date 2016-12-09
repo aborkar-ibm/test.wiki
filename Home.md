@@ -402,7 +402,7 @@ sudo pip install wheel
     bazel test  -c opt //tensorflow/python/kernel_tests:topk_op_test
     ```  
 
-  _**Note:** Currently, there are three testcase failures seen as below on which work is in progress:_  
+  _**Note:** Currently, there are three testcase failures seen as below, which are under investigation:_  
    `//tensorflow/python/kernel_tests:sparse_split_op_test`  
    `//tensorflow/python/kernel_tests:string_to_hash_bucket_op_test`  
    `//tensorflow/python/kernel_tests:sparse_matmul_op_test`  

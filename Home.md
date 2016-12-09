@@ -7,7 +7,6 @@ RHEL 7.1/7.2, SLES 12-SP1 and Ubuntu 16.04.
 ### _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
-* _For convenience `vi` has been used in the instructions below when editing files, replace with your desired editing program if required_.
 
 
 ##Step 1: Building and Installing TensorFlow v0.10.0
@@ -123,6 +122,8 @@ sudo pip install wheel
     }  // namespace internal
   ```  
 
+  _**Note:** If Protobuf configure fails with `error: C compiler cannot create executable`, run configure without LDFLAGS settings._  
+  
 ####1.4)  Build Protobuf Java Lite
 
 * Download source code of Protobuf Java Lite
@@ -196,6 +197,8 @@ sudo pip install wheel
     }  // namespace internal
   ```  
 
+   _**Note:** If Protobuf configure fails with `error: C compiler cannot create executable`, run configure without LDFLAGS settings._  
+   
 ####1.5)  Build gRPC Java
 
 * Download gRPC Java

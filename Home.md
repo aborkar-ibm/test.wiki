@@ -1,207 +1,417 @@
-<!---PACKAGE:Couchbase--->
-<!---DISTRO:SLES 12.x:4.1.0--->
-<!---DISTRO:RHEL 7.x:4.1.0--->
-<!---DISTRO:Ubuntu 16.x:4.1.0--->
+# Building TensorFlow
 
-# Building Couchbase
+The instructions provided below specify the steps to build TensorFlow version 0.10.0 on IBM z Systems for 
+RHEL 7.1/7.2, SLES 12-SP1 and Ubuntu 16.04.  
 
-Couchbase 4.1.0 can be built and tested on Linux on z Systems (RHEL 6.8, RHEL 7.1/7.2/7.3, SLES 12/12-SP1 and Ubuntu 16.04/16.10) by following these instructions.
 
-_**General Notes:**_  
-
+### _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+* _For convenience `vi` has been used in the instructions below when editing files, replace with your desired editing program if required_.
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
 
-#### Step 1 : Install the Dependencies
-
-*	RHEL 6.8 
+##Step 1: Building and Installing TensorFlow v0.10.0
  
-		sudo yum install wget tar git gcc-c++ make curl openssl-devel libcurl-devel snappy-devel ncurses-devel openssl unixODBC unixODBC-devel cmake  libevent  libtool bunzip2
+####1.1) Install the dependencies
 
-*	RHEL 7.1/7.2/7.3
-     
-		sudo yum install wget tar git gcc-c++ make curl openssl-devel libevent-devel libcurl-devel libicu-devel snappy-devel java-1.7.1-ibm java-1.7.1-ibm-devel ncurses-devel openssl unixODBC unixODBC-devel cmake
+  * RHEL 7.1/7.2
+  ```shell
+   sudo yum install -y wget tar make flex zip unzip git vim gcc gcc-c++ gcc-devel.s390 binutils-devel bzip2 which java-1.8.0-openjdk-devel.s390x automake autoconf libtool zlib  pkgconfig zlib-devel curl bison glibc* python-setuptools python-setuptools-devel python-devel swig numpy libcurl-devel scipy
+sudo easy_install pip
+sudo pip install wheel mock
+  ```
 
-    
-*	SLES 12/12-SP1
-
-        sudo zypper install cmake wget tar git gcc-c++ make curl libopenssl-devel java-1.7.1-ibm-devel libevent-devel libcurl-devel libicu-devel snappy-devel ncurses-devel openssl unixODBC unixODBC-devel python-xml  
-
-*   Ubuntu 16.04/16.10
-
-		sudo apt-get install wget tar git g++ make curl libssl-dev libevent-dev libcurl4-openssl-dev libicu-dev libsnappy-dev ncurses-dev openssl libiodbc2-dev cmake
-
-
-	Install java using the below link **(Ubuntu 16.04/16.10 Only)**
-    
-	Download the Java SDK 8 Installable package for Linux on z Systems 64-bit from [here](https://developer.ibm.com/javasdk/downloads/#tab_sdk8) and use the command below to install java  
-		
-		chmod +x ibm-java-s390x-sdk-8.0-3.20.bin
-		sudo ./ibm-java-s390x-sdk-8.0-3.20.bin	
-		export JAVA_HOME=<path_to_java_installation_directory>
-		export PATH=$JAVA_HOME/bin:$PATH
-
-		
-**Other dependencies**
-
-  *	To install Go, please refer to the [Go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go-1.7) recipe
-
-  *   To install Erlang, please refer 
+  * SLES 12-SP1
+  ```shell
+   sudo zypper install -y wget tar make flex zip unzip git vim gcc gcc-c++ binutils-devel bzip2 glibc-devel glibc* makeinfo zlib-devel curl which java-1_8_0-openjdk-devel automake autoconf libtool zlib  pkg-config python-setuptools python-devel swig libcurl-devel python-numpy-devel 
+sudo easy_install pip
+sudo pip install wheel mock scipy
+  ```  
   
-    [Erlang RHEL7](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang-on-RHEL7)  recipe(for RHEL 6.8 and RHEL 7.x)
-	
-	[Erlang SLES12](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang-on-SLES12) recipe     
-	
-	For Ubuntu 16.04/16.10 follow the instructions below
-	
-		cd /<source_root>/
-	
-	As Root user,
-	
-		wget http://www.erlang.org/download/otp_src_17.4.tar.gz  
-	
-	As regular user,
-        	
-		tar zxvf otp_src_17.4.tar.gz
-		cd /<source_root>/otp_src_17.4
-		export ERL_TOP=`pwd`
-		./configure --prefix=/usr
-		make
-		
-	As Root user,
-		
-		cd /<source_root>/otp_src_17.4
-		make install
-		
-    
-  *   To install V8 libraries, please refer to the [V8 3.14](https://github.com/linux-on-ibm-z/docs/wiki/Building-V8-libraries) recipe
+  * Ubuntu 16.04
+  ```shell
+  sudo apt-get update
+  sudo apt-get install -y pkg-config zip g++ zlib1g-dev unzip git vim tar wget automake autoconf libtool make curl maven openjdk-8-jdk python-pip python-virtualenv python-numpy swig python-dev libcurl3-dev python-mock python-scipy bzip2 glibc* 
+sudo easy_install pip
+sudo pip install wheel
 
-  *  For RHEL 6.8, install following additional dependencies:
+  ```
 
-    * **gcc**(4.8.2)
+####1.2)  Install maven ( For RHEL and SLES only)   
 
-      ```
-      wget http://ftp.gnu.org/gnu/gcc/gcc-4.8.2/gcc-4.8.2.tar.bz2
-      bunzip2  gcc-4.8.2.tar.bz2
-      tar xvf gcc-4.8.2.tar
-      cd gcc-4.8.2
-      ./contrib/download_prerequisites
-      mkdir build
-      cd build/
-      ../configure --disable-multilib --disable-checking --enable-languages=c,c++ --enable-multiarch --enable-shared --enable-threads=posix --without-included-gettext --with-system-zlib --prefix=/opt/gcc4.8
-      make && sudo make install
-      export PATH=/opt/gcc4.8/bin:$PATH
-      export LD_LIBRARY_PATH=/opt/gcc4.8/lib64/:$LD_LIBRARY_PATH
-      ```
-    * **git**(2.0.0)
+* Download maven binary
+  
+  ```shell  
+  cd /<source_root>/
+  wget http://www.eu.apache.org/dist/maven/maven-3/3.3.9/binaries/apache-maven-3.3.9-bin.tar.gz
+  tar -xvzf apache-maven-3.3.9-bin.tar.gz
+  export PATH=$PATH:/<source_root>/apache-maven-3.3.9/bin/
+  ```  
 
-      ```
-      sudo yum install -y curl-devel expat-devel gettext-devel openssl-devel perl-devel zlib-devel  
-      wget https://www.kernel.org/pub/software/scm/git/git-2.0.0.tar.gz  
-      tar xvzf git-2.0.0.tar.gz  
-      cd git-2.0.0  
-      ./configure --prefix=/usr && make && sudo make install  
-      git --version  
-      ```
+####1.3)  Build Protobuf
 
-    * **libevent**(2.0.22)
+* Download source code of Protobuf
 
-      ```
-      git clone https://github.com/libevent/libevent.git
-      cd libevent/
-      git checkout release-2.0.22-stable
-      ACLOCAL="aclocal -I /usr/share/aclocal" autoreconf -if
-      ./autogen.sh && ./configure && make && sudo make install
-      ```
+  ```shell
+  cd /<source_root>/    
+  git clone https://github.com/google/protobuf.git
+  cd protobuf
+  git checkout v3.0.0-beta-2
+  ```
 
-    * **libicu**(50.1.2)
-      ```
-      wget https://kojipkgs.fedoraproject.org/rhel/rc/7/Server/s390x/os/Packages/libicu-devel-50.1.2-11.el7.s390x.rpm
-      wget https://kojipkgs.fedoraproject.org/rhel/rc/7/Server/s390x/os/Packages/libicu-50.1.2-11.el7.s390x.rpm
-      sudo rpm -ivh libicu-devel-50.1.2-11.el7.s390x.rpm libicu-50.1.2-11.el7.s390x.rpm
-      ```
+* Configure and build  
 
-#### Step 2 : Update configuration to use gcc-6 and g++-6 **(Ubuntu 16.10 Only)**    
-     
-	  sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-6 40
-	  sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-6 40
-	  sudo update-alternatives --config gcc
-	  sudo update-alternatives --config g++
-	  export PATH=$PATH:/usr/local/go/bin
-		
-#### Step 3 : Download the Repo tool
+  ```shell
+  ./autogen.sh
+  LDFLAGS="-static" ./configure && \
+  sed -i "s/^LDFLAGS = -static/LDFLAGS = -all-static/g" src/Makefile 
+  make
+  sudo make install 
+  export LD_LIBRARY_PATH=/usr/local/lib
+  sudo ldconfig
+  cd java
+  mvn package
+  ```  
 
-*   Download the Repo tool using cURL tool and ensure that it has execute permissions
-        
-		cd /<source_root>/
-		curl https://storage.googleapis.com/git-repo-downloads/repo > repo
-		chmod a+x repo
-		
-            
-#### Step 4 : Build, install and test Couchbase
+ _**Note:** If `./autogen.sh` fails with `Google Mock not present` error, apply below patch in file `autogen.sh`._
+   ```diff
+   @@ -31,10 +31,14 @@ fi
+  # directory is set up as an SVN external.
+  if test ! -e gmock; then
+    echo "Google Mock not present.  Fetching gmock-1.7.0 from the web..."
+ -  curl $curlopts -O https://googlemock.googlecode.com/files/gmock-1.7.0.zip
+ -  unzip -q gmock-1.7.0.zip
+ -  rm gmock-1.7.0.zip
+ -  mv gmock-1.7.0 gmock
+ +   curl $curlopts -L -O https://github.com/google/googlemock/archive/release-1.7.0.zip
+ +   unzip -q release-1.7.0.zip
+ +   rm release-1.7.0.zip
+ +   mv googlemock-release-1.7.0 gmock
+ +   curl $curlopts -L -O https://github.com/google/googletest/archive/release-1.7.0.zip
+ +   unzip -q release-1.7.0.zip
+ +   rm release-1.7.0.zip
+ +   mv googletest-release-1.7.0 gmock/gtest
+  fi
+  ```  
 
-*	Create a directory couchbase
+ _**Note:** While building Protobuf, if build fails with `undefined reference to google::protobuf::` errors, apply  below patch in file `src/google/protobuf/stubs/atomicops_internals_generic_gcc.h`:_
 
-		mkdir -p /<source_root>/couchbase
+  ```diff
+  @@ -128,6 +128,23 @@ inline Atomic64 NoBarrier_CompareAndSwap(volatile Atomic64* ptr,
+   return old_value;
+   }
 
-		
-*	Clone the Couchbase 4.1.0 release using the the manifest file via Repo tool with the init and sync commands
-		
-		cd /<source_root>/couchbase
-		git config --global user.email your@email.addr
-		git config --global user.name  your_name
-		../repo init -u git://github.com/couchbase/manifest -m released/4.1.0.xml
-        ../repo sync
+   +inline Atomic64 NoBarrier_AtomicIncrement(volatile Atomic64* ptr,
+   +                                          Atomic64 increment) {
+   +  return __atomic_add_fetch(ptr, increment, __ATOMIC_RELAXED);
+   +}
+   +
+   +inline void NoBarrier_Store(volatile Atomic64* ptr, Atomic64 value) {
+   +  __atomic_store_n(ptr, value, __ATOMIC_RELAXED);
+   +}
+   +
+   +inline Atomic64 NoBarrier_AtomicExchange(volatile Atomic64* ptr,
+   +                                         Atomic64 new_value) {
+   +  return __atomic_exchange_n(ptr, new_value, __ATOMIC_RELAXED);
+   +}
+   +
+   +inline Atomic64 NoBarrier_Load(volatile const Atomic64* ptr) {
+   +  return __atomic_load_n(ptr, __ATOMIC_RELAXED);
+   +}
+    #endif // defined(__LP64__)
 
-		
-*   Edit the following files
-    
-1. `/<source_root>/couchbase/tlm/cmake/Modules/CouchbaseDefinitions.cmake`
-	
-    	Add the following line in the file
-	
-			ADD_DEFINITIONS(-DWORDS_BIGENDIAN=1)
-	
-2. `/<source_root>/couchbase/forestdb/src/arch.h`
-	
-		In section  `#elif __linux__`  add following lines		
-        
-	         #if defined(__s390x__)
-             	#undef SPIN_INITIALIZER
-             	#define SPIN_INITIALIZER (spin_t)(0)
-             #endif
-			 
-		after line
-		
-			#define SPIN_INITIALIZER (spin_t)(1)
-			             
-3. `/<source_root>/couchbase/couchstore/src/views/bin/couch_view_file_merger.c`
-    
-    	Replace line ``}merge_file_type_t;``  with  ``};typedef unsigned char merge_file_type_t;``
-	
+    }  // namespace internal
+  ```  
+
+####1.4)  Build Protobuf Java Lite
+
+* Download source code of Protobuf Java Lite
+
+  ```shell
+  cd /<source_root>/
+  mkdir protobuf_javalite
+  cd protobuf_javalite
+  git clone https://github.com/google/protobuf
+  cd protobuf
+  git checkout v3.0.0-javalite
+  ```
  
-*   Run the make command and start the building procedure
+* Configure and build 
 
-		cd /<source_root>/couchbase/
-		make
+ ```shell
+  ./autogen.sh
+  LDFLAGS="-static" ./configure && \
+  sed -i "s/^LDFLAGS = -static/LDFLAGS = -all-static/g" src/Makefile 
+  make
+  sudo cp src/protoc-gen-javalite /usr/local/bin/
+  ```
+
+  _**Note:** If `./autogen.sh` fails with `Google Mock not present` error, apply below patch in file `autogen.sh`._
+   ```diff
+   @@ -31,10 +31,14 @@ fi
+  # directory is set up as an SVN external.
+  if test ! -e gmock; then
+    echo "Google Mock not present.  Fetching gmock-1.7.0 from the web..."
+ -  curl $curlopts -O https://googlemock.googlecode.com/files/gmock-1.7.0.zip
+ -  unzip -q gmock-1.7.0.zip
+ -  rm gmock-1.7.0.zip
+ -  mv gmock-1.7.0 gmock
+ +   curl $curlopts -L -O https://github.com/google/googlemock/archive/release-1.7.0.zip
+ +   unzip -q release-1.7.0.zip
+ +   rm release-1.7.0.zip
+ +   mv googlemock-release-1.7.0 gmock
+ +   curl $curlopts -L -O https://github.com/google/googletest/archive/release-1.7.0.zip
+ +   unzip -q release-1.7.0.zip
+ +   rm release-1.7.0.zip
+ +   mv googletest-release-1.7.0 gmock/gtest
+  fi
+  ```  
+
+ _**Note:** While building Protobuf, if build fails with `undefined reference to google::protobuf::` errors, apply  below patch in file `src/google/protobuf/stubs/atomicops_internals_generic_gcc.h`:_
+
+  ```diff
+  @@ -128,6 +128,23 @@ inline Atomic64 NoBarrier_CompareAndSwap(volatile Atomic64* ptr,
+   return old_value;
+   }
+
+   +inline Atomic64 NoBarrier_AtomicIncrement(volatile Atomic64* ptr,
+   +                                          Atomic64 increment) {
+   +  return __atomic_add_fetch(ptr, increment, __ATOMIC_RELAXED);
+   +}
+   +
+   +inline void NoBarrier_Store(volatile Atomic64* ptr, Atomic64 value) {
+   +  __atomic_store_n(ptr, value, __ATOMIC_RELAXED);
+   +}
+   +
+   +inline Atomic64 NoBarrier_AtomicExchange(volatile Atomic64* ptr,
+   +                                         Atomic64 new_value) {
+   +  return __atomic_exchange_n(ptr, new_value, __ATOMIC_RELAXED);
+   +}
+   +
+   +inline Atomic64 NoBarrier_Load(volatile const Atomic64* ptr) {
+   +  return __atomic_load_n(ptr, __ATOMIC_RELAXED);
+   +}
+    #endif // defined(__LP64__)
+
+    }  // namespace internal
+  ```  
+
+####1.5)  Build gRPC Java
+
+* Download gRPC Java
 		
+  ```shell
+  cd /<source_root>/
+  git clone https://github.com/linux-on-ibm-z/grpc-java
+  cd grpc-java
+  git checkout 0.15.0-s390x
+  ```
+* Build gRPC Java
+
+  ```shell
+  sudo ./gradlew build -Pprotoc=/usr/local/bin/protoc -Pprotoc-gen-javalite=/usr/local/bin/protoc-gen-javalite -x grpc-interop-testing:test -x grpc-netty:test -x grpc-protobuf:test -x grpc-protobuf-nano:test -x grpc-okhttp:test 
+  ```
+
+ _**Note:** While building gRPC Java, if build fails with an error `grpc-compiler:linkJava_pluginExecutable/usr/bin/ld:cannot find -lstdc++ `, install `libstdc++`_  
+
+####1.6)  Build Bazel
+
+* Download Bazel 
+  ```shell
+   cd /<source_root>/
+   git clone https://github.com/linux-on-ibm-z/bazel
+   cd bazel
+   git checkout 0.3.2-s390x  
+  ```
+
+* Copy required files to Bazel source code
 		
-*   Run the test cases using ctest tool
+  ```shell
+  cp /<source_root>/protobuf/src/protoc /<source_root>/bazel/third_party/protobuf/protoc-linux-s390x_64.exe
+  cp /<source_root>/protobuf/java/target/protobuf-java-3.0.0-beta-2.jar /<source_root>/bazel/third_party/protobuf/protobuf-java-3.0.0-beta-2.jar
+  cp /<source_root>/grpc_java/grpc-java/compiler/build/artifacts/java_plugin/protoc-gen-grpc-java.exe /<source_root>/bazel/third_party/grpc/protoc-gen-grpc-java-0.15.0-linux-s390x_64.exe
+  ```
+* Build Bazel
 
-		cd /<source_root>/couchbase/build/
-		ctest
-            
+  ```shell
+  ./compile.sh 
+  export PATH=$PATH:/<source_root>/bazel/output/
+  ```  
 
-#### Step 5 : Start the server
-			
-*	Use the below command to start Couchbase Server
+  _**Note:** While building Bazel, if build fails with an error `java.lang.OutOfMemoryError: Java heap space `, add below java options in `scripts/bootstrap/compile.sh`:_  
 
-		/<source_root>/couchbase/install/bin/couchbase-server -- -noinput &
+  ```diff
+  - run "${JAVAC}" -classpath "${classpath}" -sourcepath "${sourcepath}" \
+  + run "${JAVAC}" -J-Xms1g -J-Xmx1g -classpath "${classpath}" -sourcepath "${sourcepath}" \
+  ```  
+
+####1.7)  Build GCC 5.4.0 ( For RHEL and SLES only)
+  
+* Download and extract gcc
 		
-		
-	We can view the  Couchbase UI at   http://localhost:8092
+  ```shell
+  cd /<source_root>/
+  wget ftp://gcc.gnu.org/pub/gcc/releases/gcc-5.4.0/gcc-5.4.0.tar.gz
+  tar -xvzf gcc-5.4.0.tar.gz
+  cd gcc-5.4.0/
+  ./contrib/download_prerequisites
+  ```
+* Create a build directory and configure gcc to build
+
+  ```shell
+  cd /<source_root>/
+  mkdir gccbuild
+  cd gccbuild/  
+  ```
+
+ * RHEL 7.1/7.2
+ ```shell
+ ../gcc-5.4.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap --disable-multilib
+  ```
+
+ * SLES 12-SP1
+ ```shell
+../gcc-5.4.0/configure --prefix="/opt/gcc" --enable-shared --with-system-zlib --enable-threads=posix --enable-__cxa_atexit --enable-checking --enable-gnu-indirect-function --enable-languages="c,c++" --disable-bootstrap
+  ```
+ 
+ _**Note:** You can change the `-prefix="/opt/gcc"` directory to be a different installation location if you prefer, however please note the path entry will need changing later_
+
+* Build and install gcc
+
+  ```shell
+  make
+  sudo make install
+  ```
+* Update the path to match the new gcc version
+
+  ```shell
+  export PATH=/opt/gcc/bin:$PATH
+  ```
+ _**Note:** If you changed the directory in `configure`, ensure it matches above._  
+
+####1.8)  Build TensorFlow
+
+* Download TensorFlow
+  ```shell
+  cd /<source_root>/
+  git clone https://github.com/linux-on-ibm-z/tensorflow
+  cd tensorflow
+  git checkout v0.10.0-s390x
+  ```
+
+* Configure and build TensorFlow
+  ```shell
+  ./configure
+  bazel build -c opt //tensorflow/tools/pip_package:build_pip_package
+   ```
+
+ _**Note:** While building TensorFlow, if build fails with below errors, apply respective fixes:_
+
+ * Error: unknown target CPU while building BoringSSL module, add s390x support in `</source_root>/tensorflow/bazel-tensorflow/external/boringssl_git/src/include/openssl/base.h`  
+        ```diff   
+        
+        +	#elif defined(__s390x__)
+        +	#define OPENSSL_64_BIT
+         	#else
+         	#error "Unknown target CPU"
+            #endif
+        ```
+           
+ * Error: undefined references to the following four functions during linking:  
+           `NoBarrier_AtomicIncrement  `  
+           `NoBarrier_Store  `  
+           `NoBarrier_AtomicExchange  `  
+           `NoBarrier_Load  `    
+   Modify file `</source_root>/tensorflow/bazel-tensorflow/external/protobuf/src/google/protobuf/stubs/atomicops_internals_generic_gcc.h` as per below diff:   
+
+     ```diff      
+       @@ -128,6 +128,24 @@ inline Atomic64 NoBarrier_CompareAndSwap(volatile Atomic64* ptr, 
+      return old_value; 
+    } 
+    +inline Atomic64 NoBarrier_AtomicIncrement(volatile Atomic64* ptr, 
+    + Atomic64 increment) { 
+    + return __atomic_add_fetch(ptr, increment, __ATOMIC_RELAXED); 
+    +} 
+    + 
+    +inline void NoBarrier_Store(volatile Atomic64* ptr, Atomic64 value) { 
+    + __atomic_store_n(ptr, value, __ATOMIC_RELAXED); 
+    +} 
+    + 
+    +inline Atomic64 NoBarrier_AtomicExchange(volatile Atomic64* ptr, 
+    + Atomic64 new_value) { 
+    + return __atomic_exchange_n(ptr, new_value, __ATOMIC_RELAXED); 
+    +} 
+    + 
+    +inline Atomic64 NoBarrier_Load(volatile const Atomic64* ptr) { 
+    + return __atomic_load_n(ptr, __ATOMIC_RELAXED); 
+    +} 
+    + 
+    #endif // defined(__LP64__)
+   ```
+
+ * Error: `./tensorflow/core/kernels/sparse_matmul_op.h:46:26: error: 'Packet4f' does not name a type `
+ `EIGEN_DEVICE_FUNC inline Packet4f pexpand_bf16_l(const Packet4f& from) { `
+
+   Use this [patch]( https://github.com/benoitsteiner/tensorflow/commit/579438b835aafc377bba01ef6c50beca896a56bb) in file `tensorflow/core/kernels/sparse_matmul_op.h` 
+   
+
+ * Error: Internal compiler killed/gcc crashed, build using following command to restrict amount of memory used during build:  
+`bazel build -c opt --local_resources 2048,.5,1.0  //tensorflow/tools/pip_package:build_pip_package`
 
 
-##### References:
-http://www.couchbase.com/nosql-databases/couchbase-server
+* Install TensorFlow
+  ```shell
+   bazel-bin/tensorflow/tools/pip_package/build_pip_package /tmp/tensorflow_wheel
+   sudo pip install /tmp/tensorflow_wheel/tensorflow-0.10.0-py2-none-any.whl
+  ```  
+
+##Step 2: Verify TensorFlow (Optional)
+* Run TensorFlow form command Line 
+
+  ```shell
+   $ python
+    >>> import tensorflow as tf
+    >>> hello = tf.constant('Hello, TensorFlow!')
+    >>> sess = tf.Session()
+    >>> print(sess.run(hello))
+        Hello, TensorFlow!
+    >>> a = tf.constant(10)
+    >>> b = tf.constant(32)
+    >>> print(sess.run(a + b))
+       42
+    >>>
+
+  ```  
+
+##Step 3: Execute Testsuite (Optional)  
+
+* Run complete testsuite  
+
+  ```shell
+  bazel test  -c opt //tensorflow/...
+  ```
+* Run individual test 
+  ```shell
+  bazel test  -c opt //tensorflow/<module_name>:<testcase_name>
+  ```  
+    For example, 
+    ```shell
+    bazel test  -c opt //tensorflow/python/kernel_tests:topk_op_test
+    ```  
+
+  _**Note:** Currently, there are three testcase failures seen as below on which work is in progress:_  
+   `//tensorflow/python/kernel_tests:sparse_split_op_test`  
+   `//tensorflow/python/kernel_tests:string_to_hash_bucket_op_test`  
+   `//tensorflow/python/kernel_tests:sparse_matmul_op_test`  
+
+    _**Note:** Below tests are failing in v0.10.0 however passing on master:_  
+   `//tensorflow/python/kernel_tests:determinant_op_test`  
+   `//tensorflow/contrib/distributions:operator_pd_vdvt_update_test`  
+
+## References:
+   https://www.tensorflow.org/  
+   http://bazel.io/  
+   https://github.com/google/protobuf/  
+   https://github.com/tensorflow/tensorflow  
+   https://github.com/grpc/grpc-java  
+   https://github.com/bazelbuild/bazel  

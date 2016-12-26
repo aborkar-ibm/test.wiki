@@ -1,6 +1,6 @@
 # Building HBase
 
-HBase 1.2.4 can be built and tested on Linux on z Systems for  Ubuntu 16.04 by following these instructions.
+HBase 1.2.4 has been built successfully on Linux on z Systems for Ubuntu 16.04 by following these instructions.
 
 _**General Notes:**_  
 
@@ -54,10 +54,10 @@ _**General Notes:**_
          mvn test -fn
       ```
 
-_**Note:** Following test failures are observed._ 
+       _**Note:** Following test failures are observed._ 
 
-* org.apache.hadoop.hbase.filter.TestFuzzyRowFilter (consistently with openjdk)
-* org.apache.hadoop.hbase.thrift.TestThriftHttpServer (intermittently with both)
+     * org.apache.hadoop.hbase.filter.TestFuzzyRowFilter (fails consistently with openjdk)
+     * org.apache.hadoop.hbase.thrift.TestThriftHttpServer (fails intermittently with openjdk and IBM)
 
 
 
@@ -147,7 +147,7 @@ _**Note:** Following test failures are observed._
      ```
         ant
      ```
-_**Note:** The build will fail due to test case failures._ 
+_**Note:** There are some test case failures. The jar file is created in `/<source_root>/jffi-1.0.0/build/jni/libjffi-1.0.so`  _ 
 
   5. Modify `jruby-complete-1.6.8.jar` 
 

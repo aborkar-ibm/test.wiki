@@ -54,7 +54,7 @@ _**General Notes:**_
        * There are some test cases which require `HADOOP_USER_NAME`environment variable set ( for IBM java only)
 
         ```
-        export HADOOP_USER_NAME="haddop"
+        export HADOOP_USER_NAME="hadoop"
         ```  
        * Following test failures are observed
 

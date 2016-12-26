@@ -49,16 +49,17 @@ _**General Notes:**_
          mvn test -fn
       ```
 
-       _**Note:** Following test failures are observed._ 
+       _**Note:**_ 
 
-     * org.apache.hadoop.hbase.filter.TestFuzzyRowFilter (fails consistently with openjdk)
-     * org.apache.hadoop.hbase.thrift.TestThriftHttpServer (fails intermittently with openjdk and IBM java)
-     * There are some test cases which require `HADOOP_USER_NAME`environment variable set ( for IBM java only)
+       * There are some test cases which require `HADOOP_USER_NAME`environment variable set ( for IBM java only)
 
         ```
         export HADOOP_USER_NAME="haddop"
         ```  
+       * Following test failures are observed
 
+          * org.apache.hadoop.hbase.filter.TestFuzzyRowFilter (fails consistently with openjdk)
+          * org.apache.hadoop.hbase.thrift.TestThriftHttpServer (fails intermittently with openjdk and IBM java)
 
 ### Step 3: Start HBase shell
 

@@ -56,7 +56,7 @@ _**General Notes:**_
         ```
         export HADOOP_USER_NAME="hadoop"
         ```  
-       * Following test failures are observed
+       * Following test failures are observed on s390x and investigation is in progress
 
           * org.apache.hadoop.hbase.filter.TestFuzzyRowFilter (fails consistently with openjdk)
           * org.apache.hadoop.hbase.thrift.TestThriftHttpServer (fails intermittently with openjdk and IBM java)

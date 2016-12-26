@@ -28,12 +28,7 @@ _**General Notes:**_
 			sudo apt-get install -y git openjdk-8-jdk wget maven tar make gcc ant
 			
 
-### Step 2: Set environmental variables
-   ```
-        export HADOOP_USER_NAME="test"
-   ```
-
-### Step 3: Build and install HBase
+### Step 2: Build and install HBase
   1. Get the source
      ```
         cd /<source_root>/
@@ -57,11 +52,15 @@ _**General Notes:**_
        _**Note:** Following test failures are observed._ 
 
      * org.apache.hadoop.hbase.filter.TestFuzzyRowFilter (fails consistently with openjdk)
-     * org.apache.hadoop.hbase.thrift.TestThriftHttpServer (fails intermittently with openjdk and IBM)
+     * org.apache.hadoop.hbase.thrift.TestThriftHttpServer (fails intermittently with openjdk and IBM java)
+     * There are some test cases which require `HADOOP_USER_NAME`environment variable set ( for IBM java only)
+
+        ```
+        export HADOOP_USER_NAME="haddop"
+        ```  
 
 
-
-### Step 4: Start HBase shell
+### Step 3: Start HBase shell
 
   1. HBase needs a native library (libjffi-1.0.so: java foreign language interface). Get `jffi` source code and build with `ant`
 
@@ -147,7 +146,7 @@ _**General Notes:**_
      ```
         ant
      ```
-_**Note:** There are some test case failures. The jar file is created in `/<source_root>/jffi-1.0.0/build/jni/libjffi-1.0.so`  _ 
+     _**Note:** There are some test case failures. The jar file is created in /<source_root>/jffi-1.0.0/build/jni/libjffi-1.0.so`_ 
 
   5. Modify `jruby-complete-1.6.8.jar` 
 

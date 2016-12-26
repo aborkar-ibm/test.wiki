@@ -147,7 +147,7 @@ _**General Notes:**_
      ```
         ant
      ```
-     _**Note:** There are some test case failures. The jar file is created in /<source_root>/jffi-1.0.0/build/jni/libjffi-1.0.so`_ 
+     _**Note:** There are some test case failures. The jar file is created in `/<source_root>/jffi-1.0.0/build/jni/libjffi-1.0.so`_ 
 
   5. Modify `jruby-complete-1.6.8.jar` 
 

@@ -10,7 +10,7 @@ _**General Notes:**_
 
 ### Prerequisites(For IBM SDK only):
 
-  * HBase needs Hadoop jar while building. To build HBase with IBM jdk, Hadoop (2.5.1) should be built first with IBM jdk. If it not compiled then while starting the HBase shell, it will throw an error message saying `Unable to find JAAS classes:com.ibm.security.auth.LinuxPrincipal`
+  * HBase needs Hadoop jar while building. To build HBase with IBM sdk, Hadoop (2.5.1) should be built first with IBM sdk. If it not compiled then while starting the HBase shell, it will throw an error message saying `Unable to find JAAS classes:com.ibm.security.auth.LinuxPrincipal`
 
 ### Step 1: Install the dependencies 
 
@@ -65,7 +65,7 @@ _**General Notes:**_
        * Following test failures are observed on s390x and investigation is in progress
 
           * org.apache.hadoop.hbase.filter.TestFuzzyRowFilter (fails consistently with openjdk)
-          * org.apache.hadoop.hbase.thrift.TestThriftHttpServer (fails intermittently with openjdk and IBM java)
+          * org.apache.hadoop.hbase.thrift.TestThriftHttpServer (fails intermittently with openjdk and IBM sdk)
 
 ### Step 4: Start HBase shell
 

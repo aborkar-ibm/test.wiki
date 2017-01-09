@@ -22,7 +22,7 @@ _**General Notes:**_
 	
 	*  With IBM JDK   
 
-	   Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
+	   Download IBM Java 8 sdk binary from [IBM JDK 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
 			sudo apt-get update
 			sudo apt-get install -y git wget maven tar make gcc ant
@@ -33,7 +33,7 @@ _**General Notes:**_
 			sudo apt-get install -y git openjdk-8-jdk wget maven tar make gcc ant
 			
 
-### Step 2: Set Environment Variable( for IBM java only)
+### Step 2: Set Environment Variable( for IBM JDK only)
    
    To start HBase shell and there are some test cases which require `HADOOP_USER_NAME` environment variable set 
 

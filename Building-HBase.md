@@ -10,7 +10,7 @@ _**General Notes:**_
 
 ### Prerequisites:
 
-*  For builds using IBM JDK  
+*  For builds using IBM SDK  
 
       * HBase needs Hadoop jar while building. To build HBase with IBM jdk, Hadoop (2.5.1) should be built first with IBM jdk. If it not compiled then while starting the HBase shell, it will throw an error message saying `Unable to find JAAS classes:com.ibm.security.auth.LinuxPrincipal`
 
@@ -22,7 +22,7 @@ _**General Notes:**_
 	
 	*  With IBM JDK   
 
-	   Download IBM Java 8 sdk binary from [IBM JDK 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
+	   Download IBM Java 8 sdk binary from [IBM SDK 8](https://developer.ibm.com/javasdk/downloads/) and follow the instructions as per given in the link.  
 
 			sudo apt-get update
 			sudo apt-get install -y git wget maven tar make gcc ant
@@ -33,7 +33,7 @@ _**General Notes:**_
 			sudo apt-get install -y git openjdk-8-jdk wget maven tar make gcc ant
 			
 
-### Step 2: Set Environment Variable( for IBM JDK only)
+### Step 2: Set Environment Variable( for IBM SDK only)
    
    To start HBase shell and there are some test cases which require `HADOOP_USER_NAME` environment variable set 
 

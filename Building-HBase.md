@@ -18,7 +18,7 @@ _**General Notes:**_
     
  _**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._
 	
-	*  With IBM JDK   
+	*  With IBM SDK   
 
 	   Download IBM Java 8 sdk binary from [IBM SDK 8](https://developer.ibm.com/javasdk/downloads/) and follow the instructions as per given in the link.  
 

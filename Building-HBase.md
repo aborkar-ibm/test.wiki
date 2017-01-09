@@ -1,4 +1,3 @@
-
 # Building HBase
 
 HBase 1.2.4 has been built successfully on Linux on z Systems for Ubuntu 16.04 by following these instructions.
@@ -17,22 +16,22 @@ _**General Notes:**_
 
 ### Step 1: Install the dependencies 
 
-* Ubuntu 16.04
+ * Ubuntu 16.04
     
  _**Note:** Set JAVA_HOME to your defined java path. Also set JAVA_HOME/bin to PATH variable properly._
-                
-                *  With IBM JDK   
+	
+	*  With IBM JDK   
 
-                   Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
+	   Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
-                                                sudo apt-get update
-                                                sudo apt-get install -y git wget maven tar make gcc ant
+			sudo apt-get update
+			sudo apt-get install -y git wget maven tar make gcc ant
 
-                *  With Open JDK
-                                
-                                                sudo apt-get update
-                                                sudo apt-get install -y git openjdk-8-jdk wget maven tar make gcc ant
-                                                
+	*  With Open JDK
+		
+			sudo apt-get update
+			sudo apt-get install -y git openjdk-8-jdk wget maven tar make gcc ant
+			
 
 ### Step 2: Set Environment Variable( for IBM java only)
    
@@ -51,7 +50,7 @@ _**General Notes:**_
         git checkout rel/1.2.4
      ```
 
- 2. Build HBase
+  2. Build HBase
 
       ```
          mvn package -DskipTests
@@ -170,3 +169,4 @@ _**General Notes:**_
 https://hbase.apache.org/
 
 https://github.com/apache/hbase
+

@@ -34,6 +34,7 @@ sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph \
 	  ServerName localhost
 	  ```
 	 * Enable the php module by adding the below lines at the end of the configuration file.
+
 	  ```shell
 	  AddType application/x-httpd-php .php
 	  
@@ -43,6 +44,7 @@ sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph \
 	  ```
 	
 ####1.3) Download and install Zabbix server
+
 ```shell
 cd /<source_root>/
 wget http://sourceforge.net/projects/zabbix/files/ZABBIX%20Latest%20Stable/3.2.1/zabbix-3.2.1.tar.gz/download
@@ -53,6 +55,7 @@ make
 sudo make install
 ```
 ####1.4) Create a 'zabbix' user required to start Zabbix server daemon
+
 ```shell
 sudo groupadd zabbix
 sudo useradd -g zabbix zabbix

@@ -71,7 +71,7 @@ The instructions provided below specify the steps to build CouchDB Version 2.0.0
 
 
 
-2. Now install gcc-c++
+2. Install gcc-c++
 
 	SLES 11-SP4
 

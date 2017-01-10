@@ -29,7 +29,8 @@ sudo apt-get -y install wget curl vim gcc make snmp snmptrapd ceph \
 * Ubuntu 16.04
          
 	 * Add the server name at the end of the configuration file.
-	  ```shell	 
+	  
+          ```	 
 	  ServerName localhost
 	  ```
 	 * Enable the php module by adding the below lines at the end of the configuration file.

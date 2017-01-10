@@ -35,7 +35,7 @@ The instructions provided below specify the steps to build CouchDB Version 2.0.0
   -- Instructions for building Erlang 19.0 can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-Erlang)
   
 ### Building and Installing CouchDB
-1. First, install the build dependencies
+1. Install the build dependencies
 
     RHEL 6.8
     

@@ -426,19 +426,47 @@ sudo pip install wheel
     ```  
 
 
-    _**Note:** if below tests fail, add command line option `--copt=-DWORDS_BIGENDIAN` while executing tests:_  
+    _**Note:** If below tests fail, apply patch in file `bazel-tensorflow/external/farmhash_archive/farmhash-34c13ddfab0e35422f4c3979f360635a8c050260/src/farmhash.h` :_  
+
    `//tensorflow/contrib/layers:sparse_feature_cross_op_test`  
    `//tensorflow/contrib/learn:tensorflow_dataframe_test`  
    `//tensorflow/contrib/linear_optimizer:sdca_ops_test`  
    `//tensorflow/core:platform_fingerprint_test `    
+   
+     
+  ```diff   
+   }  // namespace NAMESPACE_FOR_HASH_FUNCTIONS
+   
+   +// Detect big-endian architectures and inject FARMHASH_BIG_ENDIAN flag.
+   +#if defined (__mips__)
+   +  #if defined (__MIPSEB__)
+   +    #define FARMHASH_BIG_ENDIAN 
+   +  #elif defined (__MIPSEL__)
+   +  #else
+   +    #error MIPS no endian specified
+   +  #endif
+   +#elif defined (__s390__) || defined (__s390x__)
+   +  #define FARMHASH_BIG_ENDIAN 
+   +#elif defined (__powerpc__) || defined(__powerpc64__)
+   +  #if defined (__LITTLE_ENDIAN__)
+   +  #else
+   +    #define FARMHASH_BIG_ENDIAN 
+   +  #endif
+   +#elif defined (__hppa__)
+   +  #define FARMHASH_BIG_ENDIAN 
+   +#elif defined (__sparc__)
+   +  #define FARMHASH_BIG_ENDIAN 
+   +#elif defined (__alpha__)
+   +  #define FARMHASH_BIG_ENDIAN 
+   +#endif // end detect big-endian archs
+   +
+   #endif  // FARM_HASH_H_
 
- 
-    _**Note:** Below tests are failing in v0.10.0 however passing on master:_  
-   `//tensorflow/python/kernel_tests:determinant_op_test`  
-   `//tensorflow/contrib/distributions:operator_pd_vdvt_update_test`  
+   ```    
 
-
-   _**Note:** Below test from python module is failing as it uses google/highwayhash which doesn't support big endian:_  
+   o This [issue](https://github.com/google/farmhash/issues/10) has been already opened with FarmHash community.   
+   
+   _**Note:** Below test from python module is failing as it uses google/highwayhash which generates different hash results on IBM z Systems :_  
    `//tensorflow/python/kernel_tests:string_to_hash_bucket_op_test`   
  
     o This [issue](https://github.com/google/highwayhash/issues/35) has been already opened with HighwayHash community. As per the issue, below patch can be applied in file `bazel-tensorflow/external/highwayhash/highwayhash/sip_hash.h` to pass the test. 
@@ -462,6 +490,12 @@ sudo pip install wheel
       v3 ^= packet;
 
    ```  
+
+ 
+    _**Note:** Below tests are failing in v0.10.0 however passing on master:_  
+   `//tensorflow/python/kernel_tests:determinant_op_test`  
+   `//tensorflow/contrib/distributions:operator_pd_vdvt_update_test`  
+
    
 
 ##Step 4: Clean up (Optional)  

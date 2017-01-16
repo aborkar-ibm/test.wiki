@@ -93,37 +93,13 @@ _**General Notes:**_
  	
   	**Note:** *To exit from the shell type \<ctrl\>-G, and then, once User switch command is displayed type q then return.*
 
-8. OPTIONAL Run the smoke tests:
+8. Run the smoke tests:
     ```
     cd /<source_root>/otp_src_19.0 
     make release_tests
     cd release/tests/test_server
     $ERL_TOP/bin/erl -s ts install -s ts smoke_test batch -s init stop
     ```
-    
-9. OPTIONAL Run the full functional verification test suites. This will take a long time (approximately 12 hours):
- 
-    ```
-    $ERL_TOP/bin/erl
-    ```
-    
-    Then once in the Erlang shell enter
-    
-    ```
-    ts:install(). 
-    ts:run().
-    ```
-    
- 	 **Note:** *ts:install(). installs the framework, and then ts:run(). runs all the test suites.*
-
-10. If no error is found in the smoke tests, install Erlang:
-    ```
-    cd /<source_root>/otp_src_19.0 
-    sudo make install
-    ```
-     
-   	You can now remove the <source_root> directory and invoke the Erlang shell as /usr/bin/erl and EScript as /usr/bin/escript.
-
  ### Note:
 	
     *	Based on your timezone, Smoke tests could fail 2 test cases in `time_SUITE` test suite. The test suite checks the output of `date +%Z`, and if it starts with "SAST", the test assumes that the time zone is UTC+2 all year; otherwise it assumes UTC+1 in the winter and UTC+2 in the summer (northern hemisphere). They can be fixed by editing File `time_SUITE.erl` at location `/<source_root>/otp_src_19.0/erts/emulator/test`.
@@ -141,4 +117,27 @@ _**General Notes:**_
                         _ ->
                             {?timezone,?dst_timezone}
                     end;
+    ```    
+9. Run the full functional verification test suites(OPTIONAL). This will take a long time (approximately 12 hours):
+ 
     ```
+    $ERL_TOP/bin/erl
+    ```
+    
+    Then once in the Erlang shell enter
+    
+    ```
+    ts:install(). 
+    ts:run().
+    ```
+    
+ 	 **Note:** *ts:install(). installs the framework, and then ts:run(). runs all the test suites.*
+
+10. Install Erlang
+    ```
+    cd /<source_root>/otp_src_19.0 
+    sudo make install
+    ```
+     
+   	You can now remove the <source_root> directory and invoke the Erlang shell as /usr/bin/erl and EScript as /usr/bin/escript.
+

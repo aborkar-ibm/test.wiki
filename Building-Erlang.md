@@ -104,7 +104,7 @@ _**General Notes:**_
 	
     *	Based on your timezone, Smoke tests could fail 2 test cases in `time_SUITE` test suite. The test suite checks the output of `date +%Z`, and if it starts with "SAST", the test assumes that the time zone is UTC+2 all year; otherwise it assumes UTC+1 in the winter and UTC+2 in the summer (northern hemisphere). They can be fixed by editing File `time_SUITE.erl` at location `/<source_root>/otp_src_19.0/erts/emulator/test`.
 
-    For eg: For timezone in EST following are the changes to be done in the file.
+    For example: For timezone in EST following are the changes to be done in the file.
     ```diff
     @@ -865,8 +865,8 @@
             case os:type() of
@@ -118,7 +118,7 @@ _**General Notes:**_
                             {?timezone,?dst_timezone}
                     end;
     ```    
-9. Run the full functional verification test suites(OPTIONAL). This will take a long time (approximately 12 hours):
+9. OPTIONAL - Run the full functional verification test suites. This will take a long time (approximately 12 hours):
  
     ```
     $ERL_TOP/bin/erl

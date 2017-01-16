@@ -11,7 +11,7 @@ Below versions of Erlang are available in respective distributions at the time o
 
 *    Ubuntu 16.04 has `18.3`
 
-The instructions provided below specify the steps to build Erlang version 19.0 on Linux on the IBM z Systems for RHEL 6.6/7.1, SLES 11/12 and Ubuntu 16.04.
+The instructions provided below specify the steps to build Erlang version 19.0 on Linux on the IBM z Systems for RHEL 6.6, RHEL 7.1/7.2/7.3, SLES 11/12 and Ubuntu 16.04.
 
 
 _**General Notes:**_ 	 
@@ -65,17 +65,16 @@ _**General Notes:**_
 
 5. Modify the file `/<source_root>/otp_src_19.0/lib/os_mon/src/memsup.erl` as below :
      
-      ```diff
-      @@   -700,6 +700,7 @@
-          "x86_64"  -> 64;
-          "sparc64" -> 64;
-          "amd64"   -> 64;
-      +    "s390x"   -> 64;
-          "ppc64"   -> 64;
-           _         -> 32
-       end.
-
-     ```
+    ```diff
+    @@ -700,6 +700,7 @@
+            "x86_64"  -> 64;
+            "sparc64" -> 64;
+            "amd64"   -> 64;
+    +       "s390x"   -> 64;
+            "ppc64"   -> 64;
+            _         -> 32
+         end.
+    ```
 6. Configure and make Erlang:
 
      ```
@@ -130,16 +129,16 @@ _**General Notes:**_
     *	Based on your timezone, Smoke tests could fail 2 test cases in `time_SUITE` test suite. The test suite checks the output of `date +%Z`, and if it starts with "SAST", the test assumes that the time zone is UTC+2 all year; otherwise it assumes UTC+1 in the winter and UTC+2 in the summer (northern hemisphere). They can be fixed by editing File `time_SUITE.erl` at location `/<source_root>/otp_src_19.0/erts/emulator/test`.
 
     For eg: For timezone in EST following are the changes to be done in the file.
-      ```diff
-      @@ -865,8 +865,8 @@
-              case os:type() of
-                  {unix,_} ->
-                      case os:cmd("date '+%Z'") of
-      -                   "SAST"++_ ->
-      -                       {2,2};
-      +                   "EST"++_ ->
-      +                       {-5,-4};
-                          _ ->
-                              {?timezone,?dst_timezone}
-                      end;
-      ```
+    ```diff
+    @@ -865,8 +865,8 @@
+            case os:type() of
+                {unix,_} ->
+                    case os:cmd("date '+%Z'") of
+    -                   "SAST"++_ ->
+    -                       {2,2};
+    +                   "EST"++_ ->
+    +                       {-5,-4};
+                        _ ->
+                            {?timezone,?dst_timezone}
+                    end;
+    ```

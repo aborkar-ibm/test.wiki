@@ -9,9 +9,9 @@
 The instructions provided below specify the steps to build CFC-Cosmos 0.1.0 on Linux on  IBM z Systems for RHEL 7.2, Ubuntu 16.04 .
 
 _**General Notes:**_  
-* i) _When following the steps below please use a standard permission user unless otherwise specified._
+* _When following the steps below please use a standard permission user unless otherwise specified._
 
-* ii) _A directory /\<source_root\>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+* _A directory /\<source_root\>/ will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
 
 ###  Step 1: Install the dependencies
 

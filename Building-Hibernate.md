@@ -1,7 +1,7 @@
 
 ### Building Hibernate
 
-The instructions provided below specify the steps to build Hibernate-5.2.5 on the IBM z Systems for the following distributions:
+The instructions provided below specify the steps to build Hibernate 5.2.5 on the IBM z Systems for the following distributions:
 
 * RHEL (6.8, 7.1, 7.2, 7.3)
 * SLES (11 SP4, 12, 12 SP1, 12 SP2)
@@ -36,7 +36,7 @@ _**General Notes:**_
 		 sudo yum install -y git java-1.8.0-openjdk.s390x java-1.8.0-openjdk-devel.s390x
 
 	
-   * SLES 11 SP4
+   * SLES (11 SP4, SP 12)
 		
 	With IBM SDK:
 		
@@ -47,20 +47,7 @@ _**General Notes:**_
 	
     *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
 
-      
-  
-   * SLES 12
-		
-	With IBM SDK:
-		
-		
-         sudo zypper install -y git  wget 
-			
-		
-	
-    *  Download IBM Java 8 sdk binary from [IBM Java 8](http://www.ibm.com/developerworks/java/jdk/linux/download.html) and follow the instructions as per given in the link.  
-
-    			
+   			
    * SLES (12 SP1, 12 SP2)
 		
 	With IBM SDK:
@@ -143,7 +130,7 @@ _**General Notes:**_
     ./gradlew test 
    ```
 	
-_**Note:** With IBM SDK, there are test case failures in which are also observed on Intel x86 VM. These failures can be ignored.
+_**Note:** With IBM SDK, there are test case failures  which are also observed on Intel x86 VM. These failures can be ignored.
 2 tests from CriteriaLockingTest and 1 test from LockNoneWarmingTest fail with IBM SDK._
   
 ### References  

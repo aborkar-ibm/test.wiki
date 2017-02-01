@@ -106,26 +106,21 @@ _**General Notes:**_
     -distributionUrl=https\://services.gradle.org/distributions/gradle-3.0-milestone-1-bin.zip
     +distributionUrl=https\://services.gradle.org/distributions/gradle-3.1-bin.zip
     ```
- 
- 
-  * Create the required directory
-    ```bash
-     mkdir -p $HOME/.gem/jruby/1.9
-    ```
 
   * Build Hibernate  
     ```bash
+	 mkdir -p $HOME/.gem/jruby/1.9
      ./gradlew build -x :documentation:renderGettingStartedGuides -x :documentation:renderIntegrationGuide -x :documentation:renderUserGuide -x test
     ```  
 	
 ### Step 4: Run Testcases (Optional)
    
-   With IBM SDK
+   * With IBM SDK
    ```bash
      ./gradlew test -Dtests.haltonfailure=false --continue
    ```  
 	
-   With Open JDK
+   * With Open JDK
    ```bash
     ./gradlew test 
    ```

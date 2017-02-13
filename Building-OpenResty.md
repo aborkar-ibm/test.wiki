@@ -5,6 +5,10 @@ The instructions provided below specify the steps to build OpenResty 1.9.15.1 on
 * SLES (12, 12 SP1, 12 SP2) 
 * Ubuntu (16.04, 16.10) 
 
+### Prerequisites:
+  * LuaJIT 
+  -- Instructions for building LuaJIT can be found [here]()
+
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
@@ -43,20 +47,12 @@ _**General Notes:**_
     git clone https://github.com/openresty/openresty.git
     cd openresty
     git checkout v1.9.15.1
-    cd /<source_root>
-    git clone https://github.com/linux-on-ibm-z/LuaJIT.git
-    cd /<source_root>/LuaJIT/
-    git checkout v2.1
+    
 
-### Step 4: Build and install OpenResty with LuaJIT
+### Step 4: Build and install OpenResty 
 
 	cd /<source_root>/openresty
 	make
-	cd /<source_root>/LuaJIT	
-	make
-	sudo make install
-	rm -rf /<source_root>/openresty/openresty-1.9.15.1/bundle/LuaJIT-2.1-20160517/
-	cp -r /<source_root>/LuaJIT /<source_root>/openresty/openresty-1.9.15.1/bundle/LuaJIT-2.1-20160517/
 	cd /<source_root>/openresty/openresty-1.9.15.1
 	./configure --without-http_redis2_module --with-http_iconv_module --with-http_postgres_module  -j2 
 	make -j2 

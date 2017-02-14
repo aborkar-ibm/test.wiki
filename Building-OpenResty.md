@@ -7,7 +7,7 @@ The instructions provided below specify the steps to build OpenResty 1.9.15.1 on
 
 ### Prerequisites:
   * LuaJIT 
-  -- Instructions for building LuaJIT can be found [here]()
+  -- Instructions for building LuaJIT can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-LuaJIT)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._

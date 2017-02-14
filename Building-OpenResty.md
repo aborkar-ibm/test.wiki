@@ -7,7 +7,7 @@ The instructions provided below specify the steps to build OpenResty 1.9.15.1 on
 
 ### Prerequisites:
   * LuaJIT 
-  -- Instructions for building LuaJIT can be found [here](https://github.com/linux-on-ibm-z/docs/wiki/Building-LuaJIT)
+  -- Instructions for building LuaJIT can be found [here]( https://github.com/linux-on-ibm-z/docs/wiki/Building-LuaJIT)
 
 _**General Notes:**_  
 * _When following the steps below please use a standard permission user unless otherwise specified._
@@ -67,6 +67,8 @@ _**General Notes:**_
 ### Step 6: Install cpan modules
 
 	sudo cpan Cwd IPC::Run3 Test::Base Test::LongString
+	
+_Note: For options prompted please select the default option._	
 
 ### Step 7: Edit file `/<source_root>/openresty/t/sanity.t`
 

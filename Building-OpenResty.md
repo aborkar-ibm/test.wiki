@@ -50,9 +50,10 @@ _**General Notes:**_
     
 
 ### Step 4: Build and install OpenResty 
-
-	cd /<source_root>/openresty
-	make
+    
+    make	
+    rm -rf /<source_root>/openresty/openresty-1.9.15.1/bundle/LuaJIT-2.1-20160517/
+	cp -r /<source_root>/LuaJIT /<source_root>/openresty/openresty-1.9.15.1/bundle/LuaJIT-2.1-20160517/
 	cd /<source_root>/openresty/openresty-1.9.15.1
 	./configure --without-http_redis2_module --with-http_iconv_module --with-http_postgres_module  -j2 
 	make -j2 

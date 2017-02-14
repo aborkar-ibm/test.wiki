@@ -44,6 +44,7 @@ _**General Notes:**_
   cd /<source_root>/LuaJIT/
   make
   sudo make install
+  sudo ln -s luajit-2.1.0-beta2 /usr/local/bin/luajit
   ```
 
 ##References:

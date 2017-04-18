@@ -1,3 +1,8 @@
+<!---PACKAGE:cAdvisor--->
+<!---DISTRO:SLES 12:0.24.1--->
+<!---DISTRO:RHEL 7.1:0.24.1--->
+<!---DISTRO:Ubuntu 16.x:0.24.1--->
+
 # Building cAdvisor
 
 Below versions of cAdvisor are available in respective distributions at the time of this recipe creation:
@@ -10,9 +15,9 @@ The instructions provided below specify the steps to build cAdvisor version 0.25
 * Ubuntu (16.04, 16.10)
 
 _**General Notes:**_   
-* _When following the steps below please use a standard permission user unless otherwise specified._     
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
-* _It is recommended to use `cadvisor 0.25.0` on Kernel version >= 4.4. Otherwise use may face incorrect data metrics._
+- _When following the steps below please use a standard permission user unless otherwise specified._     
+- _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+- _It is recommended to use `cadvisor 0.25.0` on Kernel version >= 4.4. Otherwise user may face incorrect data metrics._
 
 ### Prerequisites:
 * go (Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe)  _For Ubuntu, use apt-get to install golang package from the repository._
@@ -25,18 +30,18 @@ _**General Notes:**_
 
     * RHEL (7.1, 7.2, 7.3) 
       ```
-        sudo yum install -y git libseccomp-devel
+      sudo yum install -y git libseccomp-devel
       ```
 
-    * SLES (12, 12 SP1, 12 SP2)
+    * SLES (12, 12 SP1, 12 SP2)  
       ```
-        sudo zypper install -y git libseccomp-devel
+      sudo zypper install -y git libseccomp-devel
       ```
 
-    * Ubuntu (16.04, 16.10)
+    * Ubuntu (16.04, 16.10)  
       ```
-        sudo apt-get update
-        sudo apt-get install -y git golang libseccomp-dev
+      sudo apt-get update
+      sudo apt-get install -y git golang libseccomp-dev
       ```
 	
 2. Export go path
@@ -108,24 +113,24 @@ _**General Notes:**_
     ```
 
 10. (Optional) Run unit tests  
-  * Modify all `.go` files inside $GOPATH/src/github.com/google/cadvisor/vendor/github.com/Microsoft/go-winio to add following check for skipping Windows Operating system related test cases:
+    * Modify all `.go` files inside $GOPATH/src/github.com/google/cadvisor/vendor/github.com/Microsoft/go-winio to add following check for skipping Windows Operating system related test cases:
 
-    ```diff
-    +// +build windows
-    +
-    package winio
-    ```
+      ```diff
+      +// +build windows
+      +
+      package winio
+      ```
 
-    _**Note:** These test cases failures were also observed on x86 platform._
-  * Run test cases
-    ```
-    cd $GOPATH/src/github.com/google/cadvisor 
-    godep go test ./... -test.short
+      _**Note:** These test cases failures were also observed on x86 platform._
+    * Run test cases
+      ```
+      cd $GOPATH/src/github.com/google/cadvisor 
+      godep go test ./... -test.short
 
-    ```
+      ```
 
-   _**Note:**_ 
-    Ignore `TestTopology` failure as it is known issue on system Z.
+     _**Note:**_ 
+      Ignore `TestTopology` failure as it is known issue on IBM z Systems.
 
 
 11. Run cAdvisor
@@ -144,3 +149,4 @@ _**Note:**_
 	
 #### References:
 * https://github.com/google/cadvisor
+

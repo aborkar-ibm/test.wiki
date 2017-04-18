@@ -24,20 +24,20 @@ _**General Notes:**_
 1. Install following dependency
 
     * RHEL (7.1, 7.2, 7.3) 
-    ```
+      ```
     sudo yum install -y git libseccomp-devel
-    ```
+      ```
 
-    *	SLES (12, 12 SP1, 12 SP2)
-    ```
-    sudo zypper install -y git libseccomp-devel
-    ```
+    * SLES (12, 12 SP1, 12 SP2)
+      ```
+      sudo zypper install -y git libseccomp-devel
+      ```
 
     * Ubuntu (16.04, 16.10)
-    ```
-    sudo apt-get update
-    sudo apt-get install -y git golang libseccomp-dev
-    ```
+      ```
+      sudo apt-get update
+      sudo apt-get install -y git golang libseccomp-dev
+      ```
 	
 2. Export go path
  

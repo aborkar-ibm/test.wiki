@@ -10,9 +10,9 @@ The instructions provided below specify the steps to build cAdvisor version 0.25
 * Ubuntu (16.04, 16.10)
 
 _**General Notes:**_   
-- _When following the steps below please use a standard permission user unless otherwise specified._     
-- _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
-- _It is recommended to use `cadvisor 0.25.0` on Kernel version >= 4.4. Otherwise use may face incorrect data metrics._
+* _When following the steps below please use a standard permission user unless otherwise specified._     
+* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writeable directory anywhere you'd like to place it._
+* _It is recommended to use `cadvisor 0.25.0` on Kernel version >= 4.4. Otherwise use may face incorrect data metrics._
 
 ### Prerequisites:
 * go (Refer [go](https://github.com/linux-on-ibm-z/docs/wiki/Building-Go) recipe)  _For Ubuntu, use apt-get to install golang package from the repository._
@@ -25,18 +25,18 @@ _**General Notes:**_
 
     * RHEL (7.1, 7.2, 7.3) 
       ```
-    sudo yum install -y git libseccomp-devel
+        sudo yum install -y git libseccomp-devel
       ```
 
     * SLES (12, 12 SP1, 12 SP2)
       ```
-      sudo zypper install -y git libseccomp-devel
+        sudo zypper install -y git libseccomp-devel
       ```
 
     * Ubuntu (16.04, 16.10)
       ```
-      sudo apt-get update
-      sudo apt-get install -y git golang libseccomp-dev
+        sudo apt-get update
+        sudo apt-get install -y git golang libseccomp-dev
       ```
 	
 2. Export go path

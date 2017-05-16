@@ -1,7 +1,7 @@
 # Building ScyllaDB
 
-ScyllaDB (https://github.com/scylladb/scylla) , a modern, open source, NoSQL database.
-The instructions provided below specify the steps to build ScyllaDB 1.3 on the IBM z Systems for following distributions:
+ScyllaDB (https://github.com/scylladb/scylla) is a modern open source NoSQL database.
+The instructions provided below specify the steps to build ScyllaDB 1.3 on IBM z Systems for following distributions:
 
 * RHEL (7.1, 7.2, 7.3)
 * Ubuntu (16.04, 16.10)
@@ -41,12 +41,12 @@ git submodule init
 git submodule update --init --recursive
 ```
 
-## STEP4: Configure scyllaDB
+## STEP4: Configure ScyllaDB
 
 `./configure.py --mode=release --with=scylla --disable-xen`
 
 
-## STEP5: Make Changes to the build scripts `build.ninja`
+## STEP5: Make changes to the build script `build.ninja`
 
 
 `-march=nehalem` is an Intel target, change it to `-march=zEC12` to support s390x.
@@ -85,7 +85,7 @@ ninja -j8
 1. Remove the include statement of `smmintrin.h` which is Intel specific, for the crc32 function calls in this module
 2. Comment out all the function calls of `_mm_crc32_*()`. This should be replaced by Boost library's CRC32 utility or the CRC32-S390x implementation in the future.
 
-The following is the `diff` log for the changes, in short, replace the `_mm_crc32_` function calls with `0`, this is to skip CRC32 checksum in the server.
+Replace the `_mm_crc32_` function calls with `0`, to skip CRC32 checksum in the server. The following is the `diff` log for the changes.
 
 ```c++
 diff --git a/utils/crc.hh b/utils/crc.hh

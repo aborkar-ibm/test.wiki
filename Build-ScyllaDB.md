@@ -1,30 +1,24 @@
-# ScyllaDB
+# Building ScyllaDB
 
-# Building ScyllaDB on Linux on z Systems
+ScyllaDB (https://github.com/scylladb/scylla) , a modern, open source, NoSQL database.
+The instructions provided below specify the steps to build ScyllaDB 1.3 on the IBM z Systems for following distributions:
 
-Scylla (https://github.com/scylladb/scylla) is a new approach to NoSQL data store design, optimized for modern hardware. The typical design of NoSQL data stores (left) consists of a JVM which runs on top of Linux, utilizes the page cache, and uses complex memory allocation strategies to “trick” the JVM garbage collector to avoid stop-the-world pauses. Such a design suffers from sudden latency hiccups, expensive locking, and low throughput due to low processor utilization.
-
-![Image of Yaktocat](http://www.scylladb.com/wp-content/uploads/architecture.png)
-
-The Scylla design, right, is based on a modern shared-nothing approach. Scylla runs multiple engines, one per core, each with its own memory, CPU and multi-queue NIC. We can easily reach 1 million CQL operations on a single commodity server. In addition, Scylla targets consistent low latency, under 1 ms, for inserts, deletes, and reads.
-
-credit: scylladb.com
-
-At the moment, ScyllaDB is not available in the supported operating systems yet. Following these instructions, ScyllaDB can be built on RHEL7+, SLES12+ and Ubuntu 16.04+ on Linux on z Systems
-
+* RHEL (7.1, 7.2, 7.3)
+* Ubuntu (16.04, 16.10)
 
 ## Prerequisite
 
-- GCC 5.2
-- ninja (https://github.com/ninja-build/ninja)
-- ragel (https://github.com/bnoordhuis/ragel)
-- thrift (https://thrift.apache.org/docs/install/)
-- yamlcpp 0.5.3 (https://github.com/jbeder/yaml-cpp/blob/master/install.txt)
-- antlr3 (https://github.com/linux-on-ibm-z/docs/wiki/Building-ANTLR-3)
-- Boost Library 1.55 (http://www.boost.org/doc/libs/1_55_0/doc/html/bbv2/installation.html)
-- libcrypto (https://github.com/openssl/openssl/blob/master/INSTALL)
-- jsoncpp-1.7.7 (https://github.com/open-source-parsers/jsoncpp)
-- lz4 (https://github.com/lz4/lz4)
+* GCC 5.2
+* ninja (https://github.com/ninja-build/ninja)
+* ragel (https://github.com/bnoordhuis/ragel)
+* thrift (https://thrift.apache.org/docs/install/)
+* yamlcpp 0.5.3 (https://github.com/jbeder/yaml-cpp/blob/master/install.txt)
+* Boost Library 1.55 (http://www.boost.org/doc/libs/1_55_0/doc/html/bbv2/installation.html)
+* libcrypto (https://github.com/openssl/openssl/blob/master/INSTALL)
+* jsoncpp-1.7.7 (https://github.com/open-source-parsers/jsoncpp)
+* lz4 (https://github.com/lz4/lz4)
+* python3 (https://docs.python.org/3/using/unix.html) 
+* AntLR3 (follow this instruction to install AntLR on z platform: https://github.com/linux-on-ibm-z/docs/wiki/Building-ANTLR-3)
 
 ## STEP1: Download the source code
 
@@ -268,12 +262,12 @@ ninja -j2
 ./build/release/scylla --datadir tmp --commitlog-directory tmp --smp 1
 ```
 
-* For more run options:
+* For more options, please consult:
 ```
 ./build/release/scylla --help
 ```
 
 # Reference
 
-https://github.com/scylladb/scylla
-https://github.com/scylladb/seastar/wiki/Building-Seastar
+* https://github.com/scylladb/scylla
+* https://github.com/scylladb/seastar/wiki/Building-Seastar

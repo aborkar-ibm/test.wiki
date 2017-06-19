@@ -81,7 +81,7 @@ Clone sample test cases
   ```
 Modify `/<source_root>/`/sonar-scanner-3.0.3.778-linux/bin/sonar-scanner to use system JVM
   ```bash
-        use_embedded_jre=false
+    use_embedded_jre=false
   ```
 Run scanner for Java
   ```bash

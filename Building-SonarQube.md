@@ -68,16 +68,16 @@ Apart from installing a supported OpenJDK, there are no special steps required t
 ### Step 3: Running SonarQube
 
   ```bash
-        cd `/<source_root>/`/sonarqube-6.3.1/lib/
-        java -jar sonar-application-6.3.1.jar
+    cd `/<source_root>/`/sonarqube-6.3.1/lib/
+    java -jar sonar-application-6.3.1.jar
   ```
 
 ### Step 4: Run Testcases which cover Java, JavaScript, Python, PHP and more (Optional)
 
 Clone sample test cases
   ```bash
-        cd `/<source_root>/`
-        git clone https://github.com/khatilov/sonar-examples.git
+    cd `/<source_root>/`
+    git clone https://github.com/khatilov/sonar-examples.git
   ```
 Modify `/<source_root>/`/sonar-scanner-3.0.3.778-linux/bin/sonar-scanner to use system JVM
   ```bash
@@ -85,8 +85,8 @@ Modify `/<source_root>/`/sonar-scanner-3.0.3.778-linux/bin/sonar-scanner to use 
   ```
 Run scanner for Java
   ```bash
-        cd /<source_root>/sonar-examples/projects/languages/java/sonar-runner/java-sonar-runner-simple/
-        /<source_root>/sonar-scanner-3.0.3.778-linux/bin/sonar-scanner
+    cd /<source_root>/sonar-examples/projects/languages/java/sonar-runner/java-sonar-runner-simple/
+    /<source_root>/sonar-scanner-3.0.3.778-linux/bin/sonar-scanner
   ```
 Once the scanner completes its analysis results will be posted to SonarQube server for viewing. Results can be accessed by pointing a supported browser to http://your.sonarqube.server:9000/
 

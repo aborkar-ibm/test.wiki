@@ -94,10 +94,13 @@ You might find the following error while  building  module `Zeppelin: web Applic
 You can run the following commands to resolve the above error and continue the build:
 	
     cd /home/$USER/.m2/repository/com/github/eirslett/node/6.9.1/
-    tar xvf node-6.9.1-linux-x86.tar.gz
-    cp /home/$USER/.m2/repository/com/github/eirslett/node/6.9.1/node-v6.9.1-linux-x86/bin/node node_old
-	cp <IBM_NODE_HOME>/ibm/node/bin/node  /home/$USER/.m2/repository/com/github/eirslett/node/6.9.1/node-v6.9.1-linux-x86/bin/node
-    sudo tar czf node-6.9.1-linux-x86.tar.gz node-v6.9.1-linux-x86
+	wget https://nodejs.org/dist/v6.9.1/node-v6.9.1-linux-s390x.tar.gz
+	mv node-6.9.1-linux-x86.tar.gz node-6.9.1-linux-x86.tar.gz_old
+	mv node-v6.9.1-linux-s390x.tar.gz node-6.9.1-linux-x86.tar.gz
+	tar xvf node-6.9.1-linux-x86.tar.gz
+	mv node-v6.9.1-linux-s390x node-v6.9.1-linux-x86
+	tar czf node-6.9.1-linux-x86.tar.gz node-v6.9.1-linux-x86
+	
     
 ### Step 3 : Testing (Optional)
 
@@ -125,3 +128,5 @@ mvn clean package
   
 ### References
 * https://zeppelin.apache.org/
+
+

@@ -17,13 +17,13 @@ _**General Notes:**_
 
 * Ubuntu (16.04)
 
-    First, make sure you have enabled the source packages in the sources list. You can do this by adding the location of the source packages, including URL, distribution name and component name, to `/etc/apt/sources.list`.
+    Make sure you have enabled the source packages in the sources list. You can do this by adding the location of the source packages, including URL, distribution name and component name, to `/etc/apt/sources.list`.
 
     ```shell
     sudo echo "deb-src http://archive.ubuntu.com/ubuntu/ xenial main" >> /etc/apt/sources.list
     ```
 
-    Then update the packages index and install the build dependencies via apt. Notice that `apt build-dep` does not support Python 3.6 yet. However Python 3.6 has the same dependency requirements as Python 3.5.
+    Update the packages index and install the build dependencies via apt. Notice that `apt build-dep` does not support Python 3.6 yet. However Python 3.6 has the same dependency requirements as Python 3.5.
 
     ```shell
     sudo apt update
@@ -32,21 +32,19 @@ _**General Notes:**_
     ```
 
 *   RHEL (7.1, 7.2, 7.3)
-(add later when after trying docker)
 
     ```shell
     sudo yum install bzip2-devel sqlite-devel xz-devel tk-devel gdbm-devel readline-devel openssl-devel
     ```
 
 *   SLES (12 SP1)
-(add later when after trying docker)
 
     ```shell
     sudo zypper install libbz2-devel sqlite3-devel xz-devel tk-devel gdbm-devel readline-devel
     ```
 
 ### 2. Downloading Miniconda Installation Script
-Get the installation script which will be modified later. Either download it from https://conda.io/miniconda.html choosing python3.6, Linux 64-bit bash installer or run the command:
+Download the installation script for Miniconda. Either download it from https://conda.io/miniconda.html choosing python3.6, Linux 64-bit bash installer or run the command:
 ```shell
 wget https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
 ```

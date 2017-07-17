@@ -6,7 +6,7 @@ Use the instructions provided here to build an Anaconda package. You must comple
 
 _**General Notes:**_
 
-* _The Python version <x.y> must use major.minor format. For example, 3.6, 3.5, or 2.7._
+* _The Python version <x.y> must use '''major.minor''' format. For example, 3.6, 3.5, or 2.7._
 
 * _The instruction focus on the basic conda-build functionalities. For advanced topics on conda-build, see the official documentation at: https://conda.io/docs/building/build.html._
 

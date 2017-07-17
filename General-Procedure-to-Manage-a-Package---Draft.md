@@ -1,14 +1,14 @@
-# General Procedure to Manage a Package
+# Managing a Package
 
-This instruction describes the general procedure to build an Anaconda package. Please follow this procedure on each package needed to be built. This instruction is based on the following distributions:
+Use the instructions provided here to build an Anaconda package. You must complete this procedure on each package that you want to built. The instructions are based on the following distributions:
 
 *   Ubuntu (16.04, 16.10)
 
 _**General Notes:**_
 
-* _The Python version <x.y> is should be in major.minor format, for example 3.6, 3.5 or 2.7._
+* _The Python version <x.y> must use major.minor format. For example, 3.6, 3.5, or 2.7._
 
-* _This instruction will only focus on the basic conda-build functionalities. For more advanced topics on conda-build please refer to the official documentation https://conda.io/docs/building/build.html._
+* _The instruction focus on the basic conda-build functionalities. For advanced topics on conda-build, see the official documentation at: https://conda.io/docs/building/build.html._
 
 * _When following the steps below please use a standard permission user unless otherwise specified._
 

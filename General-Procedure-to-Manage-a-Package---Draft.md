@@ -1,26 +1,29 @@
 # Managing a Package
 
-Use the instructions provided here to build an Anaconda package. You must complete this procedure on each package that you want to built. The instructions are based on the following distributions:
+Use the procedures provided in this page to build an Anaconda package. You must complete these procedures on each package that you want to built. The instructions to build the package are based on the following distributions:
 
 *   Ubuntu (16.04, 16.10)
 
-_**General Notes:**_
+_**Notes:**_
 
-* _The Python version <x.y> must use '''major.minor''' format. For example, 3.6, 3.5, or 2.7._
+* _The Python version <x.y> must use major.minor format. For example, 3.6, 3.5, or 2.7._
 
-* _The instruction focus on the basic conda-build functionalities. For advanced topics on conda-build, see the official documentation at: https://conda.io/docs/building/build.html._
+* _The instructions provide basic conda-build functionalities. For advanced topics about conda-build, see the official documentation at: https://conda.io/docs/building/build.html._
 
-* _When following the steps below please use a standard permission user unless otherwise specified._
+* _Use a standard permission user role to complete the build procedures, unless otherwise specified._
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+* _The instructions refer to a `/<source_root>/` directory that is a temporary writable directory and can placed at any location._
 
-* _Please use Python 3.5 recipes to build Python 3.6 packages since Python 3.6 is not supported by conda skeleton._
+* _Use Python 3.5 recipes to build Python 3.6 packages, as Python 3.6 packages are not supported by conda skeleton._
 
 ### 1. Installing the Package
 
-Search the package on https://anaconda.org/. If the package is platform sensitive, e.g. the platform is not noarch, please build the package from recipe following instructions in [step 2](#2-building-the-package-from-recipe). Otherwise try to install the package in a temporary environment, i.e. `temp_env`.
+Complete the following steps to install 
 
-**Note:** If you want to install the package in Anaconda root environment, please skip the `source activate temp_env` command.
+1. Search the package on https://anaconda.org/. 
+If the package is platform sensitive. For example, if the platform is not noarch, then you must build the package from recipe following instructions in [step 2](#2-building-the-package-from-recipe). Otherwise try to install the package in a temporary environment, i.e. `temp_env`.
+
+**Note:** If you want to install the package in Anaconda root environment, skip the `source activate temp_env` command.
 
 ```shell
 $ conda create -n temp_env python=<x.y>
@@ -29,14 +32,14 @@ $ source activate temp_env
 (temp_env) $ source deactivate
 ```
 
-Then investigate the package to see if there are any x86_64 binaries or libraries using `file` command.
+2. Run the following `file` command to check whether the package contains any x86_64 binaries or libraries:
 ```shell
 cd /<source_root>/miniconda3/pkgs/<package-name>-<version>_<build>/
 for dir in `find . -type d`; do file $dir/*; done
 ...
 ```
 
-If any of the following messages are prompted, please build the package from recipe following instructions in section 2.
+3. If the following message is displayed, then you must please build the package from recipe following instructions in section 2.
 ```
 lib/some-file.so:      ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
 bin/some-executable:   ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.9, not stripped

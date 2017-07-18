@@ -101,7 +101,7 @@ The error message is displayed when `<package-name>` cannot be found in the `PyP
 
 Complete any one of the following steps to create a recipe:
 * [Approach 1 - Creating a recipe by using Anaconda package tarball](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#approach-1---creating-a-recipe-by-using-anaconda-package-tarball)
-* [Approach 2 - Creating a recipe by using conda-recipe repository](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#approach-2---creating-a-recipe-by-using-conda-recipe-repository)
+* [Approach 2 - Creating a recipe by using conda-recipe repo](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#approach-2---creating-a-recipe-by-using-conda-recipe-repository)
 
 ###### **Approach 1 - Creating a recipe by using Anaconda package tarball**
 
@@ -137,7 +137,7 @@ The tarball will be extracted automatically in the `/<source_root>/miniconda3/pk
    $ mv recipe <package-name-recipe>
    ```
 
-###### **Approach 2 - Creating a recipe by using conda-recipe repository**
+###### **Approach 2 - Creating a recipe by using conda-recipe repo**
 
    If the recipe exists in the `conda-recipe repository` at https://github.com/conda/conda-recipes, then use the recipe:
 

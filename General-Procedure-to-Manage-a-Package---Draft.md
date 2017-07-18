@@ -8,7 +8,7 @@ _**Notes:**_
 
 * _The Python version must use major.minor (<x.y>) format. For example, 3.6, 3.5, or 2.7._
 
-* _The procedures documented here provide steps to build a package with basic conda-build functionalities. For advanced topics about conda-build, see the official documentation at: https://conda.io/docs/building/build.html._
+* _The procedures documented here uses the basic conda-build functionalities. For more information about conda-build, see the official documentation at: https://conda.io/docs/building/build.html._
 
 * _Use a standard permission user role to complete the build procedures, unless otherwise specified._
 
@@ -16,11 +16,11 @@ _**Notes:**_
 
 * _Use Python 3.5 recipes to build Python 3.6 packages, as Python 3.6 packages are not supported by conda skeleton._
 
-### 1. Installing Anaconda Package
+## 1. Installing Anaconda Package
 
 Complete the following steps to install the Anaconda package:
 
-1. Search the package that you want to install at https://anaconda.org/. 
+1. Search the package that you want to install at the following location: https://anaconda.org/. 
 If the package is platform sensitive. For example, if the platform is not noarch, then you must build the package by using the recipe provided in [step 2](#2-building-the-package-from-recipe). Otherwise, you can also try to install the package in a temporary environment, `temp_env`.
 
 2. Run the following command to install the package:
@@ -57,9 +57,9 @@ cp /<source_root>/miniconda3/pkgs/<package-name>-<version>_<build>.tar.bz2 /<sou
 conda index /<source_root>/miniconda3/conda-bld/
 ```
 
-# 2. Building Anaconda Package from Recipe
+## 2. Building Anaconda Package from Recipe
 
-## 2.1. Creating Recipe
+### 2.1. Creating Recipe
 
 Complete the following steps to create a build recipe:
 
@@ -83,11 +83,12 @@ mv <package-name> <package-name-recipe>
 
 You must complete the steps provided in the [Troubleshooting recipe build errors] section.
 
-### 2.1.1 Troubleshooting recipe build errors
+#### 2.1.1 Troubleshooting recipe build errors
 
-#### 2.1.1.1 Troubleshooting Error 1: `Could not find any versions of package <package-name>`
+##### 2.1.1.1 Troubleshooting Error 1: `Could not find any versions of package <package-name>`
 
 **Problem**
+
 The error message is displayed when `<package-name>` cannot be found in the `PyPI` repository. You must double-check whether the package name is spelled correctly. You can also replace underscores `_` with dashes `-` in the package name and run the `conda skeleton pypi` again. If the command fails and displays the same error message again, then you must complete any one of the steps mentioned in the [Solution] section.
 
 **Note:** 
@@ -141,7 +142,7 @@ The tarball will be untarred automatically in the `/<source_root>/miniconda3/pkg
    cp -r conda-recipes/path/to/<package-name> <package-name-recipe>
    ```
 
-#### 2.1.1.2 Troubleshooting Error 2: `command failed: /<source_root>/miniconda3/conda-bld/...`
+##### 2.1.1.2 Troubleshooting Error 2: `command failed: /<source_root>/miniconda3/conda-bld/...`
 **Problem**
 The error is usually caused by missing dependencies in the test phase. 
 
@@ -201,7 +202,7 @@ vim <package-name-recipe>/meta.yaml
 
 **Note:** The cause of the missing dependencies in the recipe error is not z specific. Building packages on other platforms might also encounter the same error.
 
-#### 2.2. Building Package from Recipe
+### 2.2. Building Package from Recipe
 
 Build the package by using the following command:
 ```shell

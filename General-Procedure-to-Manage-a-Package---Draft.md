@@ -71,18 +71,18 @@ Complete the following steps to create a build recipe:
    ```
 2. Complete any one of the following steps, based on whether the command fails or succeeds: 
     
-   * If the command succeeds, then a new directory, `<package-name>` is created. The directory must contain `meta.yaml` and `build.sh` files. If the files are present in the directory, then you can complete the steps provided in the [Building Package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#22-building-package-from-recipe)section, and use the directory as the recipe.
+* If the command succeeds, then a new directory, `<package-name>` is created. The directory must contain `meta.yaml` and `build.sh` files. If the files are present in the directory, then you can complete the steps provided in the [Building package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#22-building-package-from-recipe) section, and use the directory as the recipe.
     
    ```shell
    mv <package-name> <package-name-recipe>
    ```
    
-   * If the command fails, then any one of the following error messages are displayed:
+* If the command fails, then any one of the following error messages are displayed:
     
      * Error 1: `Error: Could not find any versions of package <package-name>`
      * Error 2: `Error: command failed: /<source_root>/miniconda3/conda-bld/...`
 
-     You must complete the steps provided in the [Troubleshooting recipe build errors](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#211-troubleshooting-recipe-build-errors) section.
+     You must complete the steps provided in the [Troubleshooting recipe build errors](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#211-troubleshooting-recipe-build-errors) section to resolve the errors.
 
 #### 2.1.1 Troubleshooting recipe build errors
 
@@ -100,10 +100,10 @@ The error message is displayed when `<package-name>` cannot be found in the `PyP
 **Solution** 
 
 Complete any one of the following steps to create a recipe:
-* Approach 1 - Creating a recipe by using Anaconda package tarball
-* Approach 2 - Creating a recipe by using conda-recipe repository
+* [Approach 1 - Creating a recipe by using Anaconda package tarball](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#approach-1---creating-a-recipe-by-using-anaconda-package-tarball)
+* [Approach 2 - Creating a recipe by using conda-recipe repository](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#approach-2---creating-a-recipe-by-using-conda-recipe-repository)
 
-###### Approach 1 - Creating a recipe by using Anaconda package tarball
+###### **Approach 1 - Creating a recipe by using Anaconda package tarball**
 
 To create a recipe by using the Anaconda package tarball, complete the following steps:
 
@@ -137,7 +137,7 @@ The tarball will be untarred automatically in the `/<source_root>/miniconda3/pkg
    $ mv recipe <package-name-recipe>
    ```
 
-###### Approach 2 - Creating a recipe by using conda-recipe repository
+###### **Approach 2 - Creating a recipe by using conda-recipe repository**
 
    If the recipe exists in the `conda-recipe repository` at https://github.com/conda/conda-recipes, then use the recipe:
 

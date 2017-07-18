@@ -172,7 +172,8 @@ Complete the following steps to resolve the error:
           try:
               with open(join(tempdir, 'pkginfo.yaml')) as fn:
                   pkg_info = yaml.load(fn)
-  ```
+   ```
+  
 2. Run the following commands to create the recipe again:
 
    ```shell

@@ -1,29 +1,30 @@
 # Building Miniconda 3
 
-[Anaconda](https://anaconda.org/) is an easy-to-install free package manager, environment manager, Python distribution with a collection of various open source packages. Miniconda 3 is the minimum version of Python 3 based Anaconda without the huge collection of software packages.
+[Anaconda](https://anaconda.org/) is an easy-to-install free package manager, environment manager, and Python distributor. Anaconda has a collection of various open source packages. Miniconda 3 is the minimum version of Python 3 based Anaconda that does not contain huge collection of software packages.
 
-The instructions specify the steps to build Miniconda version 4.3.21 on Linux on IBM z Systems for the following distributions:
+This page provides the steps to build Miniconda version 4.3.21 on Linux on IBM z Systems for the following distributions:
 
 *   Ubuntu (16.04)
 *   RHEL (7.1, 7.2, 7.3)
 *   SLES (12 SP1)
 
 _**Notes:**_
-* _When following the steps below please use a standard permission user unless otherwise specified._
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+* _You must complete the build procedures by using a user role with standard permissions, unless otherwise specified._
 
-### 1. Installing Requirements
+* _The `/<source_root>/` directory that is mentioned in the procedures is a temporary writable directory. You can place the directory at any location you want._
+
+### 1. Prerequisites to install Miniconda for the following distributions:
 
 * Ubuntu (16.04)
 
-    Make sure you have enabled the source packages in the sources list. You can do this by adding the location of the source packages, including URL, distribution name and component name, to `/etc/apt/sources.list`.
+  Ensure that you have enabled the source packages in the sources list. To enable the source packages, you must add the location of the source packages, including URL, distribution name, and component name, to `/etc/apt/sources.list`.
 
     ```shell
     sudo echo "deb-src http://archive.ubuntu.com/ubuntu/ xenial main" >> /etc/apt/sources.list
     ```
 
-    Update the packages index and install the build dependencies via apt. Notice that `apt build-dep` does not support Python 3.6 yet. However Python 3.6 has the same dependency requirements as Python 3.5.
+  Update the package's index and install the build dependencies via apt. Notice that `apt build-dep` does not support Python 3.6 yet. However Python 3.6 has the same dependency requirements as Python 3.5.
 
     ```shell
     sudo apt update

@@ -181,10 +181,11 @@ Complete the following steps to resolve the error:
    mv <package-name> <package-name-recipe>
    ```
 
-3. Add the missing dependencies to the `requirements` section of `meta.yaml` file. Some examples of missing dependencies are as follows:
+3. Add the missing dependencies to the `requirements` section of `meta.yaml` file. Following are some examples of missing dependencies:
   * building dependencies, `req1` and `req2`
   * runtime dependencies, `req3` and `req4`
-  Also, ensure that the dependency packages are already built in the local repository. For more information about the complete list of the dependencies, see the package's homepage or PyPI page.
+ 
+Additionally, you must ensure that the dependency packages are already built in the local repository. For more information about the complete list of the dependencies, see the package's homepage or PyPI page.
 
   ```shell
   vim <package-name-recipe>/meta.yaml

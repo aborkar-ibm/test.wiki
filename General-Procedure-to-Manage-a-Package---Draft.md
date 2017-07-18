@@ -10,7 +10,7 @@ _**Notes:**_
 
 * _You must complete the build procedures by using a user role with standard permissions, unless otherwise specified._
 
-* _The `/<source_root>/` directory that is mentioned in the procedures is a temporary writable directory. You can place the directory at any location you want to place it._
+* _The `/<source_root>/` directory that is mentioned in the procedures is a temporary writable directory. You can place the directory at any location you want._
 
 * _Use Python 3.5 recipes to build Python 3.6 packages. Conda skeleton does not support Python 3.6 packages._
 

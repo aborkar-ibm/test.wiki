@@ -18,7 +18,7 @@ _**Notes:**_
 
 Complete the following steps to install an Anaconda package:
 
-1. Search the package that you want to install at the following location: https://anaconda.org/. 
+1. Go to the following URL and search the package that you want to install: https://anaconda.org/. 
 
    If the package is platform sensitive. For example, if the platform is not noarch, then you must build the package by using the recipe provided in the [Building Anaconda Package from Recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. Otherwise, you can also try to install the package in a temporary environment, `temp_env`.
 

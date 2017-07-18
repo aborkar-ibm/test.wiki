@@ -95,7 +95,7 @@ The error message is displayed when `<package-name>` cannot be found in the `PyP
 **Note:** 
 * Generally, the `conda-build` command converts letter cases automatically, but the package name, `Django` is an exception. You must use `Django`, starting with an uppercase letter, as the package name when you run the command.
 
-* Generally, `tarball` recipes are updated and latest as compared to the repo recipes. So, you must use the `tarball` recipe first.
+* Generally, `tarball` recipes are updated and latest as compared to the `repo` recipes. So, you must use the `tarball` recipe first.
 
 **Solution** 
 
@@ -139,7 +139,7 @@ The tarball will be extracted automatically in the `/<source_root>/miniconda3/pk
 
 ###### **Approach 2 - Creating a recipe by using conda-recipe repo**
 
-   If the recipe exists in the `conda-recipe repository` at https://github.com/conda/conda-recipes, then use the recipe:
+   If the recipe exists at https://github.com/conda/conda-recipes, then use the recipe:
 
    ```shell
    cp -r conda-recipes/path/to/<package-name> <package-name-recipe>

@@ -207,7 +207,7 @@ Additionally, you must ensure that the dependency packages are already built in 
      # Python imports
   ```
 
-**Note:** The cause of the missing dependencies in the recipe error is not z specific. Building packages on other platforms might also encounter the same error.
+**Note:** The cause of the missing dependencies in the recipe error is not z specific. You might encounter similar errors when you build packages on other platforms.
 
 ### 2.2. Building package from recipe
 

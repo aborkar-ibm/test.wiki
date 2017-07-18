@@ -212,7 +212,7 @@ If the build succeeds, an Anaconda package will be added automatically to the lo
 
 However, if errors occur, then you must refer to the error messages, [tutorial to build a package on x86_64 machine](http://conda-test.pydata.org/docs/build_tutorials/pkgs.html) or [z fixes for special packages](linklater) for more information.
 
-#### 2.3. Verifying Package
+### 2.3. Verifying Package
 
 Complete the following steps to verify the package;
 1. Search the package in the local repository:

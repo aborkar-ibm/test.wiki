@@ -1,27 +1,26 @@
 # Managing a Package
 
-Use the procedures provided in this page to build an Anaconda package. You must complete these procedures on each package that you want to build. The instructions to build the package are based on the following distribution:
+Use the procedures provided in this page to build an Anaconda package. You must complete these procedures on each package that you want to build. The instructions to build the package are based on the Ubuntu (16.04, 16.10) distribution.
 
-*   Ubuntu (16.04, 16.10)
+*   _**Notes:**_
 
-_**Notes:**_
-
-* _The Python version must use major.minor (<x.y>) format. For example, 3.6, 3.5, or 2.7._
+* _The Python version must use `major.minor` (<x.y>) format. For example, 3.6, 3.5, or 2.7._
 
 * _The procedures documented here uses the basic conda-build functionalities. For more information about conda-build, see the official documentation at: https://conda.io/docs/building/build.html._
 
-* _Use a standard permission user role to complete the build procedures, unless otherwise specified._
+* _To complete the build procedures, log in as a user with standard permission user role, unless otherwise specified._
 
-* _The `/<source_root>/` directory that is mentioned in the procedures is a temporary writable directory. You can place the directory at any location._
+* _The `/<source_root>/` directory that is mentioned in the procedures is a temporary writable directory. You can place the directory at any location you want to place it._
 
-* _Use Python 3.5 recipes to build Python 3.6 packages, as Python 3.6 packages are not supported by conda skeleton._
+* _Use Python 3.5 recipes to build Python 3.6 packages, because Python 3.6 packages are not supported by conda skeleton._
 
 ## 1. Installing Anaconda Package
 
-Complete the following steps to install the Anaconda package:
+Complete the following steps to install an Anaconda package:
 
 1. Search the package that you want to install at the following location: https://anaconda.org/. 
-If the package is platform sensitive. For example, if the platform is not noarch, then you must build the package by using the recipe provided in [step 2](#2-building-the-package-from-recipe). Otherwise, you can also try to install the package in a temporary environment, `temp_env`.
+
+If the package is platform sensitive. For example, if the platform is not noarch, then you must build the package by using the recipe provided in Building Anaconda Package from Recipe (## 2) section [step 2](#2-building-the-package-from-recipe). Otherwise, you can also try to install the package in a temporary environment, `temp_env`.
 
 2. Run the following command to install the package:
 

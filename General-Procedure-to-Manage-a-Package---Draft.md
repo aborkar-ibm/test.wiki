@@ -20,7 +20,7 @@ Complete the following steps to install an Anaconda package:
 
 1. Search the package that you want to install at the following location: https://anaconda.org/. 
 
-If the package is platform sensitive. For example, if the platform is not noarch, then you must build the package by using the recipe provided in  (##2-Building-Anaconda-Package-from-Recipe) section [step 2](#2-building-the-package-from-recipe). Otherwise, you can also try to install the package in a temporary environment, `temp_env`.
+If the package is platform sensitive. For example, if the platform is not noarch, then you must build the package by using the recipe provided in [Building Anaconda Package from Recipe](##2) section [step 2](#2-building-the-package-from-recipe). Otherwise, you can also try to install the package in a temporary environment, `temp_env`.
 
 2. Run the following command to install the package:
 
@@ -56,7 +56,7 @@ cp /<source_root>/miniconda3/pkgs/<package-name>-<version>_<build>.tar.bz2 /<sou
 conda index /<source_root>/miniconda3/conda-bld/
 ```
 
-## 2. Building Anaconda Package from Recipe (##2-Building-Anaconda-Package-from-Recipe)
+## 2. Building Anaconda Package from Recipe (##2)
 
 ### 2.1. Creating Recipe
 

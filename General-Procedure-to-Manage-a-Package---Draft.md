@@ -154,7 +154,7 @@ The error is usually caused by missing dependencies in the test phase.
 **Solution**
 
 Complete the following steps to resolve the error:
-1. You can first temporarily disable the test by editing the `pypi.py` file:
+1. You must edit the `pypi.py` file to temporarily disable the test:
 
    ```shell
    vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
@@ -174,17 +174,17 @@ Complete the following steps to resolve the error:
                   pkg_info = yaml.load(fn)
   ```
 
-2. Create the recipe again:
+2. Run the following command to create the recipe again:
 
    ```shell
    conda skeleton pypi <package-name> --python-version <x.y>
    mv <package-name> <package-name-recipe>
    ```
 
-3. Add the missing dependencies to the requirements section of `meta.yaml` file. Some examples of missing dependencies are as follows:
+3. Add the missing dependencies to the `requirements` section of `meta.yaml` file. Some examples of missing dependencies are as follows:
   * building dependencies, `req1` and `req2`
   * runtime dependencies, `req3` and `req4`
-  Also, make sure that the dependency packages are already built in the local repository. For more information about the complete list of the dependencies, see the package's homepage or PyPI page.
+  Also, ensure that the dependency packages are already built in the local repository. For more information about the complete list of the dependencies, see the package's homepage or PyPI page.
 
   ```shell
   vim <package-name-recipe>/meta.yaml
@@ -208,26 +208,27 @@ Complete the following steps to resolve the error:
 
 **Note:** The cause of the missing dependencies in the recipe error is not z specific. Building packages on other platforms might also encounter the same error.
 
-### 2.2. Building Package from Recipe
+### 2.2. Building package from recipe
 
 Build the package by using the following command:
 ```shell
 conda build <package-name-recipe> --python <x.y>
 ```
-If the build succeeds, an Anaconda package will be added automatically to the local repository at `/<source_root>/miniconda3/conda-bld/linux-64/`.
+If the build succeeds, an Anaconda package will be added automatically to the local repository at the following location: 
+`/<source_root>/miniconda3/conda-bld/linux-64/`.
 
-However, if errors occur, then you must refer to the error messages, [tutorial to build a package on x86_64 machine](http://conda-test.pydata.org/docs/build_tutorials/pkgs.html) or [z fixes for special packages](linklater) for more information.
+However, if errors occur, then you must resolve the errors. For more information about the error messages and their resolution, see [tutorial to build a package on x86_64 machine](http://conda-test.pydata.org/docs/build_tutorials/pkgs.html) or [z fixes for special packages](linklater).
 
 ### 2.3. Verifying Package
 
 Complete the following steps to verify the package:
-1. Search the package in the local repository:
+1. Run the following command to search for the package in the local repository:
 
 ```shell
 conda search -c file://<source_root>/miniconda3/conda-bld --override-channels <package-name>
 ```
 
-2. Install the package in a virtual environment:
+2. Run the following command to install the package in a virtual environment:
 ```shell
 $ conda create -n <test-env> python=<x.y>
 $ source activate <test-env>

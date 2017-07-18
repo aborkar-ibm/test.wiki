@@ -41,6 +41,7 @@ for dir in `find . -type d`; do file $dir/*; done
 ...
 ```
 Complete any one of the following steps:
+
 * If the package contains `x86_64 binaries` or `libraries`, then the following message is displayed:
  ```
 lib/some-file.so:      ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
@@ -68,6 +69,7 @@ Complete the following steps to create a build recipe:
 conda skeleton pypi --python-version <x.y> <package-name>
 ```
 2. Complete any one of the following steps, based on whether the command fails or succeeds: 
+
 * If the command succeeds, then a new directory, `<package-name>` is created. The directory must contain `meta.yaml` and `build.sh` files. If the files are present in the directory, then you can complete the steps provided in section 2.2, and use the directory as the recipe.
 
 ```shell
@@ -78,22 +80,32 @@ mv <package-name> <package-name-recipe>
 
   * Error 1: `Error: Could not find any versions of package <package-name>`
   * Error 2: `Error: command failed: /<source_root>/miniconda3/conda-bld/...`
-You must complete the steps provided in the 
 
-##### 2.1.1 Troubleshooting Error 1: `Could not find any versions of package <package-name>`
+You must complete the steps provided in the [Troubleshooting recipe build errors] section.
 
-**Problem**:
-The error message is displayed when `<package-name>` cannot be found in the `PyPI` repository. You must double-check whether the package name is spelled correctly. You can also replace underscores `_` with dashes `-` in the package name and run the `conda skeleton pypi` again. If the command fails and displays the same error message again, then you must complete any one of the following steps to create the recipe:
+### 2.1.1 Troubleshooting recipe build errors
 
+#### 2.1.1.1 Troubleshooting Error 1: `Could not find any versions of package <package-name>`
+
+**Problem**
+The error message is displayed when `<package-name>` cannot be found in the `PyPI` repository. You must double-check whether the package name is spelled correctly. You can also replace underscores `_` with dashes `-` in the package name and run the `conda skeleton pypi` again. If the command fails and displays the same error message again, then you must complete any one of the steps mentioned in the [Solution] section.
 
 **Note:** 
 * Generally, the `conda-build` command converts letter cases automatically, but the package name, `Django` is an exception. You must use `Django`, starting with an uppercase letter, as the package name when you run the command.
 
 * Generally, `tarball` recipes are updated and latest as compared to the repo recipes. So, you must use the `tarball` recipe first.
 
-**Approach 1.** Getting recipe from Anaconda package tarball
+**Solution** 
 
-   First get the Anaconda package tarball by using `conda install` command in a temporary environment.
+Complete any one of the following steps to create a recipe:
+* [Approach 1 - Creating a recipe by using Anaconda package tarball]
+* [Approach 2 - Creating a recipe by using conda-recipe repository]
+
+**Approach 1 - Creating a recipe by using Anaconda package tarball**
+
+To create a recipe by using the Anaconda package tarball, complete the following steps:
+
+1. To get the Anaconda package tarball, run the following command in a temporary environment:
 
    ```shell
    $ conda create -n temp_env python=<x.y>
@@ -102,14 +114,18 @@ The error message is displayed when `<package-name>` cannot be found in the `PyP
    (temp_env) $ source deactivate
    ```
 
-   The tarball will be untarred automatically in the `/<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/` directory. search the `info` folder under this directory. If a directory `recipe` exists, use it as the recipe.
+The tarball will be untarred automatically in the `/<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/` directory. 
+
+2. Search for the `info` folder in `/<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/` directory. Complete any one of the following steps:
+
+ * If a `recipe` directory exists, use it as the recipe:
 
    ```shell
    $ ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info
    $ cp -r /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info/recipe <package-name-recipe>
    ```
 
-   Or if a tarball `recipe.tar` exists in the `info` folder, untar and use it as the recipe.
+ * If a tarball `recipe.tar` exists in the `info` folder, untar it and use it as the recipe:
 
    ```shell
    $ ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info
@@ -117,16 +133,21 @@ The error message is displayed when `<package-name>` cannot be found in the `PyP
    $ mv recipe <package-name-recipe>
    ```
 
-**Approach 2.** Getting recipe from conda-recipe repo
+**Approach 2 - Creating a recipe by using conda-recipe repository**
 
-   If the recipe exists in https://github.com/conda/conda-recipes, use the recipe there.
+   If the recipe exists in the `conda-recipe repository` at https://github.com/conda/conda-recipes, then use the recipe:
+
    ```shell
    cp -r conda-recipes/path/to/<package-name> <package-name-recipe>
    ```
 
-##### 2.1.2 For error 2, follow the instruction below:
+#### 2.1.1.2 Troubleshooting Error 2: `command failed: /<source_root>/miniconda3/conda-bld/...`
+**Problem**
+The error is usually caused by missing dependencies in the test phase. 
 
-The error is usually caused by missing dependencies in the test phase. We can first temporarily disable the test by editing `pypi.py`.
+**Solution**
+Complete the following steps to resolve the error:
+1. You can first temporarily disable the test by editing the `pypi.py` file:
 
 ```shell
 vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
@@ -146,14 +167,17 @@ vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/
                  pkg_info = yaml.load(fn)
 ```
 
-Then create the recipe again
+2. Create the recipe again:
 
 ```shell
 conda skeleton pypi <package-name> --python-version <x.y>
 mv <package-name> <package-name-recipe>
 ```
 
-Then add those missing dependencies, for example, building dependencies `req1` and `req2`, runtime dependencies `req3` and `req4`, to the requirements section of `meta.yaml`. Also, make sure those dependency packages are already built in the local repository. refer to the package's homepage or PyPI page for the complete list of dependencies.
+3. Add the missing dependencies to the requirements section of `meta.yaml` file. Some examples of missing dependencies are as follows:
+* building dependencies, `req1` and `req2`
+* runtime dependencies, `req3` and `req4`
+Also, make sure that the dependency packages are already built in the local repository. For more information about the complete list of the dependencies, see the package's homepage or PyPI page.
 
 ```shell
 vim <package-name-recipe>/meta.yaml
@@ -175,31 +199,32 @@ vim <package-name-recipe>/meta.yaml
    # Python imports
 ```
 
-**Note:** The cause of the error, i.e., missing dependencies in the recipe, is not z specific. Building packages on other platforms might also encounter the same problem.
+**Note:** The cause of the missing dependencies in the recipe error is not z specific. Building packages on other platforms might also encounter the same error.
 
 #### 2.2. Building Package from Recipe
 
-Try building the package using the following command. If the build succeeds, an Anaconda package will be added automatically to the local repository at `/<source_root>/miniconda3/conda-bld/linux-64/`.
-
+Build the package by using the following command:
 ```shell
 conda build <package-name-recipe> --python <x.y>
 ```
+If the build succeeds, an Anaconda package will be added automatically to the local repository at `/<source_root>/miniconda3/conda-bld/linux-64/`.
 
-Otherwise, if errors occur, refer to its error message, [tutorial to build a package on x86_64 machine](http://conda-test.pydata.org/docs/build_tutorials/pkgs.html) or [z fixes for special packages](linklater) for more information.
+However, if errors occur, then you must refer to the error messages, [tutorial to build a package on x86_64 machine](http://conda-test.pydata.org/docs/build_tutorials/pkgs.html) or [z fixes for special packages](linklater) for more information.
 
 #### 2.3. Verifying Package
 
-Search the package in the local repository
+Complete the following steps to verify the package;
+1. Search the package in the local repository:
 
 ```shell
 conda search -c file://<source_root>/miniconda3/conda-bld --override-channels <package-name>
 ```
 
-Try install the package in a virtual environment
+2. Install the package in a virtual environment:
 ```shell
 $ conda create -n <test-env> python=<x.y>
 $ source activate <test-env>
 (<test-env>) $ conda install <package-name>
 ```
 
-Then test your own use case in that virtual environment.
+3. Test your own use case in that virtual environment.

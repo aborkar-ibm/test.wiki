@@ -220,7 +220,7 @@ However, if errors occur, then you must refer to the error messages, [tutorial t
 
 ### 2.3. Verifying Package
 
-Complete the following steps to verify the package;
+Complete the following steps to verify the package:
 1. Search the package in the local repository:
 
 ```shell

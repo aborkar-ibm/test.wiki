@@ -27,34 +27,37 @@ Complete the following steps to install an Anaconda package:
    **Note:** If you want to install the package in an Anaconda root environment, then you must skip the `source activate temp_env` command.
 
   ```shell
-$ conda create -n temp_env python=<x.y>
-$ source activate temp_env
-(temp_env) $ conda install <package-name>
-(temp_env) $ source deactivate
-```
+  $ conda create -n temp_env python=<x.y>
+  $ source activate temp_env
+  (temp_env) $ conda install <package-name>
+  (temp_env) $ source deactivate
+  ```
 
 3. Run the following `file` command to check whether the package contains any `x86_64 binaries` or `libraries`:
+
    ```shell
-cd /<source_root>/miniconda3/pkgs/<package-name>-<version>_<build>/
-for dir in `find . -type d`; do file $dir/*; done
-...
-```
-   Complete any one of the following steps based on the absence or presence of `x86_64 binaries` or `libraries`:
+   cd /<source_root>/miniconda3/pkgs/<package-name>-<version>_<build>/
+   for dir in `find . -type d`; do file $dir/*; done
+   ...
+   ```
+  Complete any one of the following steps based on the absence or presence of `x86_64 binaries` or `libraries`:
    
    * If the package contains `x86_64 binaries` or `libraries`, then the following message is displayed:
- ```
-lib/some-file.so:      ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
-bin/some-executable:   ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.9, not stripped
-```
+
+     ```
+     lib/some-file.so:      ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
+     bin/some-executable:   ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.9, not stripped
+     ```
    You must build the package by using the recipe provided in the [Building Anaconda Package from Recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. 
    
    * If the package does not contain `x86_64 binaries` or `libraries`, then you can install the package. However, if any of the tests fail, then you must build the package again by using the recipe provided in the [Building Anaconda Package from Recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. 
    
    **Note:** To avoid repeating the building process, you must save the package in the local repository.
+
    ```shell
-cp /<source_root>/miniconda3/pkgs/<package-name>-<version>_<build>.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64
-conda index /<source_root>/miniconda3/conda-bld/
-```
+   cp /<source_root>/miniconda3/pkgs/<package-name>-<version>_<build>.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64
+   conda index /<source_root>/miniconda3/conda-bld/
+   ```
 
 ## 2. Building Anaconda Package from Recipe
 
@@ -64,16 +67,16 @@ Complete the following steps to create a build recipe:
 
 1. Run the following command to automatically create a recipe for the package:
 
-```shell
-conda skeleton pypi --python-version <x.y> <package-name>
-```
+   ```shell
+   conda skeleton pypi --python-version <x.y> <package-name>
+   ```
 2. Complete any one of the following steps, based on whether the command fails or succeeds: 
     
    * If the command succeeds, then a new directory, `<package-name>` is created. The directory must contain `meta.yaml` and `build.sh` files. If the files are present in the directory, then you can complete the steps provided in the [Building Package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#22-building-package-from-recipe)section, and use the directory as the recipe.
     
    ```shell
-mv <package-name> <package-name-recipe>
-```
+   mv <package-name> <package-name-recipe>
+   ```
    
    * If the command fails, then any one of the following error messages are displayed:
     
@@ -155,29 +158,29 @@ Complete the following steps to resolve the error:
 1. You can first temporarily disable the test by editing the `pypi.py` file:
 
    ```shell
-vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
-```
+   vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
+   ```
 
    ```diff
-@@ -949,8 +949,8 @@ def get_pkginfo(package, filename, pypiurl, md5, python_version, extra_specs, co
-         src_dir = get_dir(tempdir)
-         # TODO: find args parameters needed by run_setuppy
-         extra_specs.append('setuptools')
--        run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
--                    setup_options=setup_options)
-+        #run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
-+        #            setup_options=setup_options)
-         try:
-             with open(join(tempdir, 'pkginfo.yaml')) as fn:
-                 pkg_info = yaml.load(fn)
-```
+   @@ -949,8 +949,8 @@ def get_pkginfo(package, filename, pypiurl, md5, python_version, extra_specs, co
+          src_dir = get_dir(tempdir)
+          # TODO: find args parameters needed by run_setuppy
+          extra_specs.append('setuptools')
+   -        run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
+   -                    setup_options=setup_options)
+   +        #run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
+   +        #            setup_options=setup_options)
+          try:
+              with open(join(tempdir, 'pkginfo.yaml')) as fn:
+                  pkg_info = yaml.load(fn)
+  ```
 
 2. Create the recipe again:
 
    ```shell
-conda skeleton pypi <package-name> --python-version <x.y>
-mv <package-name> <package-name-recipe>
-```
+   conda skeleton pypi <package-name> --python-version <x.y>
+   mv <package-name> <package-name-recipe>
+   ```
 
 3. Add the missing dependencies to the requirements section of `meta.yaml` file. Some examples of missing dependencies are as follows:
   * building dependencies, `req1` and `req2`
@@ -185,24 +188,24 @@ mv <package-name> <package-name-recipe>
   Also, make sure that the dependency packages are already built in the local repository. For more information about the complete list of the dependencies, see the package's homepage or PyPI page.
 
   ```shell
-vim <package-name-recipe>/meta.yaml
-```
-```diff
-@@ -30,9 +30,13 @@ requirements:
+  vim <package-name-recipe>/meta.yaml
+  ```
+  ```diff
+  @@ -30,9 +30,13 @@ requirements:
    build:
-     - python
-     - setuptools
-+    - req1
-+    - req2
+       - python
+       - setuptools
+  +    - req1
+  +    - req2
 
-   run:
-     - python
-+    - req3
-+    - req4
+     run:
+       - python
+  +    - req3
+  +    - req4
 
- # test:
-   # Python imports
-```
+   # test:
+     # Python imports
+  ```
 
 **Note:** The cause of the missing dependencies in the recipe error is not z specific. Building packages on other platforms might also encounter the same error.
 

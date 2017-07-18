@@ -6,7 +6,7 @@ _**Notes:**_
 
 * _The Python version must use `major.minor` (<x.y>) format. For example, 3.6, 3.5, or 2.7._
 
-* _The procedures documented here uses the basic conda-build functionalities. For more information about conda-build, see the official documentation at: https://conda.io/docs/building/build.html._
+* _The procedures documented here use the basic conda-build functionalities. For more information about conda-build, see the official documentation at: https://conda.io/docs/building/build.html._
 
 * _You must complete the build procedures by using a user role with standard permissions, unless otherwise specified._
 

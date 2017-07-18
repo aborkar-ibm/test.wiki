@@ -6,7 +6,7 @@ _**Notes:**_
 
 * _The Python version must use `major.minor` (<x.y>) format. For example, 3.6, 3.5, or 2.7._
 
-* _The procedures documented here use the basic conda-build functionalities. For more information about advanced conda-builds, see the official documentation at https://conda.io/docs/building/build.html._
+* _The procedures that are documented here use the basic conda-build functionality. For more information about advanced conda-builds, see the official documentation at https://conda.io/docs/building/build.html._
 
 * _You must complete the build procedures by using a user role with standard permissions, unless otherwise specified._
 
@@ -20,7 +20,7 @@ Complete the following steps to install an Anaconda package:
 
 1. Go to the following URL and search the package that you want to install: https://anaconda.org/. 
 
-   If the package is platform sensitive, for example, if the platform is not noarch, then you must build the package by using the recipe provided in the [Building Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. Otherwise, you can also try to install the package in a temporary environment, `temp_env`.
+   If the package is platform sensitive, for example, if the platform is not noarch, then you must build the package by using the recipe that is provided in the [Building Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. Otherwise, you can also try to install the package in a temporary environment, `temp_env`.
 
 2. Run the following command to install the package:
 
@@ -47,9 +47,9 @@ Complete the following steps to install an Anaconda package:
      lib/some-file.so:      ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
      bin/some-executable:   ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.9, not stripped
      ```
-   You must build the package by using the recipe provided in the [Building Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. 
+   You must build the package by using the recipe that is provided in the [Building Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. 
 
-* If the package does not contain `x86_64 binaries` or `libraries`, then you can install the package. However, if any of the tests fail, then you must build the package again by using the recipe provided in the [Building Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. 
+* If the package does not contain `x86_64 binaries` or `libraries`, then you can install the package. However, if any of the tests fail, then you must build the package again by using the recipe that is provided in the [Building Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. 
    
    **Note:** To avoid repeating the building process, you must save the package in the local repository.
 
@@ -71,7 +71,7 @@ Complete the following steps to create a build recipe:
    ```
 2. Complete any one of the following steps, based on whether the command fails or succeeds: 
     
-* If the command succeeds, then a new directory, `<package-name>` is created. The directory must contain `meta.yaml` and `build.sh` files. If the files are present in the directory, then you can complete the steps provided in the [Building package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#22-building-package-from-recipe) section, and use the directory as the recipe.
+* If the command succeeds, then a new directory, `<package-name>` is created. The directory must contain `meta.yaml` and `build.sh` files. If the files are present in the directory, then you can complete the steps that are provided in the [Building package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#22-building-package-from-recipe) section, and use the directory as the recipe.
     
    ```shell
    mv <package-name> <package-name-recipe>
@@ -82,7 +82,7 @@ Complete the following steps to create a build recipe:
      * Error 1: `Error: Could not find any versions of package <package-name>`
      * Error 2: `Error: command failed: /<source_root>/miniconda3/conda-bld/...`
 
-     You must complete the steps provided in the [Troubleshooting recipe build errors](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#211-troubleshooting-recipe-build-errors) section to resolve the errors.
+     You must complete the steps that are provided in the [Troubleshooting recipe build errors](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#211-troubleshooting-recipe-build-errors) section to resolve the errors.
 
 #### 2.1.1 Troubleshooting recipe build errors
 
@@ -90,7 +90,7 @@ Complete the following steps to create a build recipe:
 
 **Problem**
 
-The error message is displayed when `<package-name>` cannot be found in the `PyPI` repository. You must double-check whether the package name is spelled correctly. You can also replace underscores `_` with dashes `-` in the package name and run the `conda skeleton pypi` again. If the command fails and displays the same error message again, then you must complete any one of the steps mentioned in the Solution section.
+The error message is displayed when `<package-name>` cannot be found in the `PyPI` repository. You must double-check whether the package name is spelled correctly. You can also replace underscores `_` with dashes `-` in the package name and run the `conda skeleton pypi` again. If the command fails and displays the same error message again, then you must complete any one of the steps that are mentioned in the Solution section.
 
 **Note:** 
 * Generally, the `conda-build` command converts letter cases automatically, but the package name, `Django` is an exception. You must use `Django`, starting with an uppercase letter, as the package name when you run the command.
@@ -185,7 +185,7 @@ Complete the following steps to resolve the error:
   * building dependencies, `req1` and `req2`
   * runtime dependencies, `req3` and `req4`
  
-Additionally, you must ensure that the dependency packages are already built in the local repository. For more information about the complete list of the dependencies, see the package's homepage or PyPI page.
+Additionally, you must ensure that the dependency packages are already built in the local repository. For more information about the complete list of the dependencies, see the package's home page or PyPI page.
 
   ```shell
   vim <package-name-recipe>/meta.yaml

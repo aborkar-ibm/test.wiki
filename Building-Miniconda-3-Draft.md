@@ -1,6 +1,6 @@
 # Building Miniconda 3
 
-[Anaconda](https://anaconda.org/) is an easy-to-install free package manager, environment manager, Python distribution with a collection of various open source packages. Miniconda3 is the minimum version of Python 3 based Anaconda without the huge collection of software packages.
+[Anaconda](https://anaconda.org/) is an easy-to-install free package manager, environment manager, Python distribution with a collection of various open source packages. Miniconda 3 is the minimum version of Python 3 based Anaconda without the huge collection of software packages.
 
 The instructions specify the steps to build Miniconda version 4.3.21 on Linux on IBM z Systems for the following distributions:
 
@@ -8,7 +8,7 @@ The instructions specify the steps to build Miniconda version 4.3.21 on Linux on
 *   RHEL (7.1, 7.2, 7.3)
 *   SLES (12 SP1)
 
-_**General Notes:**_
+_**Notes:**_
 * _When following the steps below please use a standard permission user unless otherwise specified._
 
 * _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._

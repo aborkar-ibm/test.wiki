@@ -14,7 +14,7 @@ _**Notes:**_
 
 * _Use Python 3.5 recipes to build Python 3.6 packages, because Python 3.6 packages are not supported by conda skeleton._
 
-## 1. Installing Anaconda Package
+## 1. Installing Anaconda package
 
 Complete the following steps to install an Anaconda package:
 
@@ -25,32 +25,31 @@ Complete the following steps to install an Anaconda package:
 2. Run the following command to install the package:
 
    **Note:** If you want to install the package in an Anaconda root environment, then you must skip the `source activate temp_env` command.
-
-  ```shell
-  $ conda create -n temp_env python=<x.y>
-  $ source activate temp_env
-  (temp_env) $ conda install <package-name>
-  (temp_env) $ source deactivate
-  ```
+   
+   ```shell
+   $ conda create -n temp_env python=<x.y>
+   $ source activate temp_env
+   (temp_env) $ conda install <package-name>
+   (temp_env) $ source deactivate
+   ```
 
 3. Run the following `file` command to check whether the package contains any `x86_64 binaries` or `libraries`:
 
-   ```shell
+  ```shell
    cd /<source_root>/miniconda3/pkgs/<package-name>-<version>_<build>/
    for dir in `find . -type d`; do file $dir/*; done
    ...
-   ```
-  Complete any one of the following steps based on the absence or presence of `x86_64 binaries` or `libraries`:
-   
-   * If the package contains `x86_64 binaries` or `libraries`, then the following message is displayed:
+  ```
+4. Complete any one of the following steps based on the absence or presence of `x86_64 binaries` or `libraries`:
+* If the package contains `x86_64 binaries` or `libraries`, then the following message is displayed:
 
      ```
      lib/some-file.so:      ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
      bin/some-executable:   ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.9, not stripped
      ```
    You must build the package by using the recipe provided in the [Building Anaconda Package from Recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. 
-   
-   * If the package does not contain `x86_64 binaries` or `libraries`, then you can install the package. However, if any of the tests fail, then you must build the package again by using the recipe provided in the [Building Anaconda Package from Recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. 
+
+* If the package does not contain `x86_64 binaries` or `libraries`, then you can install the package. However, if any of the tests fail, then you must build the package again by using the recipe provided in the [Building Anaconda Package from Recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. 
    
    **Note:** To avoid repeating the building process, you must save the package in the local repository.
 
@@ -59,9 +58,9 @@ Complete the following steps to install an Anaconda package:
    conda index /<source_root>/miniconda3/conda-bld/
    ```
 
-## 2. Building Anaconda Package from Recipe
+## 2. Building Anaconda package from recipe
 
-### 2.1. Creating Recipe
+### 2.1. Creating recipe
 
 Complete the following steps to create a build recipe:
 

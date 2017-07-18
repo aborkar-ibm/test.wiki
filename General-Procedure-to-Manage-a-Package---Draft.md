@@ -47,9 +47,9 @@ Complete the following steps to install an Anaconda package:
      lib/some-file.so:      ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
      bin/some-executable:   ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.9, not stripped
      ```
-   You must build the package by using the recipe provided in the [Building Anaconda Package from Recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. 
+   You must build the package by using the recipe provided in the [Building Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. 
 
-* If the package does not contain `x86_64 binaries` or `libraries`, then you can install the package. However, if any of the tests fail, then you must build the package again by using the recipe provided in the [Building Anaconda Package from Recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. 
+* If the package does not contain `x86_64 binaries` or `libraries`, then you can install the package. However, if any of the tests fail, then you must build the package again by using the recipe provided in the [Building Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. 
    
    **Note:** To avoid repeating the building process, you must save the package in the local repository.
 

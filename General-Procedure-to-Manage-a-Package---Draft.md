@@ -12,7 +12,7 @@ _**Notes:**_
 
 * _The `/<source_root>/` directory that is mentioned in the procedures is a temporary writable directory. You can place the directory at any location you want to place it._
 
-* _Use Python 3.5 recipes to build Python 3.6 packages, because Python 3.6 packages are not supported by conda skeleton._
+* _Use Python 3.5 recipes to build Python 3.6 packages. Conda skeleton does not support Python 3.6 packages._
 
 ## 1. Installing Anaconda package
 
@@ -116,7 +116,7 @@ To create a recipe by using the Anaconda package tarball, complete the following
    (temp_env) $ source deactivate
    ```
 
-The tarball will be untarred automatically in the `/<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/` directory. 
+The tarball will be extracted automatically in the `/<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/` directory. 
 
 2. Search for the `info` folder in `/<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/` directory.   
 
@@ -129,7 +129,7 @@ The tarball will be untarred automatically in the `/<source_root>/miniconda3/pkg
    $ cp -r /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info/recipe <package-name-recipe>
    ```
 
-   * If a tarball `recipe.tar` exists in the `info` folder, untar it and use it as the recipe:
+   * If a tarball `recipe.tar` exists in the `info` folder, you must extract it and use it as the recipe:
 
    ```shell
    $ ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info

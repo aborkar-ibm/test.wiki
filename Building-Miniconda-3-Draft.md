@@ -70,7 +70,7 @@ Complete the following steps to download Miniconda installation script:
 
 Complete the following steps to install Miniconda:
 
- | Sr. no. | Step                                 | Topic                                |
+ | Sr. no. | Step                                 | Reference topic                                |
  | --------|:------------------------------------ |:-------------------------------------|  
  | 1.      | Build Python 3.6                     | [Building Python 3.6](https://github.com/aborkar-ibm/test/wiki/Building-Miniconda-3-Draft#31-building-python-36)                 |
  | 2.      | Modify the installation shell script | [Modifying the installation shell script](https://github.com/aborkar-ibm/test/wiki/Building-Miniconda-3-Draft#32-modifying-the-installation-shell-script)|

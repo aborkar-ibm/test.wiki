@@ -2,7 +2,7 @@
 
 [Anaconda](https://anaconda.org/) is an easy-to-install free package manager, environment manager, and Python distributor. Anaconda has a collection of various open source packages. Miniconda 3 is a minimum version of Python 3 based Anaconda that does not contain huge collection of software packages.
 
-This page provides the steps to build Miniconda version 4.3.21 on Linux on IBM z Systems for the following distributions:
+This page provides the steps to build Miniconda version 4.3.21 on Linux IBM z Systems for the following distributions:
 
 *   Ubuntu (16.04)
 *   RHEL (7.1, 7.2, 7.3)
@@ -34,7 +34,7 @@ The following are the prerequisites to install Miniconda for the following distr
     sudo apt build-dep python3.5
     ```
 
-**Note:** As of now, `apt build-dep` does not support Python 3.6. However, Python 3.6 has the same dependency requirements as Python 3.5.
+**Note:** As of now, `apt build-dep` does not support Python 3.6. However, dependency requirements are similar for Python 3.6 and Python 3.5.
 
 *   RHEL (7.1, 7.2, 7.3)
     Install the following dependencies:
@@ -54,14 +54,14 @@ The following are the prerequisites to install Miniconda for the following distr
 
 Complete the following steps to download Miniconda installation script:
 
-1. You can either run the following command or download the installation script from https://conda.io/miniconda.html, choosing **python3.6**, and **Linux 64-bit bash installer**:
+1. You can either run the following command or download the installation script from https://conda.io/miniconda.html, by choosing **python3.6**, and **Linux 64-bit bash installer**:
 ```shell
 wget https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
 ```
 
 2. Run the following command to rename the script:
 ```shell
-mv Miniconda3-4.3.21-Linux-x86_64.sh Miniconda3-4.3.21-Linux-s390x.sh
+  mv Miniconda3-4.3.21-Linux-x86_64.sh Miniconda3-4.3.21-Linux-s390x.sh
 ```
 
 ## 3. Installing Miniconda

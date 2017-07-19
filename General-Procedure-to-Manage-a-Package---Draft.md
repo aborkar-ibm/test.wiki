@@ -122,14 +122,14 @@ The tarball is extracted automatically in the `/<source_root>/miniconda3/pkgs/<p
    
   Complete any one of the following steps:
    
-* If a `recipe` directory exists, you must use it as the recipe:
+ * If a `recipe` directory exists, you must use it as the recipe:
    
  ```shell
    $ ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info
    $ cp -r /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info/recipe <package-name-recipe>
  ```
 
-* If a tarball `recipe.tar` exists in the `info` folder, you must extract it and use it as the recipe:
+ * If a tarball `recipe.tar` exists in the `info` folder, you must extract it and use it as the recipe:
 
  ```shell
    $ ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info

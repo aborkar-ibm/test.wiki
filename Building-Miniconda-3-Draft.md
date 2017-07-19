@@ -248,25 +248,25 @@ Complete the following steps to replace binaries:
 
 1. Rebuild two more packages named `ruamel.yaml` and `pycosat` separately inside a new virtual environment named `temp_env` that is created by `virtualenv`. 
 2. Add an empty `__init__.py` to the `ruamel` directory.
-
-The following code snippet shows the installation of binaries:
-
-  ```shell
-  $ sudo pip install virtualenv
-  $ cd /<source_root>/
-  $ virtualenv temp_env -p /<source_root>/miniconda3/bin/python
-  $ source temp_env/bin/activate
-
-  (temp_env) $ pip install ruamel.yaml
-  (temp_env) $ pip install pycosat
-  (temp_env) $ deactivate
-  
-  $ touch /<source_root>/temp_env/lib/python3.6/site-packages/ruamel/__init__.py
-  $ cd /<source_root>/miniconda3/lib/python3.6/site-packages
-  $ cp -r /<source_root>/temp_env/lib/python3.6/site-packages/ruamel .
-  $ cp /<source_root>/temp_env/lib/python3.6/site-packages/pycosat.cpython-36m-s390x-linux-gnu.so .
-  $ rm pycosat.cpython-36m-x86_64-linux-gnu.so
-  ```
+   
+   The following code snippet shows the installation of binaries:
+   
+   ```shell
+   $ sudo pip install virtualenv
+   $ cd /<source_root>/
+   $ virtualenv temp_env -p /<source_root>/miniconda3/bin/python
+   $ source temp_env/bin/activate
+   
+   (temp_env) $ pip install ruamel.yaml
+   (temp_env) $ pip install pycosat
+   (temp_env) $ deactivate
+   
+   $ touch /<source_root>/temp_env/lib/python3.6/site-packages/ruamel/__init__.py
+   $ cd /<source_root>/miniconda3/lib/python3.6/site-packages
+   $ cp -r /<source_root>/temp_env/lib/python3.6/site-packages/ruamel .
+   $ cp /<source_root>/temp_env/lib/python3.6/site-packages/pycosat.cpython-36m-s390x-linux-gnu.so .
+   $ rm pycosat.cpython-36m-x86_64-linux-gnu.so
+   ```
 
 ### 3.5 Configuring Miniconda
 

@@ -72,11 +72,11 @@ Complete the following steps to install Miniconda:
 
  | Sr. no. | Step                                 | Topic                                |
  | --------|:------------------------------------ |:-------------------------------------|  
- | 1.      | Build Python 3.6                     | [Building Python 3.6](https://github.com/aborkar-ibm/test/wiki/Building-Miniconda-3-Draft#31-building-python-36)                 |
- | 2.      | Modify the installation shell script | Modify the installation shell script |
- | 3.      | Start the installation process       | Starting the installation process    |
- | 4.      | Replace binaries                     | Replacing binaries                   | 
- | 5.      | Configure Miniconda                  | Configuring Miniconda                |
+ | 1.      | Build Python 3.6                     | [Building Python 3.6](https://github.com/aborkar-          ibm/test/wiki/Building-Miniconda-3-Draft#31-building-python-36)                 |
+ | 2.      | Modify the installation shell script | [Modifying the installation shell script](https://github.com/aborkar-ibm/test/wiki/Building-Miniconda-3-Draft#32-modifying-the-installation-shell-script)|
+ | 3.      | Start the installation process       | [Installing Miniconda and modifying files](https://github.com/aborkar-ibm/test/wiki/Building-Miniconda-3-Draft#33-installing-miniconda-and-modifying-files)|
+ | 4.      | Replace binaries                     | [Replacing binaries](https://github.com/aborkar-ibm/test/wiki/Building-Miniconda-3-Draft#34-replacing-binaries)| 
+ | 5.      | Configure Miniconda                  | [Configuring Miniconda](https://github.com/aborkar-ibm/test/wiki/Building-Miniconda-3-Draft#35-configuring-miniconda)|
 
 ### 3.1 Building Python 3.6
 

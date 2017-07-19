@@ -71,7 +71,7 @@ Complete the following steps to create a build recipe:
    ```
 2. Complete any one of the following steps, based on whether the command fails or succeeds: 
     
-  * If the command succeeds, then a new `<package-name>` directory is created. The directory must contain the `meta.yaml` and `build.sh` files. If the files are present in the directory, then you can complete the steps that are provided in the [Building package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#22-building-package-from-recipe) section, and use the directory as the recipe.
+  * If the command succeeds, then a new `<package-name>` directory is created. The directory must contain the `meta.yaml` and `build.sh` files. If the files are present in the directory, then you can complete the steps that are provided in the [Building the package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#22-building-the-package-from-recipe) section, and use the directory as the recipe.
     
     ```shell
     mv <package-name> <package-name-recipe>

@@ -90,11 +90,11 @@ To build Python 3.6.1 in `/<source_root>/`, complete the steps provided in the [
 
 You must modify `Miniconda3-4.3.21-Linux-s390x.sh` installation script so that it runs on s390x platform. You must also modify several dependencies that are contained within the tarball that is attached to the installation script. 
 
-Modifying the tarball is a complicated task. Therefore, you must modify the dependencies at some points during the execution of the installation script. You must use vim editor to modify the dependencies. The following modifications disable the size checker, and replace and alternate the x86_64 binaries.
+Modifying the tarball is a complicated task. Therefore, you must modify the dependencies at some points during the execution of the installation script. You must use Vim editor to modify the dependencies. The following modifications disable the size checker, and replace and alternate the x86_64 binaries.
 
 **Note:** The installer locates the tarball by line number. Therefore, you must not add or delete lines in the installation shell script. 
 
-The following code snippet shows the modifications that you need to make to the `Miniconda3-4.3.21-Linux-s390x.sh` installation script by using vim editor:
+The following code snippet shows the modifications that you need to make to the `Miniconda3-4.3.21-Linux-s390x.sh` installation script by using Vim editor:
 
 ```shell
 cd /<source_root>/

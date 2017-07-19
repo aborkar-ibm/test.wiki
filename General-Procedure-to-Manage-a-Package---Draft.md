@@ -20,7 +20,7 @@ Complete the following steps to install an Anaconda package:
 
 1. Go to the following URL and locate the package that you want to install: https://anaconda.org/. 
 
-   If the package is platform sensitive, for example, if the platform is not noarch, then you must build the package by using the recipe that is provided in the [Building the Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-the-anaconda-package-from-recipe) section. Else, you can also try to install the package in a temporary environment named `temp_env`.
+   If the package is platform sensitive, for example, if the platform is not noarch, you must build the package by using the recipe that is provided in the [Building the Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-the-anaconda-package-from-recipe) section. Else, you can also try to install the package in a temporary environment named `temp_env`.
 
 2. Run the following commands to install the package:
 
@@ -49,7 +49,7 @@ Complete the following steps to install an Anaconda package:
      ```
    You must build the package by using the recipe that is provided in the [Building the Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-the-anaconda-package-from-recipe) section. 
 
-* If the package does not contain x86_64 binaries or libraries, then you can install the package. However, if any of the tests fail, then you must build the package by using the recipe that is provided in the [Building the Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-the-anaconda-package-from-recipe) section. 
+* If the package does not contain x86_64 binaries or libraries, you can install the package. However, if any of the tests fail, you must build the package by using the recipe that is provided in the [Building the Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-the-anaconda-package-from-recipe) section. 
    
    **Note:** To avoid repeating the building process, save the package in the local repository.
 
@@ -71,7 +71,7 @@ Complete the following steps to create a build recipe:
    ```
 2. Complete any one of the following steps, based on whether the command fails or succeeds: 
     
-  * If the command succeeds, then a new `<package-name>` directory is created. The directory must contain the `meta.yaml` and `build.sh` files. If the files are present in the directory, then you can complete the steps that are provided in the [Building the package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#22-building-the-package-from-recipe) section, and use the directory as the recipe.
+  * If the command succeeds, a new `<package-name>` directory is created. The directory must contain the `meta.yaml` and `build.sh` files. If the files are present in the directory, you can complete the steps that are provided in the [Building the package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#22-building-the-package-from-recipe) section, and use the directory as the recipe.
     
     ```shell
     mv <package-name> <package-name-recipe>
@@ -90,7 +90,7 @@ Complete the following steps to create a build recipe:
 
 **Problem**
 
-The error message is displayed when `<package-name>` cannot be found in the `PyPI` repository. You must double-check whether the package name is spelled correctly. You can also replace the underscores (`_`) in the package name with dashes (`-`) and run the `conda skeleton pypi` again. If the command fails and displays the same error message again, then you must complete any one of the steps that are mentioned in the Solution section.
+The error message is displayed when `<package-name>` cannot be found in the `PyPI` repository. You must double-check whether the package name is spelled correctly. You can also replace the underscores (`_`) in the package name with dashes (`-`) and run the `conda skeleton pypi` again. If the command fails and displays the same error message again, you must complete any one of the steps that are mentioned in the Solution section.
 
 **Note:** 
 * Generally, the `conda-build` command converts letter cases automatically, but the package name, `Django` is an exception. You must use `Django`, starting with an uppercase letter, as the package name when you run the command.
@@ -122,14 +122,14 @@ The tarball is extracted automatically in the `/<source_root>/miniconda3/pkgs/<p
    
   Complete any one of the following steps:
    
-* If a `recipe` directory exists, then use it as the recipe:
+* If a `recipe` directory exists, you must use it as the recipe:
    
  ```shell
    $ ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info
    $ cp -r /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info/recipe <package-name-recipe>
  ```
 
-* If a tarball `recipe.tar` exists in the `info` folder, then you must extract it and use it as the recipe:
+* If a tarball `recipe.tar` exists in the `info` folder, you must extract it and use it as the recipe:
 
  ```shell
    $ ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info
@@ -139,7 +139,7 @@ The tarball is extracted automatically in the `/<source_root>/miniconda3/pkgs/<p
 
 ###### **Approach 2 - Creating a recipe by using conda-recipe repo**
 
- If the recipe exists at https://github.com/conda/conda-recipes, then use the recipe:
+ If the recipe exists at https://github.com/conda/conda-recipes, you must use the recipe:
 
   ```shell
        cp -r conda-recipes/path/to/<package-name> <package-name-recipe>
@@ -219,7 +219,7 @@ conda build <package-name-recipe> --python <x.y>
 If the build succeeds, then an Anaconda package is added automatically to the local repository at the following location: 
 `/<source_root>/miniconda3/conda-bld/linux-64/`.
 
-However, if errors occur, then you must resolve the errors. For more information about the error messages and their resolution, see [tutorial to build a package on x86_64 machine](http://conda-test.pydata.org/docs/build_tutorials/pkgs.html) or [z fixes for special packages](linklater).
+However, if errors occur, you must resolve the errors. For more information about the error messages and their resolution, see [tutorial to build a package on x86_64 machine](http://conda-test.pydata.org/docs/build_tutorials/pkgs.html) or [z fixes for special packages](linklater).
 
 ### 2.3. Verifying the package
 

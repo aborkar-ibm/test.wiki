@@ -116,26 +116,26 @@ To create a recipe by using the Anaconda package tarball, complete the following
    (temp_env) $ source deactivate
    ```
 
-The tarball is extracted automatically in the `/<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/` directory. 
+   The tarball is extracted automatically in the `/<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/` directory. 
 
 2. Search for the `info` folder in the `/<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/` directory.
    
-  Complete any one of the following steps:
+   Complete any one of the following steps:
    
- * If a `recipe` directory exists, you must use it as the recipe:
+  * If a `recipe` directory exists, you must use it as the recipe:
    
- ```shell
-   $ ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info
-   $ cp -r /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info/recipe <package-name-recipe>
- ```
-
- * If a tarball `recipe.tar` exists in the `info` folder, you must extract it and use it as the recipe:
-
- ```shell
-   $ ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info
-   $ tar xvf /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info/recipe.tar -C .
-   $ mv recipe <package-name-recipe>
-  ```
+   ```shell
+    $ ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info
+    $ cp -r /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info/recipe <package-name-recipe>
+   ```
+  
+  * If a tarball `recipe.tar` exists in the `info` folder, you must extract it and use it as the recipe:
+  
+   ```shell
+    $ ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info
+    $ tar xvf /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info/recipe.tar -C .
+    $ mv recipe <package-name-recipe>
+   ```
 
 ###### **Approach 2 - Creating a recipe by using conda-recipe repo**
 

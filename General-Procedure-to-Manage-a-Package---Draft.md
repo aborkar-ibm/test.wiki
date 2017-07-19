@@ -20,7 +20,7 @@ Complete the following steps to install an Anaconda package:
 
 1. Go to the following URL and locate the package that you want to install: https://anaconda.org/. 
 
-   If the package is platform sensitive, for example, if the platform is not noarch, then you must build the package by using the recipe that is provided in the [Building Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. Else, you can also try to install the package in a temporary environment named `temp_env`.
+   If the package is platform sensitive, for example, if the platform is not noarch, then you must build the package by using the recipe that is provided in the [Building the Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-the-anaconda-package-from-recipe) section. Else, you can also try to install the package in a temporary environment named `temp_env`.
 
 2. Run the following commands to install the package:
 
@@ -47,9 +47,9 @@ Complete the following steps to install an Anaconda package:
      lib/some-file.so:      ELF 64-bit LSB shared object, x86-64, version 1 (SYSV), dynamically linked, not stripped
      bin/some-executable:   ELF 64-bit LSB executable, x86-64, version 1 (SYSV), dynamically linked, interpreter /lib64/ld-linux-x86-64.so.2, for GNU/Linux 2.6.9, not stripped
      ```
-   You must build the package by using the recipe that is provided in the [Building Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. 
+   You must build the package by using the recipe that is provided in the [Building the Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-the-anaconda-package-from-recipe) section. 
 
-* If the package does not contain x86_64 binaries or libraries, then you can install the package. However, if any of the tests fail, then you must build the package by using the recipe that is provided in the [Building Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-anaconda-package-from-recipe) section. 
+* If the package does not contain x86_64 binaries or libraries, then you can install the package. However, if any of the tests fail, then you must build the package by using the recipe that is provided in the [Building the Anaconda package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#2-building-the-anaconda-package-from-recipe) section. 
    
    **Note:** To avoid repeating the building process, save the package in the local repository.
 

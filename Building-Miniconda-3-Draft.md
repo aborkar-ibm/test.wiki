@@ -37,6 +37,7 @@ The following are the prerequisites to install Miniconda for the following distr
 **Note:** As of now, `apt build-dep` does not support Python 3.6. However, dependency requirements are similar for Python 3.6 and Python 3.5.
 
 *   RHEL (7.1, 7.2, 7.3)
+    
     Install the following dependencies:
  
     ```shell
@@ -44,6 +45,7 @@ The following are the prerequisites to install Miniconda for the following distr
     ```
 
 *   SLES (12 SP1)
+    
     Install the following dependencies:
 
     ```shell

@@ -14,7 +14,9 @@ _**Notes:**_
 
 * _The `/<source_root>/` directory that is mentioned in the procedures is a temporary writable directory. You can place the directory at any location that you want._
 
-## 1. Prerequisites to install Miniconda for the following distributions:
+## 1. Prerequisites to install Miniconda 
+
+The following are the prerequisites to install Miniconda for the following distributions:
 
 * Ubuntu (16.04)
 
@@ -72,9 +74,9 @@ Complete the following steps to install Miniconda:
 
 ### 3.1 Building Python 3.6
 
-Miniconda 3 depends on Python 3.6. Since most operating systems do not come with Python 3.6 by default, we need to build it first for later use.
+Miniconda 3 depends on Python 3.6. Most operating systems do not have Python 3.6 installed on them by default, so you must first build Python 3.6.
 
-Please follow [Instructions to Building Python 3.6.x](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.6.x) to build Python 3.6.1 in `/<source_root>/`, except the `make install` step. If the build succeeds, the Python binary `/<source_root>/Python-3.6.1/python` will be created.
+Complete the instructions provided follow [Instructions to Building Python 3.6.x](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.6.x) to build Python 3.6.1 in `/<source_root>/`, except the `make install` step. If the build succeeds, the Python binary `/<source_root>/Python-3.6.1/python` will be created.
 
 ### 3.2 Modifying the installation shell script
 

@@ -10,9 +10,9 @@ This page provides the steps to build Miniconda version 4.3.21 on Linux on IBM z
 
 _**Notes:**_
 
-* _You must complete the build procedures by using a user role with standard permissions, unless otherwise specified._
+* _Complete the build procedures by using a user role with standard permissions, unless otherwise specified._
 
-* _The `/<source_root>/` directory that is mentioned in the procedures is a temporary writable directory. You can place the directory at any location you want._
+* _The `/<source_root>/` directory that is mentioned in the procedures is a temporary writable directory. You can place the directory at any location that you want._
 
 ### 1. Prerequisites to install Miniconda for the following distributions:
 
@@ -44,18 +44,30 @@ _**Notes:**_
     sudo zypper install libbz2-devel sqlite3-devel xz-devel tk-devel gdbm-devel readline-devel
     ```
 
-### 2. Downloading Miniconda Installation Script
-Download the installation script for Miniconda. Either download it from https://conda.io/miniconda.html choosing python3.6, Linux 64-bit bash installer or run the command:
+### 2. Downloading Miniconda installation script
+Complete the following steps to download Miniconda installation script:
+
+1. You can either run the following command or download the installation script from https://conda.io/miniconda.html, choosing python3.6, and Linux 64-bit bash installer:
 ```shell
 wget https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
 ```
 
-Rename the script
+2. Run the following command to rename the script:
 ```shell
 mv Miniconda3-4.3.21-Linux-x86_64.sh Miniconda3-4.3.21-Linux-s390x.sh
 ```
 
 ### 3. Installing Miniconda
+
+Complete the following steps to install Miniconda:
+
+ | Sr. no. | Step                                 | Topic                                |
+ | --------| ------------------------------------ | -------------------------------------|  
+ | 1.      | Build Python 3.6                     | Building Python 3.6                  |
+ | 2.      | Modify the installation shell script | Modify the installation shell script |
+ | 3.      | Start the installation process       | Starting the installation process    |
+ | 4.      | Replace binaries                     | Replacing binaries                   | 
+ | 5.      | Configure Miniconda                  | Configuring Miniconda                |
 
 #### 3.1 Build Python 3.6
 
@@ -237,7 +249,7 @@ $ cp /<source_root>/temp_env/lib/python3.6/site-packages/pycosat.cpython-36m-s39
 $ rm pycosat.cpython-36m-x86_64-linux-gnu.so
 ```
 
-#### 3.5 Configure Miniconda
+#### 3.5 Configuring Miniconda
 
 Add local repository as a channel to the configuration.
 
@@ -245,18 +257,19 @@ Add local repository as a channel to the configuration.
 conda config --add channels file://<source_root>/miniconda3/conda-bld/
 ```
 
-### 4. Running and Testing the Installation
+### 4. Verifying Miniconda installation
 
-1. Verify that conda is installed. The following commands should show the help message and version number.
+Complete the following steps to run and test Miniconda installation:
+
+1. To verify that Miniconda is installed, run the following commands to view its Help and version number:  
 
 ```shell
 conda -h
 conda -V
 ```
 
-2. Manage environments.
+2. Run the following commands to manage Miniconda environments:
 
-**Note:** Packages are not able to be installed yet. Some basic packages such as `python` and `openssl` need to be built first on z. More details in the [Building Mandatory Packages Instruction](2.-Building-Mandatory-Packages).
 ```shell
 conda create -n <env>
 conda info --envs
@@ -264,6 +277,8 @@ source activate <env>
 source deactivate
 conda remove --name <env> --all
 ```
+
+**Note:** You cannot install packages on this environment as some basic packages, such as `python` and `openssl` must be built first on IBM z Systems. For more information about building the mandatory packages, see [Building Mandatory Packages Instruction](2.-Building-Mandatory-Packages).
 
 ### Reference
 https://docs.continuum.io/

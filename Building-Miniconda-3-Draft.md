@@ -224,12 +224,12 @@ Complete the following steps to start Miniconda installation and modify files:
    [no] >>>
    ```
 
-9. Apply the changes:
+9. Run the following command to apply the changes:
    ```shell
    source ~/.bashrc
    ```
 
-10. Verify that Miniconda binaries are added to PATH:
+10. Run the following commands to verify that the Miniconda binaries are added to PATH:
     
     ```shell
     $ echo $PATH

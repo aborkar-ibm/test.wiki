@@ -14,7 +14,7 @@ _**Notes:**_
 
 * _The `/<source_root>/` directory that is mentioned in the procedures is a temporary writable directory. You can place the directory at any location that you want._
 
-### 1. Prerequisites to install Miniconda for the following distributions:
+## 1. Prerequisites to install Miniconda for the following distributions:
 
 * Ubuntu (16.04)
 
@@ -44,7 +44,8 @@ _**Notes:**_
     sudo zypper install libbz2-devel sqlite3-devel xz-devel tk-devel gdbm-devel readline-devel
     ```
 
-### 2. Downloading Miniconda installation script
+## 2. Downloading Miniconda installation script
+
 Complete the following steps to download Miniconda installation script:
 
 1. You can either run the following command or download the installation script from https://conda.io/miniconda.html, choosing python3.6, and Linux 64-bit bash installer:
@@ -57,25 +58,25 @@ wget https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
 mv Miniconda3-4.3.21-Linux-x86_64.sh Miniconda3-4.3.21-Linux-s390x.sh
 ```
 
-### 3. Installing Miniconda
+## 3. Installing Miniconda
 
 Complete the following steps to install Miniconda:
 
  | Sr. no. | Step                                 | Topic                                |
- | --------| ------------------------------------ | -------------------------------------|  
+ | --------|:------------------------------------ |:-------------------------------------|  
  | 1.      | Build Python 3.6                     | Building Python 3.6                  |
  | 2.      | Modify the installation shell script | Modify the installation shell script |
  | 3.      | Start the installation process       | Starting the installation process    |
  | 4.      | Replace binaries                     | Replacing binaries                   | 
  | 5.      | Configure Miniconda                  | Configuring Miniconda                |
 
-#### 3.1 Build Python 3.6
+### 3.1 Building Python 3.6
 
 Miniconda 3 depends on Python 3.6. Since most operating systems do not come with Python 3.6 by default, we need to build it first for later use.
 
 Please follow [Instructions to Building Python 3.6.x](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.6.x) to build Python 3.6.1 in `/<source_root>/`, except the `make install` step. If the build succeeds, the Python binary `/<source_root>/Python-3.6.1/python` will be created.
 
-#### 3.2 Modify the installation shell script
+### 3.2 Modifying the installation shell script
 
 We need to modify the installation script, i.e., `Miniconda3-4.3.21-Linux-s390x.sh`, to run on s390x platform. The tarball that is attached to the installation script contains several dependencies which must also be modified. However, modifying the tarball is complicated, so dependencies must be modified through the use of the vim editor at some points during the execution of the installation script. The following modifications will disable the size checker, replace and alternate the x86_64 binaries.
 
@@ -130,7 +131,7 @@ vim Miniconda3-4.3.21-Linux-s390x.sh
  echo "installation finished."
 ```
 
-#### 3.3 Start the installation process
+### 3.3 Starting the installation process
 
 Start the installation
 ```shell
@@ -156,7 +157,7 @@ Please enter `/<source_root>/miniconda3`.
 
 **Note:** If the default installation location is `/<source_root>/miniconda3`, just press ENTER.
 
-##### 3.3.1 Make changes in `files` during installation
+#### 3.3.1 Make changes in `files` during installation
 
 Then a vim interface will show up with `/<source_root>/miniconda3/pkgs/python-3.6.1-2/info/files` opened. Please apply the following changes to `files` and quit vim using `:wq`.
 
@@ -181,7 +182,7 @@ Then a vim interface will show up with `/<source_root>/miniconda3/pkgs/python-3.
  lib/python3.6/abc.py
 ```
 
-##### 3.3.2 Make changes in `.install.py` during installation
+#### 3.3.2 Make changes in `.install.py` during installation
 
 Then another vim interface will show up with `/<source_root>/miniconda3/pkgs/.install.py` opened. Please apply the following changes to `.install.py` and quit vim using `:wq`.
 
@@ -201,7 +202,7 @@ Then another vim interface will show up with `/<source_root>/miniconda3/pkgs/.in
              meta_path = join(prefix, 'conda-meta', dist + '.json')
 ```
 
-##### 3.3.3 Export PATH
+#### 3.3.3 Export PATH
 
 Then the installer will ask if you want to change PATH, please answer yes.
 ```shell
@@ -228,7 +229,7 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>>
 ```
 
-#### 3.4 Replace binaries
+### 3.4 Replacing binaries
 
 At this point, two more packages, i.e., ruamel.yaml and pycosat need to be rebuilt. Those packages should be built separately inside a new virtual environment `temp_env` created by `virtualenv`. An empty `__init__.py` must also be added to the ruamel directory.
 
@@ -249,7 +250,7 @@ $ cp /<source_root>/temp_env/lib/python3.6/site-packages/pycosat.cpython-36m-s39
 $ rm pycosat.cpython-36m-x86_64-linux-gnu.so
 ```
 
-#### 3.5 Configuring Miniconda
+### 3.5 Configuring Miniconda
 
 Add local repository as a channel to the configuration.
 
@@ -257,7 +258,7 @@ Add local repository as a channel to the configuration.
 conda config --add channels file://<source_root>/miniconda3/conda-bld/
 ```
 
-### 4. Verifying Miniconda installation
+## 4. Verifying Miniconda installation
 
 Complete the following steps to run and test Miniconda installation:
 

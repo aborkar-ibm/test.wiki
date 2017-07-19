@@ -72,7 +72,7 @@ Complete the following steps to install Miniconda:
 
  | Sr. no. | Step                                 | Topic                                |
  | --------|:------------------------------------ |:-------------------------------------|  
- | 1.      | Build Python 3.6                     | Building Python 3.6                  |
+ | 1.      | Build Python 3.6                     | [Building Python 3.6](https://github.com/aborkar-ibm/test/wiki/Building-Miniconda-3-Draft#31-building-python-36)                 |
  | 2.      | Modify the installation shell script | Modify the installation shell script |
  | 3.      | Start the installation process       | Starting the installation process    |
  | 4.      | Replace binaries                     | Replacing binaries                   | 

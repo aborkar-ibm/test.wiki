@@ -56,7 +56,7 @@ The following are the prerequisites to install Miniconda for the following distr
 
 Complete the following steps to download Miniconda installation script:
 
-1. You can either run the following command or download the installation script from https://conda.io/miniconda.html, by choosing **python3.6**, and **Linux 64-bit bash installer**:
+1. You can either run the following command or download the installation script from https://conda.io/miniconda.html, by selecting **Linux 64-bit (bash installer)** for **python3.6**:
    ```shell
    wget https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
    ```

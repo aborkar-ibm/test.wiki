@@ -1,6 +1,6 @@
 # Building Miniconda 3
 
-[Anaconda](https://anaconda.org/) is an easy-to-install free package manager, environment manager, and Python distributor. Anaconda has a collection of various open source packages. Miniconda 3 is the minimum version of Python 3 based Anaconda that does not contain huge collection of software packages.
+[Anaconda](https://anaconda.org/) is an easy-to-install free package manager, environment manager, and Python distributor. Anaconda has a collection of various open source packages. Miniconda 3 is a minimum version of Python 3 based Anaconda that does not contain huge collection of software packages.
 
 This page provides the steps to build Miniconda version 4.3.21 on Linux on IBM z Systems for the following distributions:
 
@@ -20,13 +20,13 @@ The following are the prerequisites to install Miniconda for the following distr
 
 * Ubuntu (16.04)
 
-  Ensure that you have enabled the source packages in the sources list. To enable the source packages, you must add the location of the source packages, including URL, distribution name, and component name, to `/etc/apt/sources.list`.
+  Ensure that you enable the source packages in the sources list. To enable the source packages, you must add the location of the source packages including URL, distribution name, and component name to `/etc/apt/sources.list`.
 
     ```shell
     sudo echo "deb-src http://archive.ubuntu.com/ubuntu/ xenial main" >> /etc/apt/sources.list
     ```
 
-  Update the package's index and install the build dependencies via apt. Notice that `apt build-dep` does not support Python 3.6 yet. However Python 3.6 has the same dependency requirements as Python 3.5.
+  Update the package's index and install the build dependencies by using the following `apt` commands. 
 
     ```shell
     sudo apt update
@@ -34,13 +34,17 @@ The following are the prerequisites to install Miniconda for the following distr
     sudo apt build-dep python3.5
     ```
 
-*   RHEL (7.1, 7.2, 7.3)
+**Note:** As of now, `apt build-dep` does not support Python 3.6. However, Python 3.6 has the same dependency requirements as Python 3.5.
 
+*   RHEL (7.1, 7.2, 7.3)
+    Install the following dependencies:
+ 
     ```shell
     sudo yum install bzip2-devel sqlite-devel xz-devel tk-devel gdbm-devel readline-devel openssl-devel
     ```
 
 *   SLES (12 SP1)
+    Install the following dependencies:
 
     ```shell
     sudo zypper install libbz2-devel sqlite3-devel xz-devel tk-devel gdbm-devel readline-devel
@@ -50,7 +54,7 @@ The following are the prerequisites to install Miniconda for the following distr
 
 Complete the following steps to download Miniconda installation script:
 
-1. You can either run the following command or download the installation script from https://conda.io/miniconda.html, choosing python3.6, and Linux 64-bit bash installer:
+1. You can either run the following command or download the installation script from https://conda.io/miniconda.html, choosing **python3.6**, and **Linux 64-bit bash installer**:
 ```shell
 wget https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
 ```

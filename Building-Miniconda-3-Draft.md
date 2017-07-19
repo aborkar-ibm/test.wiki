@@ -76,13 +76,17 @@ Complete the following steps to install Miniconda:
 
 Miniconda 3 depends on Python 3.6. Most operating systems do not have Python 3.6 installed on them by default, so you must first build Python 3.6.
 
-Complete the steps provided at [Instructions to Building Python 3.6.x](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.6.x) to build Python 3.6.1 in `/<source_root>/`, except the `make install` step. If the build succeeds, the Python binary `/<source_root>/Python-3.6.1/python` is created.
+Complete the steps provided at [Instructions to Building Python 3.6.x](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.6.x) to build Python 3.6.1 in `/<source_root>/`. If the build succeeds, the Python binary `/<source_root>/Python-3.6.1/python` is created.
+
+**Note:** Do not execute the `make install` step. 
 
 ### 3.2 Modifying the installation shell script
 
-We need to modify the installation script, i.e., `Miniconda3-4.3.21-Linux-s390x.sh`, to run on s390x platform. The tarball that is attached to the installation script contains several dependencies which must also be modified. However, modifying the tarball is complicated, so dependencies must be modified through the use of the vim editor at some points during the execution of the installation script. The following modifications will disable the size checker, replace and alternate the x86_64 binaries.
+You must modify `Miniconda3-4.3.21-Linux-s390x.sh` installation script so that it runs on s390x platform. You must also modify several dependencies that are contained within the tarball that is attached to the installation script. 
 
-**Note:** Please do not add or delete lines in the installation shell script, since the installer locates the tarball later by line number.
+Modifying the tarball is a complicated task. Therefore, you must use vim editor to modify the dependencies at some points during the execution of the installation script. The following modifications disable the size checker, and replace and alternate the x86_64 binaries.
+
+**Note:** Do not add or delete lines in the installation shell script, as the installer locates the tarball by line number.
 
 ```shell
 cd /<source_root>/
@@ -155,13 +159,13 @@ Miniconda3 will now be installed into this location:
 [/<source_root>/miniconda3] >>>
 ```
 
-Please enter `/<source_root>/miniconda3`.
+enter `/<source_root>/miniconda3`.
 
 **Note:** If the default installation location is `/<source_root>/miniconda3`, just press ENTER.
 
 #### 3.3.1 Make changes in `files` during installation
 
-Then a vim interface will show up with `/<source_root>/miniconda3/pkgs/python-3.6.1-2/info/files` opened. Please apply the following changes to `files` and quit vim using `:wq`.
+Then a vim interface will show up with `/<source_root>/miniconda3/pkgs/python-3.6.1-2/info/files` opened. apply the following changes to `files` and quit vim using `:wq`.
 
 ```diff
 @@ -136,7 +136,7 @@ lib/python3.6/__pycache__/_pydecimal.cpython-36.pyc
@@ -186,7 +190,7 @@ Then a vim interface will show up with `/<source_root>/miniconda3/pkgs/python-3.
 
 #### 3.3.2 Make changes in `.install.py` during installation
 
-Then another vim interface will show up with `/<source_root>/miniconda3/pkgs/.install.py` opened. Please apply the following changes to `.install.py` and quit vim using `:wq`.
+Then another vim interface will show up with `/<source_root>/miniconda3/pkgs/.install.py` opened. apply the following changes to `.install.py` and quit vim using `:wq`.
 
 
 ```diff
@@ -206,7 +210,7 @@ Then another vim interface will show up with `/<source_root>/miniconda3/pkgs/.in
 
 #### 3.3.3 Export PATH
 
-Then the installer will ask if you want to change PATH, please answer yes.
+Then the installer will ask if you want to change PATH, answer yes.
 ```shell
 Do you wish the installer to prepend the Miniconda3 install location
 to PATH in your ~/.bashrc? [yes|no]

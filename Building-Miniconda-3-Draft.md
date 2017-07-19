@@ -21,18 +21,18 @@ The following are the prerequisites to install Miniconda for the following distr
 * Ubuntu (16.04)
 
   Ensure that you enable the source packages in the sources list. To enable the source packages, you must add the location of the source packages including URL, distribution name, and component name to `/etc/apt/sources.list`.
-
-    ```shell
-    sudo echo "deb-src http://archive.ubuntu.com/ubuntu/ xenial main" >> /etc/apt/sources.list
-    ```
-
+  
+  ```shell
+  sudo echo "deb-src http://archive.ubuntu.com/ubuntu/ xenial main" >> /etc/apt/sources.list
+  ```
+  
   Update the package's index and install the build dependencies by using the following `apt` commands. 
-
-    ```shell
-    sudo apt update
-    sudo apt install curl wget vim python-pip
-    sudo apt build-dep python3.5
-    ```
+  
+  ```shell
+  sudo apt update
+  sudo apt install curl wget vim python-pip
+  sudo apt build-dep python3.5
+  ```
 
 **Note:** As of now, `apt build-dep` does not support Python 3.6. However, dependency requirements are similar for Python 3.6 and Python 3.5.
 

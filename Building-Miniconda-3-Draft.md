@@ -55,14 +55,14 @@ The following are the prerequisites to install Miniconda for the following distr
 Complete the following steps to download Miniconda installation script:
 
 1. You can either run the following command or download the installation script from https://conda.io/miniconda.html, by choosing **python3.6**, and **Linux 64-bit bash installer**:
-```shell
-wget https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
-```
+   ```shell
+   wget https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
+   ```
 
 2. Run the following command to rename the script:
-```shell
-  mv Miniconda3-4.3.21-Linux-x86_64.sh Miniconda3-4.3.21-Linux-s390x.sh
-```
+   ```shell
+   mv Miniconda3-4.3.21-Linux-x86_64.sh Miniconda3-4.3.21-Linux-s390x.sh
+   ```
 
 ## 3. Installing Miniconda
 
@@ -148,98 +148,98 @@ vim Miniconda3-4.3.21-Linux-s390x.sh
 Complete the following steps to start Miniconda installation and modify files:
 
 1. Run the following command to start the installation:
-
-```shell
-bash Miniconda3-4.3.21-Linux-s390x.sh
-```
+   
+   ```shell
+   bash Miniconda3-4.3.21-Linux-s390x.sh
+   ```
 
 2. Accept the license terms.
 3. Enter `/<source_root>/miniconda3` as the location where you want to install Miniconda.
 
 **Note:** The default location is `/root/miniconda3`.
-
-```shell
-Miniconda3 will now be installed into this location:
-/<source_root>/miniconda3
-
-  - Press ENTER to confirm the location
-  - Press CTRL-C to abort the installation
-  - Or specify a different location below
-
-[/<source_root>/miniconda3] >>>
-```
+  
+  ```shell
+  Miniconda3 will now be installed into this location:
+  /<source_root>/miniconda3
+  
+    - Press ENTER to confirm the location
+    - Press CTRL-C to abort the installation
+    - Or specify a different location below
+  
+  [/<source_root>/miniconda3] >>>
+  ```
 
 **Note:** If the default installation location is `/<source_root>/miniconda3`, press ENTER.
 
 4. Vim editor opens to display `files` located at `/<source_root>/miniconda3/pkgs/python-3.6.1-2/info/files`. Make the following changes to `files`:
-
-```diff
-@@ -136,7 +136,7 @@ lib/python3.6/__pycache__/_pydecimal.cpython-36.pyc
- lib/python3.6/__pycache__/_pyio.cpython-36.pyc
- lib/python3.6/__pycache__/_sitebuiltins.cpython-36.pyc
- lib/python3.6/__pycache__/_strptime.cpython-36.pyc
--lib/python3.6/__pycache__/_sysconfigdata_m_linux_x86_64-linux-gnu.cpython-36.pyc
-+lib/python3.6/__pycache__/_sysconfigdata_m_linux_s390x-linux-gnu.cpython-36.pyc
- lib/python3.6/__pycache__/_threading_local.cpython-36.pyc
- lib/python3.6/__pycache__/_weakrefset.cpython-36.pyc
- lib/python3.6/__pycache__/abc.cpython-36.pyc
-@@ -304,7 +304,7 @@ lib/python3.6/_pydecimal.py
- lib/python3.6/_pyio.py
- lib/python3.6/_sitebuiltins.py
- lib/python3.6/_strptime.py
--lib/python3.6/_sysconfigdata_m_linux_x86_64-linux-gnu.py
-+lib/python3.6/_sysconfigdata_m_linux_s390x-linux-gnu.py
- lib/python3.6/_threading_local.py
- lib/python3.6/_weakrefset.py
- lib/python3.6/abc.py
-```
+   
+   ```diff
+   @@ -136,7 +136,7 @@ lib/python3.6/__pycache__/_pydecimal.cpython-36.pyc
+   lib/python3.6/__pycache__/_pyio.cpython-36.pyc
+   lib/python3.6/__pycache__/_sitebuiltins.cpython-36.pyc
+   lib/python3.6/__pycache__/_strptime.cpython-36.pyc
+   -lib/python3.6/__pycache__/_sysconfigdata_m_linux_x86_64-linux-gnu.cpython-36.pyc
+   +lib/python3.6/__pycache__/_sysconfigdata_m_linux_s390x-linux-gnu.cpython-36.pyc
+   lib/python3.6/__pycache__/_threading_local.cpython-36.pyc
+   lib/python3.6/__pycache__/_weakrefset.cpython-36.pyc
+   lib/python3.6/__pycache__/abc.cpython-36.pyc
+   @@ -304,7 +304,7 @@ lib/python3.6/_pydecimal.py
+   lib/python3.6/_pyio.py
+   lib/python3.6/_sitebuiltins.py
+   lib/python3.6/_strptime.py
+   -lib/python3.6/_sysconfigdata_m_linux_x86_64-linux-gnu.py
+   +lib/python3.6/_sysconfigdata_m_linux_s390x-linux-gnu.py
+   lib/python3.6/_threading_local.py
+   lib/python3.6/_weakrefset.py
+   lib/python3.6/abc.py
+   ```
 
 5. Save the changes, and run `:wq` command to close the Vim editor.
 
 6. Another Vim interface opens, and displays `/<source_root>/miniconda3/pkgs/.install.py` file. Make the following changes to the `.install.py` file:
-
-```diff
-@@ -577,7 +577,10 @@ def link_idists():
-         prefix = prefix_env(env_name)
-         for dist in dists:
-             assert dist in IDISTS
--            link(prefix, dist, linktype)
-+            try:
-+                link(prefix, dist, linktype)
-+            except:
-+                pass
-
-         for dist in duplicates_to_remove(linked(prefix), dists):
-             meta_path = join(prefix, 'conda-meta', dist + '.json')
-```
+   
+   ```diff
+   @@ -577,7 +577,10 @@ def link_idists():
+          prefix = prefix_env(env_name)
+          for dist in dists:
+              assert dist in IDISTS
+   -            link(prefix, dist, linktype)
+   +            try:
+   +                link(prefix, dist, linktype)
+   +            except:
+   +                pass
+   
+              for dist in duplicates_to_remove(linked(prefix), dists):
+              meta_path = join(prefix, 'conda-meta', dist + '.json')
+   ```
 7. Save the changes, and run `:wq` command to close the Vim editor.
 
 8. Enter `yes` to change the installation PATH:
-
-```shell
-Do you wish the installer to prepend the Miniconda3 install location
-to PATH in your ~/.bashrc? [yes|no]
-[no] >>>
-```
+   
+   ```shell
+   Do you wish the installer to prepend the Miniconda3 install location
+   to PATH in your ~/.bashrc? [yes|no]
+   [no] >>>
+   ```
 
 9. Apply the changes:
-```shell
-source ~/.bashrc
-```
+   ```shell
+   source ~/.bashrc
+   ```
 
 10. Verify that Miniconda binaries are added to PATH:
-
-```shell
-$ echo $PATH
-/<source_root>/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
-$ which python
-/<source_root>/miniconda3/bin/python
-$ python
-Python 3.6.1 (default, Jun 27 2017, 14:13:40)
-[GCC 4.8.3 20140911 (Red Hat 4.8.3-9)] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>>
-```
+    
+    ```shell
+    $ echo $PATH
+    /<source_root>/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
+    $ which python
+    /<source_root>/miniconda3/bin/python
+    $ python
+    Python 3.6.1 (default, Jun 27 2017, 14:13:40)
+    [GCC 4.8.3 20140911 (Red Hat 4.8.3-9)] on linux
+    Type "help", "copyright", "credits" or "license" for more information.
+    >>>
+    ```
 
 ### 3.4 Replacing binaries
 Complete the following steps to replace binaries:
@@ -249,30 +249,30 @@ Complete the following steps to replace binaries:
 
 The following code snippet shows the installation of binaries:
 
-```shell
-$ sudo pip install virtualenv
-$ cd /<source_root>/
-$ virtualenv temp_env -p /<source_root>/miniconda3/bin/python
-$ source temp_env/bin/activate
+  ```shell
+  $ sudo pip install virtualenv
+  $ cd /<source_root>/
+  $ virtualenv temp_env -p /<source_root>/miniconda3/bin/python
+  $ source temp_env/bin/activate
 
-(temp_env) $ pip install ruamel.yaml
-(temp_env) $ pip install pycosat
-(temp_env) $ deactivate
-
-$ touch /<source_root>/temp_env/lib/python3.6/site-packages/ruamel/__init__.py
-$ cd /<source_root>/miniconda3/lib/python3.6/site-packages
-$ cp -r /<source_root>/temp_env/lib/python3.6/site-packages/ruamel .
-$ cp /<source_root>/temp_env/lib/python3.6/site-packages/pycosat.cpython-36m-s390x-linux-gnu.so .
-$ rm pycosat.cpython-36m-x86_64-linux-gnu.so
-```
+  (temp_env) $ pip install ruamel.yaml
+  (temp_env) $ pip install pycosat
+  (temp_env) $ deactivate
+  
+  $ touch /<source_root>/temp_env/lib/python3.6/site-packages/ruamel/__init__.py
+  $ cd /<source_root>/miniconda3/lib/python3.6/site-packages
+  $ cp -r /<source_root>/temp_env/lib/python3.6/site-packages/ruamel .
+  $ cp /<source_root>/temp_env/lib/python3.6/site-packages/pycosat.cpython-36m-s390x-linux-gnu.so .
+  $ rm pycosat.cpython-36m-x86_64-linux-gnu.so
+  ```
 
 ### 3.5 Configuring Miniconda
 
 To configure Miniconda, add the local repository as a channel to the configuration:
 
-```shell
-conda config --add channels file://<source_root>/miniconda3/conda-bld/
-```
+  ```shell
+  conda config --add channels file://<source_root>/miniconda3/conda-bld/
+  ```
 
 ## 4. Verifying Miniconda installation
 

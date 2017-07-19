@@ -270,7 +270,7 @@ The following code snippet shows the installation of binaries:
 
 ### 3.5 Configuring Miniconda
 
-To configure Miniconda, add the local repository as a channel to the configuration:
+To configure Miniconda, run the following command to add the local repository as a channel to the configuration:
 
   ```shell
   conda config --add channels file://<source_root>/miniconda3/conda-bld/

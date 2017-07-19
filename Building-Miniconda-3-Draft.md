@@ -280,20 +280,20 @@ Complete the following steps to run and test Miniconda installation:
 
 1. To verify that Miniconda is installed, run the following commands to view its Help and version number:  
 
-```shell
-conda -h
-conda -V
-```
+  ```shell
+   conda -h
+   conda -V
+  ```
 
 2. Run the following commands to manage Miniconda environments:
 
-```shell
-conda create -n <env>
-conda info --envs
-source activate <env>
-source deactivate
-conda remove --name <env> --all
-```
+   ```shell
+    conda create -n <env>
+    conda info --envs
+    source activate <env>
+    source deactivate
+    conda remove --name <env> --all
+   ```
 
 **Note:** You cannot install packages on this environment as some basic packages, such as `python` and `openssl` must be built first on IBM z Systems. For more information about building the mandatory packages, see [Building Mandatory Packages Instruction](2.-Building-Mandatory-Packages).
 

@@ -84,9 +84,11 @@ Complete the steps provided at [Instructions to Building Python 3.6.x](https://g
 
 You must modify `Miniconda3-4.3.21-Linux-s390x.sh` installation script so that it runs on s390x platform. You must also modify several dependencies that are contained within the tarball that is attached to the installation script. 
 
-Modifying the tarball is a complicated task. Therefore, you must use vim editor to modify the dependencies at some points during the execution of the installation script. The following modifications disable the size checker, and replace and alternate the x86_64 binaries.
+Modifying the tarball is a complicated task. Therefore, you must modify the dependencies at some points during the execution of the installation script. You must use vim editor to modify the dependencies. The following modifications disable the size checker, and replace and alternate the x86_64 binaries.
 
-**Note:** Do not add or delete lines in the installation shell script, as the installer locates the tarball by line number.
+**Note:** The installer locates the tarball by line number. Therefore, you must not add or delete lines in the installation shell script. 
+
+The following code snippet shows the modifications that you need to make to the `Miniconda3-4.3.21-Linux-s390x.sh` installation script by using vim editor:
 
 ```shell
 cd /<source_root>/
@@ -137,16 +139,20 @@ vim Miniconda3-4.3.21-Linux-s390x.sh
  echo "installation finished."
 ```
 
-### 3.3 Starting the installation process
+### 3.3 Installing Miniconda and modifying files 
 
-Start the installation
+Complete the following steps to start Miniconda installation and modify files:
+
+1. Run the following command to start the installation:
+
 ```shell
 bash Miniconda3-4.3.21-Linux-s390x.sh
 ```
 
-After agreeing all the license terms, the installer will ask for the installation location
+2. Accept the license terms.
+3. Enter `/<source_root>/miniconda3` as the location where you want to install Miniconda.
 
-**Note:** The default location is `/root/miniconda3`
+**Note:** The default location is `/root/miniconda3`.
 
 ```shell
 Miniconda3 will now be installed into this location:
@@ -159,13 +165,9 @@ Miniconda3 will now be installed into this location:
 [/<source_root>/miniconda3] >>>
 ```
 
-enter `/<source_root>/miniconda3`.
+**Note:** If the default installation location is `/<source_root>/miniconda3`, press ENTER.
 
-**Note:** If the default installation location is `/<source_root>/miniconda3`, just press ENTER.
-
-#### 3.3.1 Make changes in `files` during installation
-
-Then a vim interface will show up with `/<source_root>/miniconda3/pkgs/python-3.6.1-2/info/files` opened. apply the following changes to `files` and quit vim using `:wq`.
+4. Vim editor opens to display `files` located at `/<source_root>/miniconda3/pkgs/python-3.6.1-2/info/files`. Make the following changes to `files`:
 
 ```diff
 @@ -136,7 +136,7 @@ lib/python3.6/__pycache__/_pydecimal.cpython-36.pyc
@@ -188,10 +190,9 @@ Then a vim interface will show up with `/<source_root>/miniconda3/pkgs/python-3.
  lib/python3.6/abc.py
 ```
 
-#### 3.3.2 Make changes in `.install.py` during installation
+5. Save the changes, and run `:wq` command to close the Vim editor.
 
-Then another vim interface will show up with `/<source_root>/miniconda3/pkgs/.install.py` opened. apply the following changes to `.install.py` and quit vim using `:wq`.
-
+6. Another Vim interface opens, and displays `/<source_root>/miniconda3/pkgs/.install.py` file. Make the following changes to the `.install.py` file:
 
 ```diff
 @@ -577,7 +577,10 @@ def link_idists():
@@ -207,22 +208,23 @@ Then another vim interface will show up with `/<source_root>/miniconda3/pkgs/.in
          for dist in duplicates_to_remove(linked(prefix), dists):
              meta_path = join(prefix, 'conda-meta', dist + '.json')
 ```
+7. Save the changes, and run `:wq` command to close the Vim editor.
 
-#### 3.3.3 Export PATH
+8. Enter `yes` to change the installation PATH:
 
-Then the installer will ask if you want to change PATH, answer yes.
 ```shell
 Do you wish the installer to prepend the Miniconda3 install location
 to PATH in your ~/.bashrc? [yes|no]
 [no] >>>
 ```
 
-Then apply the changes
+9. Apply the changes:
 ```shell
 source ~/.bashrc
 ```
 
-Then verify that Miniconda binaries have been added to PATH
+10. Verify that Miniconda binaries are added to PATH:
+
 ```shell
 $ echo $PATH
 /<source_root>/miniconda3/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/root/bin
@@ -236,8 +238,12 @@ Type "help", "copyright", "credits" or "license" for more information.
 ```
 
 ### 3.4 Replacing binaries
+Complete the following steps to replace binaries:
 
-At this point, two more packages, i.e., ruamel.yaml and pycosat need to be rebuilt. Those packages should be built separately inside a new virtual environment `temp_env` created by `virtualenv`. An empty `__init__.py` must also be added to the ruamel directory.
+1. Rebuild two more packages named `ruamel.yaml` and `pycosat` separately inside a new virtual environment named `temp_env` that is created by `virtualenv`. 
+2. Add an empty `__init__.py` to the `ruamel` directory.
+
+The following code snippet shows the installation of binaries:
 
 ```shell
 $ sudo pip install virtualenv
@@ -258,7 +264,7 @@ $ rm pycosat.cpython-36m-x86_64-linux-gnu.so
 
 ### 3.5 Configuring Miniconda
 
-Add local repository as a channel to the configuration.
+To configure Miniconda, add the local repository as a channel to the configuration:
 
 ```shell
 conda config --add channels file://<source_root>/miniconda3/conda-bld/

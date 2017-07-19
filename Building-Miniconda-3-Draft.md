@@ -211,9 +211,9 @@ Complete the following steps to start Miniconda installation and modify files:
    +            except:
    +                pass
    
-              for dist in duplicates_to_remove(linked(prefix), dists):
-              meta_path = join(prefix, 'conda-meta', dist + '.json')
-   ```
+          for dist in duplicates_to_remove(linked(prefix), dists):
+          meta_path = join(prefix, 'conda-meta', dist + '.json')
+  ```
 7. Save the changes, and run `:wq` command to close Vim editor.
 
 8. Enter `yes` to change the installation PATH:

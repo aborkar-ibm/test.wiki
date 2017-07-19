@@ -196,7 +196,7 @@ Complete the following steps to start Miniconda installation and modify files:
    lib/python3.6/abc.py
    ```
 
-5. Save the changes, and run `:wq` command to close the Vim editor.
+5. Save the changes, and run `:wq` command to close Vim editor.
 
 6. Another Vim interface opens, and displays `/<source_root>/miniconda3/pkgs/.install.py` file. Make the following changes to the `.install.py` file:
    
@@ -214,7 +214,7 @@ Complete the following steps to start Miniconda installation and modify files:
               for dist in duplicates_to_remove(linked(prefix), dists):
               meta_path = join(prefix, 'conda-meta', dist + '.json')
    ```
-7. Save the changes, and run `:wq` command to close the Vim editor.
+7. Save the changes, and run `:wq` command to close Vim editor.
 
 8. Enter `yes` to change the installation PATH:
    

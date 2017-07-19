@@ -139,11 +139,11 @@ The tarball is extracted automatically in the `/<source_root>/miniconda3/pkgs/<p
 
 ###### **Approach 2 - Creating a recipe by using conda-recipe repo**
 
-       If the recipe exists at https://github.com/conda/conda-recipes, then use the recipe:
+ If the recipe exists at https://github.com/conda/conda-recipes, then use the recipe:
 
-       ```shell
+  ```shell
        cp -r conda-recipes/path/to/<package-name> <package-name-recipe>
-       ```
+  ```
 
 ##### 2.1.1.2 Troubleshooting Error 2: `command failed: /<source_root>/miniconda3/conda-bld/...`
 

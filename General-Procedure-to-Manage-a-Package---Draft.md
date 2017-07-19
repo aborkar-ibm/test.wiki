@@ -35,11 +35,11 @@ Complete the following steps to install an Anaconda package:
 
 3. Run the following `file` command to check whether the package contains any x86_64 binaries or libraries:
 
-  ```shell
+   ```shell
    cd /<source_root>/miniconda3/pkgs/<package-name>-<version>_<build>/
    for dir in `find . -type d`; do file $dir/*; done
    ...
-  ```
+   ```
 4. Complete any one of the following steps based on the absence or presence of x86_64 binaries or libraries:
 * If the package contains x86_64 binaries or libraries, then the following messages are displayed:
 
@@ -73,9 +73,9 @@ Complete the following steps to create a build recipe:
     
   * If the command succeeds, then a new `<package-name>` directory is created. The directory must contain the `meta.yaml` and `build.sh` files. If the files are present in the directory, then you can complete the steps that are provided in the [Building package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#22-building-package-from-recipe) section, and use the directory as the recipe.
     
-   ```shell
-   mv <package-name> <package-name-recipe>
-   ```
+    ```shell
+    mv <package-name> <package-name-recipe>
+    ```
    
   * If the command fails, then one of the following error messages is displayed:
     
@@ -120,16 +120,16 @@ The tarball is extracted automatically in the `/<source_root>/miniconda3/pkgs/<p
 
 2. Search for the `info` folder in the `/<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/` directory.   
 
-Complete any one of the following steps:
+  Complete any one of the following steps:
    
-* If a `recipe` directory exists, then use it as the recipe:
+  * If a `recipe` directory exists, then use it as the recipe:
    
      ```shell
    $ ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info
    $ cp -r /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info/recipe <package-name-recipe>
    ```
 
-* If a tarball `recipe.tar` exists in the `info` folder, then you must extract it and use it as the recipe:
+  * If a tarball `recipe.tar` exists in the `info` folder, then you must extract it and use it as the recipe:
 
    ```shell
    $ ls /<source_root>/miniconda3/pkgs/<package-name>-<version>-py<xy>_<build>/info
@@ -139,11 +139,11 @@ Complete any one of the following steps:
 
 ###### **Approach 2 - Creating a recipe by using conda-recipe repo**
 
-   If the recipe exists at https://github.com/conda/conda-recipes, then use the recipe:
+       If the recipe exists at https://github.com/conda/conda-recipes, then use the recipe:
 
-   ```shell
-   cp -r conda-recipes/path/to/<package-name> <package-name-recipe>
-   ```
+       ```shell
+       cp -r conda-recipes/path/to/<package-name> <package-name-recipe>
+       ```
 
 ##### 2.1.1.2 Troubleshooting Error 2: `command failed: /<source_root>/miniconda3/conda-bld/...`
 

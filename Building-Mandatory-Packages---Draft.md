@@ -1,283 +1,298 @@
 # Building Mandatory Packages
 
-The following mandatory packages need to be built as requirements of installations of other packages. 
+The following are the mandatory packages that you must build. These packages are prerequisites if you want to install other packages. 
 
-[conda-build](https://github.com/conda/conda-build)    (2.1.16),
-[OpenSSL](https://github.com/openssl/openssl)          (1.0.2l),
-[Python](https://www.python.org/)                      (2.7.13, 3.5.3, 3.6.1),
-[readline](https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html) (6.2),
-[SQLite](https://www.sqlite.org/)                      (3.9.2),
-[zlib](https://zlib.net/)                              (1.2.11),
-[tk](http://www.tcl.tk/)                               (8.5.19),
-[pip](https://pypi.python.org/pypi/pip)                (9.0.1),
-[wheel](https://pypi.python.org/pypi/wheel)            (0.30.0a0),
-[setuptools](https://pypi.python.org/pypi/setuptools)  (27.2.0) and
-[NumPy](http://www.numpy.org/)                         (1.13.0).
+* [conda-build](https://github.com/conda/conda-build)    (2.1.16),
+* [OpenSSL](https://github.com/openssl/openssl)          (1.0.2l),
+* [Python](https://www.python.org/)                      (2.7.13, 3.5.3, 3.6.1),
+* [readline](https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html) (6.2),
+* [SQLite](https://www.sqlite.org/)                      (3.9.2),
+* [zlib](https://zlib.net/)                              (1.2.11),
+* [tk](http://www.tcl.tk/)                               (8.5.19),
+* [pip](https://pypi.python.org/pypi/pip)                (9.0.1),
+* [wheel](https://pypi.python.org/pypi/wheel)            (0.30.0a0),
+* [setuptools](https://pypi.python.org/pypi/setuptools)  (27.2.0) and
+* [NumPy](http://www.numpy.org/)                         (1.13.0).
 
+The instructions to build the packages are based on the Ubuntu (16.04) distribution. 
 
-This instruction is based the following distribution:
+_**Notes:**_
 
-*    Ubuntu (16.04)
+* _The procedures that are documented here use the basic conda-build functionality. For more information about advanced conda-builds, see the official documentation at https://conda.io/docs/building/build.html._
 
-_**General Notes:**_
+* _Complete the procedures by using a user role with standard permissions, unless otherwise specified._
 
-* _This instruction will only focus on the basic conda-build functionalities. For more advanced topics on conda-build please refer to the official documentation https://conda.io/docs/building/build.html._
+* _The `/<source_root>/` directory that is mentioned in the procedures is a temporary writable directory. You can place the directory at any location that you want._
 
-* _When following the steps below please use a standard permission user unless otherwise specified._
+## 1. Installing the conda-build package
 
-* _A directory `/<source_root>/` will be referred to in these instructions, this is a temporary writable directory anywhere you'd like to place it._
+Complete the following steps to install conda-build:
 
-### 1. Installing conda-build
-
-Disable link error check in `link.py`.
-
-```shell
-vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda/core/link.py
-```
-
-```diff
-@@ -513,7 +513,7 @@ def run_script(prefix, dist, action='post-link', env_prefix=None):
-                 ==> script messages <==
-                 %s
-                 """) % (action, dist, path, m or "<None>")
--            raise LinkError(message)
-+            # raise LinkError(message)
-         else:
-             log.warn("%s script failed for package %s\n"
+1. Disable a link error in the `link.py` file:
+   
+   ```shell
+   vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda/core/link.py
+   ```
+   
+   ```diff
+   @@ -513,7 +513,7 @@ def run_script(prefix, dist, action='post-link', env_prefix=None):
+                    ==> script messages <==
+                    %s
+                    """) % (action, dist, path, m or "<None>")
+   -            raise LinkError(message)
+   +            # raise LinkError(message)
+                else:
+                log.warn("%s script failed for package %s\n"
                       "consider notifying the package maintainer", action, dist)
-```
+   ```
 
-Install conda-build
+2. Run the following command to install conda-build:
+   
+   ```shell
+   conda install conda-build=2.1.16
+   ```
 
-```shell
-conda install conda-build=2.1.16
-```
+3. Replace Python binary:
+   
+   ```shell
+   cp /<source_root>/Python-3.6.1/python /<source_root>/miniconda3/bin/python
+   ```
 
-Replace Python binary again.
+4. To verify that conda-build is installed, run the following commands to view its Help and version number:
+   
+   ```shell
+   conda build -h
+   conda build -V
+   ```
 
-```shell
-cp /<source_root>/Python-3.6.1/python /<source_root>/miniconda3/bin/python
-```
+## 2. Building and installing the OpenSSL package
 
-Test conda-build. The following commands will show the help message and the version number of conda-build.
+Complete the following steps to build and install OpenSSL:
 
-```shell
-conda build -h
-conda build -V
-```
+1. Create the following directory for the recipe:
+   
+   ```shell
+   mkdir openssl
+   cd openssl
+   ```
 
-### 2. Building OpenSSL
+2. Create a `meta.yaml` file by referring to the following example:
+   
+   **Note:** The example uses version `1.0.2l` of OpenSSL. If you want to use another version of OpenSSL, you must modify the `package version`, `source fn`, and `source URL` fields in the example.
+   
+   ```shell
+   vim meta.yaml
+   ```
+   
+   ```YAML
+   package:
+     name: openssl
+     version: 1.0.2l
+   
+   source:
+     fn: OpenSSL_1_0_2l.tar.gz
+     url: https://github.com/openssl/openssl/archive/OpenSSL_1_0_2l.tar.gz
+   
+   test:
+   commands:
+     - openssl version
+  ```
+  
+3. Run the following command to create a `build.sh` file:
+   
+   **Note:** $PREFIX is set automatically during the building process.
+   
+   ```shell
+   vim build.sh
+   ```
+   
+   ```sh
+   ./config --prefix=$PREFIX
+   make
+   make test
+   make install
+   ```
 
-Prepare a directory for the recipe
+4. Run the following command to build the package:
+   
+   ```shell
+   conda build .
+   ```
 
-```shell
-mkdir openssl
-cd openssl
-```
+5. Run the following command to check whether OpenSSL is built and stored in the local channel:
+   
+   ```shell
+   conda search openssl
+   ```
 
-Create `meta.yaml` referring to the following example:
+6. Run the following command to install OpenSSL to the Anaconda root environment:
+   
+   ```shell
+   conda install openssl
+   ```
 
-**Note:** The example is using OpenSSL version `1.0.2l`. If another version is needed, please change the package version, source fn and source URL fields.
+7. Run and test OpenSSL:
+   
+   ```shell
+   $ which openssl
+   /<source_root>/miniconda3/bin/openssl
+   $ openssl version
+   OpenSSL 1.0.2l  25 May 2017
+   $ openssl
+   OpenSSL>
+   ```
 
-```shell
-vim meta.yaml
-```
+## 3. Building the readline, sqlite, xz, and zlib packages
 
-```YAML
-package:
-  name: openssl
-  version: 1.0.2l
+Complete the following steps to build the readline, sqlite, xz, and zlib packages:
 
-source:
-  fn: OpenSSL_1_0_2l.tar.gz
-  url: https://github.com/openssl/openssl/archive/OpenSSL_1_0_2l.tar.gz
+1. Run the following command to clone conda-recipes:
+   
+   ```shell
+   git clone https://github.com/conda/conda-recipes
+   cd conda-recipes
+   cp -r readline sqlite xz zlib ..
+   cd ..
+   ```
 
-test:
-  commands:
-    - openssl version
-```
+2.  Edit the `readline/meta.yaml` file:
+    
+    ```shell
+    vim readline/meta.yaml
+    ```
+    ```diff
+    @@ -6,18 +6,9 @@ source:
+       fn: readline-6.2.tar.gz
+       url: http://ftp.gnu.org/gnu/readline/readline-6.2.tar.gz
+       md5: 67948acb2ca081f23359d0256e9a271c
+    -  patches:
+    -    - tpn.patch
+    -    - stop-completion-from-appending-space.patch
+    -
+    -requirements:
+       -  build:
+       -    - ncurses >=5.9 10
+       -  run:
+       -    - ncurses >=5.9 10
+       
+        build:
+       -  number: 3
+       +  number: 2
 
-Create `build.sh`
+        about:
+        home: http://cnswww.cns.cwru.edu/php/chet/readline/rltop.html
+     ```
 
-**Note:** $PREFIX will be set automatically during the building process
+3. Edit the `zlib/meta.yaml` file:
+   
+   ```shell
+   vim zlib/meta.yaml
+   ```
+   ```diff
+   @@ -1,11 +1,11 @@
+    package:
+      name: zlib
+   -  version: 1.2.8
+   +  version: 1.2.11
+   
+   source:
+   -  fn: zlib-1.2.8.tar.gz
+   -  url: http://zlib.net/zlib-1.2.8.tar.gz
+   -  md5: 44d667c142d7cda120332623eab69f40
+   +  fn: zlib-1.2.11.tar.gz
+   +  url: https://www.zlib.net/zlib-1.2.11.tar.gz
+   +  sha256: c3e5e9fdd5004dcb542feda5ee4f0ff0744628baf8ed2dd5d66f8ca1197cb1a1
+   
+   build:
+     number: 1
+   ```
+   
+   **Note:** If you want to update the packages to their latest versions, go to their homepages, copy their source code URLs and md5 values, and update their respective `<package>/meta.yaml` files. You must also modify the `version` and `fn` fields.
 
-```shell
-vim build.sh
-```
+4. Run the following commands to build the packages:
+   
+   ```shell
+   conda build readline 
+   conda build sqlite
+   conda build xz
+   conda build zlib
+   ```
 
-```sh
-./config --prefix=$PREFIX
-make
-make test
-make install
-```
+## 4. Building the tk package
 
-Build the package
+Complete the following steps to build the tk package:
 
-```shell
-conda build .
-```
+1. Run the following commands to create a `meta.yaml` file:
+   
+   ```shell
+   mkdir tk
+   vim tk/meta.yaml
+   ```
+   ```YAML
+   package:
+     name: tk
+     version: 8.5.19
+   
+   source:
+     url: https://prdownloads.sourceforge.net/tcl/tcl8.5.19-src.tar.gz
+   
+   test:
+     command:
+       - tclsh8.5 -h
+       - wish8.5 -h
+   ```
+2. Run the following commands to create a `build.sh` file:
+   
+   ```shell
+   vim tk/build.sh
+   ```
+   ```shell
+   cd unix
+   ./configure --prefix=$PREFIX
+   make
+   make test
+   make install
+   ```
+3. Run the following command to build the tk package:
+   
+   ```shell
+   conda build tk
+   ```
 
-Check if OpenSSL is built and stored in the local channel
+## 5. Building the system package
 
-```shell
-conda search openssl
-```
+Complete the following steps to build the system package:
 
-Install OpenSSL to the Anaconda root environment
+1. Run the following commands to create a `meta.yaml` file:
+   
+   **Note:** You do not need to create a `build.sh` file.
+   
+   ```shell
+   mkdir system
+   vim system/meta.yaml
+   ```
+   ```YAML
+   package:
+     name: system
+     version: 5.8
+   
+   build:
+     number: 2
+   ```
 
-```shell
-conda install openssl
-```
+2. Run the following command to build the system package:
+   
+   ```shell
+   conda build system
+   ```
 
-Run and test OpenSSL
-```shell
-$ which openssl
-/<source_root>/miniconda3/bin/openssl
-$ openssl version
-OpenSSL 1.0.2l  25 May 2017
-$ openssl
-OpenSSL>
-```
-
-### 3. Building readline, sqlite, xz and zlib
-
-```shell
-git clone https://github.com/conda/conda-recipes
-cd conda-recipes
-cp -r readline sqlite xz zlib ..
-cd ..
-```
-
-Edit `readline/meta.yaml`
-```shell
-vim readline/meta.yaml
-```
-```diff
-@@ -6,18 +6,9 @@ source:
-   fn: readline-6.2.tar.gz
-   url: http://ftp.gnu.org/gnu/readline/readline-6.2.tar.gz
-   md5: 67948acb2ca081f23359d0256e9a271c
--  patches:
--    - tpn.patch
--    - stop-completion-from-appending-space.patch
--
--requirements:
--  build:
--    - ncurses >=5.9 10
--  run:
--    - ncurses >=5.9 10
-
- build:
--  number: 3
-+  number: 2
-
- about:
-   home: http://cnswww.cns.cwru.edu/php/chet/readline/rltop.html
-```
-
-Edit `zlib/meta.yaml`
-```shell
-vim zlib/meta.yaml
-```
-```diff
-@@ -1,11 +1,11 @@
- package:
-   name: zlib
--  version: 1.2.8
-+  version: 1.2.11
-
- source:
--  fn: zlib-1.2.8.tar.gz
--  url: http://zlib.net/zlib-1.2.8.tar.gz
--  md5: 44d667c142d7cda120332623eab69f40
-+  fn: zlib-1.2.11.tar.gz
-+  url: https://www.zlib.net/zlib-1.2.11.tar.gz
-+  sha256: c3e5e9fdd5004dcb542feda5ee4f0ff0744628baf8ed2dd5d66f8ca1197cb1a1
-
- build:
-   number: 1
-```
-
-**Note:** If you want to update those packages to their latest versions, please go to their homepages and copy their source code URLs and md5 values. Then update `<package>/meta.yaml` accordingly. Also, notice that the `version` and `fn` fields should be changed.
-
-Build packages
-```shell
-conda build readline 
-conda build sqlite
-conda build xz
-conda build zlib
-```
-
-### 4. Building tk
-
-Create recipe including `meta.yaml` and `build.sh`.
-
-Create `meta.yaml`
-```shell
-mkdir tk
-vim tk/meta.yaml
-```
-```YAML
-package:
-  name: tk
-  version: 8.5.19
-
-source:
-  url: https://prdownloads.sourceforge.net/tcl/tcl8.5.19-src.tar.gz
-
-test:
-  command:
-    - tclsh8.5 -h
-    - wish8.5 -h
-```
-Create `build.sh`
-```shell
-vim tk/build.sh
-```
-```shell
-cd unix
-./configure --prefix=$PREFIX
-make
-make test
-make install
-```
-Build tk
-```shell
-conda build tk
-```
-
-### 5. Building system
-
-Create recipe
-
-**Note:** No `build.sh` is needed
-
-```shell
-mkdir system
-vim system/meta.yaml
-```
-```YAML
-package:
-  name: system
-  version: 5.8
-
-build:
-  number: 2
-```
-
-Build package
-```shell
-conda build system
-```
-
-### 6. Building and Installing Python 3.6 as a Package
+## 6. Building and installing Python 3.6 as a package
 
 Python 3.6 must be built and reinstalled as a package since Miniconda 3 is based on it.
 
-#### 6.1 Python 3.6
+### 6.1 Python 3.6
 
-##### 6.1.1 Preparing Python 3.6 recipe
+#### 6.1.1 Preparing Python 3.6 recipe
 
 ```shell
 cp -r conda-recipes/python/python-3.5 python-3.6
@@ -608,7 +623,7 @@ cd ..
 
 ### (For Python 3.5 users) 7. Building and Installing Python 3.5 as a package
 
-If you need Python 3.5 environments and packages, please follow the instructions below. Otherwise, this step can be skipped.
+If you need Python 3.5 environments and packages, follow the instructions below. Otherwise, this step can be skipped.
 
 #### 7.1 Python 3.5
 
@@ -889,7 +904,7 @@ cd ..
 
 ### (For Python 2.7 users) 8. Building and Installing Python 2.7 as a Package
 
-If you need Python 2.7 environments and packages, please follow the instructions below. Otherwise this step can be skipped.
+If you need Python 2.7 environments and packages, follow the instructions below. Otherwise this step can be skipped.
 
 #### 8.1 Python 2.7
 

@@ -976,243 +976,274 @@ Complete the following steps to build and install the NumPy package:
    conda build numpy --python 3.5 
    ```
 
-### (For Python 2.7 users) 8. Building and Installing Python 2.7 as a Package
+### 8. Building and Installing Python 2.7 as a package (Optional)
 
-If you need Python 2.7 environments and packages, follow the instructions below. Otherwise this step can be skipped.
+       **Note:** Complete the steps provided in this section only if you need Python 2.7 environments and packages. Else, you can skip this section.
 
-#### 8.1 Python 2.7
+#### 8.1 Building and installing Python 2.7
 
-##### 8.1.1 Installing dependencies
+Complete the following steps to create the Python 2.7 recipe:
 
-* Ubuntu (16.04)
+1. Run the following command to install Ubuntu (16.04) dependencies:
+   
+   ```shell
+   sudo apt build-dep python2.7
+   ```
 
-    ```shell
-    sudo apt build-dep python2.7
-    ```
+2. Run the following command to copy the Python 2.7 recipe:
+   
+   ```shell
+   cp -r conda-recipes/python/python-2.7.8 python-2.7
+   ```
+3. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on IBM Linux z Systems.
 
-##### 8.1.2 Preparing Python 2.7 recipe
+4. Make a note of version number, URL for tgz tarball, and MD5 value of Python. You need these values to update `meta.yaml` file:
+   
+   ```shell
+   vim python-2.7/meta.yaml
+   ```
+   
+   **Note:** You must remove the `json-decode.patch` file.
+   
+   ```diff
+   @@ -1,13 +1,13 @@
+   package:
+      name: python
+   -  version: 2.7.8
+   +  version: 2.7.13
+   
+   source:
+   -  fn: Python-2.7.8.tgz
+   -  url: https://www.python.org/ftp/python/2.7.8/Python-2.7.8.tgz
+   -  md5: d4bca0159acb0b44a781292b5231936f
+   +  fn: Python-2.7.13.tgz
+   +  url: https://www.python.org/ftp/python/2.7.13/Python-2.7.13.tgz
+   +  md5: 17add4bf0ad0ec2f08e0cae6d205c700
+      patches:
+   -    - json-decode.patch
+   +    # - json-decode.patch
+        - osx-dist.patch           [osx]
+        - osx-site.patch           [osx]
+        - win-find_exe.patch       [win]`
+   ```
 
-```shell
-cp -r conda-recipes/python/python-2.7.8 python-2.7
-```
-Go to https://www.python.org/downloads/source/ and find the version of Python demanded. Copy its version number, URL for tgz tarball, and MD5 value to update `meta.yaml`.
+5. Run the following commands to add tests:
+    
+   ```shell
+   vim python-2.7/run_tests.py
+   ```
+   ```diff
+   @@ -50,6 +50,7 @@ import future_builtins
+   import itertools
+   import math
+   import mmap
+   +import curses
+   import operator
+   import parser
+   import pyexpat
+   ```
 
-```shell
-vim python-2.7/meta.yaml
-```
+6. Run the following command to build Python as a package:
+   
+   ```shell
+   conda build python-2.7 --python 2.7
+   ```
 
-**Note:** Also need to remove the patch `json-decode.patch`.
+##### 8.1.1 Testing Python in virtual environments
 
-```diff
-@@ -1,13 +1,13 @@
-package:
-   name: python
--  version: 2.7.8
-+  version: 2.7.13
+Complete the following steps to test Python in virtual environments:
 
-source:
--  fn: Python-2.7.8.tgz
--  url: https://www.python.org/ftp/python/2.7.8/Python-2.7.8.tgz
--  md5: d4bca0159acb0b44a781292b5231936f
-+  fn: Python-2.7.13.tgz
-+  url: https://www.python.org/ftp/python/2.7.13/Python-2.7.13.tgz
-+  md5: 17add4bf0ad0ec2f08e0cae6d205c700
-   patches:
--    - json-decode.patch
-+    # - json-decode.patch
-     - osx-dist.patch           [osx]
-     - osx-site.patch           [osx]
-     - win-find_exe.patch       [win]`
-```
-Add tests
+1. Run the following command to create a new environment with Python 2.7 that you built in the earlier section:
+   
+   ```shell
+   conda create --name <python-2.7_env> python=2.7
+   ```
 
-```shell
-vim python-2.7/run_tests.py
-```
-```diff
-@@ -50,6 +50,7 @@ import future_builtins
-import itertools
-import math
-import mmap
-+import curses
-import operator
-import parser
-import pyexpat
-```
+2. Run the following command to activate the environment:
+   
+   ```shell
+   source activate <python-2.7_env>
+   ```
 
-##### 8.1.3 Building Python as a Package
+3. Run and test Python 2.7:
+    
+   ```shell
+   (<python-2.7_env>) $ which python
+   /<source_root>/miniconda3/envs/<python-2.7_env>/bin/python
+   (<python-2.7_env>) $ python
+   Python 2.7.13 (default, Jun 29 2017, 14:54:00)
+   [GCC 5.4.0 20160609] on linux2
+   Type "help", "copyright", "credits" or "license" for more information.
+   >>>
+   ```
 
-Build python
+4. Run the following command to deactivate the environment:
+   
+   ```shell
+   source deactivate
+   ```
 
-```shell
-conda build python-2.7 --python 2.7
-```
+#### 8.2 Building and installing essential Python 2.7 packages
 
-##### 8.1.4 Testing Python in virtual environments
+Complete the following steps to build and install the packages that are essential for Python 2.7:
 
-Create a new environment with Python 2.7 just built
-```shell
-conda create --name <python-2.7_env> python=2.7
-```
+1. Run the following commands to create a directory to store all the recipes:
+   
+   ```shell
+   mkdir 27_recipes
+   cd 27_recipes
+   ```
 
-Activate the environment
-```shell
-source activate <python-2.7_env>
-```
+2. Complete the following steps to install the packages that are essential for Python 2.7:
 
-Run and test Python
-```shell
-(<python-2.7_env>) $ which python
-/<source_root>/miniconda3/envs/<python-2.7_env>/bin/python
-(<python-2.7_env>) $ python
-Python 2.7.13 (default, Jun 29 2017, 14:54:00)
-[GCC 5.4.0 20160609] on linux2
-Type "help", "copyright", "credits" or "license" for more information.
->>>
-```
+ |  Sr. no.| Step                                       | Reference topic                                              |
+ | --------|:-------------------------------------------|:-------------------------------------------------------------|  
+ | 1.      | Build the setuptools package               | Building and installing the setuptools package               |
+ | 2.      | Build the pip package and its dependencies | Building and installing the pip package and its dependencies |
+ | 3.      | Build the NumPy package                    | Building and installing the NumPy package                    | 
 
-Deactivate the environment
-```shell
-source deactivate
-```
+3. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
+   
+   ```shell
+   cd ..
+   ```
 
-#### 8.2 Building Essential Python Packages
+##### 8.2.1 Building and installing the setuptools package
 
-Create a directory to store all the recipes
-```shell
-mkdir 27_recipes
-cd 27_recipes
-```
+Complete the following steps to build and install the setuptools package:
 
-##### 8.2.1 setuptools
+1. Run the following commands to install the Anaconda setuptools package:
+   
+   ```shell
+   conda create -n temp_env python=2.7
+   source activate temp_env
+   conda install setuptools=27.2.0
+   source deactivate
+   ```
 
-Install the Anaconda setuptools package
-```shell
-conda create -n temp_env python=2.7
-source activate temp_env
-conda install setuptools=27.2.0
-source deactivate
-```
+2. Copy package to a local repository, and update the repository index:
+   
+   ```shell
+   cp /<source_root>/miniconda3/pkgs/setuptools-27.2.0-py27_0.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64/
+   conda index /<source_root>/miniconda3/conda-bld/linux-64/
+   ```
 
-Copy package to the local repository and update the repository index.
-```shell
-cp /<source_root>/miniconda3/pkgs/setuptools-27.2.0-py27_0.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64/
-conda index /<source_root>/miniconda3/conda-bld/linux-64/
-```
+##### 8.2.2  Building and installing pip package and its dependencies
 
-##### 8.2.2 pip and its dependencies
+Complete the following steps to build and install the pip package and its dependencies:
 
-Build wheel
+1. Run the following commands to build wheel:
+   
+   ```shell
+   conda skeleton pypi --python-version 2.7 wheel
+   conda build wheel --python 2.7
+   ```
 
-```shell
-conda skeleton pypi --python-version 2.7 wheel
-conda build wheel --python 2.7
-```
+2. Run the following commands to build other dependencies:
+   
+   ```shell
+   conda skeleton pypi --python-version 2.7 scripttest
+   conda skeleton pypi --python-version 2.7 mock
+   conda skeleton pypi --python-version 2.7 pretend
+   conda build scripttest mock pretent --python 2.7
+   ```
 
-Build other dependencies
-```shell
-conda skeleton pypi --python-version 2.7 scripttest
-conda skeleton pypi --python-version 2.7 mock
-conda skeleton pypi --python-version 2.7 pretend
-conda build scripttest mock pretent --python 2.7
-```
+3. Run the following commands to create and modify the recipe:
+   
+   ```shell
+   conda skeleton pypi pip
+   vim pip/meta.yaml
+   ```
+   ```diff
+   @@ -12,7 +12,7 @@ source:
+    
+    build:
+      # noarch: python
+   -  # preserve_egg_dir: True
+   +  preserve_egg_dir: True
+      entry_points:
+        # Put any entry points (scripts to be generated automatically) here. The
+        # syntax is module:function.  For example
+   ```
 
-Create and modify recipe
-```shell
-conda skeleton pypi pip
-vim pip/meta.yaml
-```
-```diff
-@@ -12,7 +12,7 @@ source:
+3. Run the following command to build pip:
+   
+   ```shell
+   conda build pip --python 2.7
+   ```
 
- build:
-   # noarch: python
--  # preserve_egg_dir: True
-+  preserve_egg_dir: True
-   entry_points:
-     # Put any entry points (scripts to be generated automatically) here. The
-     # syntax is module:function.  For example
-```
-Build pip
-```shell
-conda build pip --python 2.7
-```
+##### 8.2.3 Building and installing the NumPy package
 
-##### 8.2.3 NumPy
+Complete the following steps to build and install the NumPy package:
 
-Disable the installation check of `pypi.py`
+1. Disable the installation check of 'pypi.py' file:
+   
+   ```shell
+   vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
+   ```
+   
+   ```diff
+   @@ -948,8 +948,8 @@ def get_pkginfo(package, filename, pypiurl, md5, python_version, extra_specs, co
+            print("working in %s" % tempdir)
+            src_dir = get_dir(tempdir)
+            # TODO: find args parameters needed by run_setuppy
+   -        run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
+   -                    setup_options=setup_options)
+   +        #run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
+   +        #            setup_options=setup_options)
+            try:
+                with open(join(tempdir, 'pkginfo.yaml')) as fn:
+                    pkg_info = yaml.load(fn)
+   ```
 
-```shell
-vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
-```
+2. Run the following command to create the recipe:
+   
+   ```shell
+   conda skeleton pypi numpy --version 1.13.0 --python-version 2.7 
+   ```
 
-```diff
-@@ -948,8 +948,8 @@ def get_pkginfo(package, filename, pypiurl, md5, python_version, extra_specs, co
-         print("working in %s" % tempdir)
-         src_dir = get_dir(tempdir)
-         # TODO: find args parameters needed by run_setuppy
--        run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
--                    setup_options=setup_options)
-+        #run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
-+        #            setup_options=setup_options)
-         try:
-             with open(join(tempdir, 'pkginfo.yaml')) as fn:
-                 pkg_info = yaml.load(fn)
-```
+3. Modify the `meta.yaml` file:
+   
+   ```shell
+   vim numpy/meta.yaml
+   ```
+   
+   ```diff
+   @@ -29,6 +29,7 @@ source:
+   requirements:
+      build:
+        - python
+   +    - setuptools
+      
+      run:
+        - python
+   ```
 
-Create the recipe
+4. Revert changes in the `pypi.py` file:
+   
+   ```shell
+   vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
+   ```
+    
+   ```diff
+   @@ -948,8 +948,8 @@ def get_pkginfo(package, filename, pypiurl, md5, python_version, extra_specs, co
+            print("working in %s" % tempdir)
+            src_dir = get_dir(tempdir)
+            # TODO: find args parameters needed by run_setuppy
+   -        #run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
+   -        #            setup_options=setup_options)
+   +        run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
+   +                    setup_options=setup_options)
+            try:
+               with open(join(tempdir, 'pkginfo.yaml')) as fn:
+                   pkg_info = yaml.load(fn)
+   ```
 
-```shell
-conda skeleton pypi numpy --version 1.13.0 --python-version 2.7 
-```
-
-Modify `meta.yaml`
-
-```shell
-vim numpy/meta.yaml
-```
-
-```diff
-@@ -29,6 +29,7 @@ source:
-requirements:
-   build:
-     - python
-+    - setuptools
-
-   run:
-     - python
-```
-
-Revert changes in `pypi.py`
-
-```shell
-vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
-```
-
-```diff
-@@ -948,8 +948,8 @@ def get_pkginfo(package, filename, pypiurl, md5, python_version, extra_specs, co
-         print("working in %s" % tempdir)
-         src_dir = get_dir(tempdir)
-         # TODO: find args parameters needed by run_setuppy
--        #run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
--        #            setup_options=setup_options)
-+        run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
-+                    setup_options=setup_options)
-         try:
-             with open(join(tempdir, 'pkginfo.yaml')) as fn:
-                 pkg_info = yaml.load(fn)
-```
-
-Build NumPy
-
-```shell
-conda build numpy --python 2.7 
-```
-
-#### 8.2.4 Exit to `/<source_root>/`
-```shell
-cd ..
-```
+5. Run the following command to build the NumPy package:
+   
+   ```shell
+   conda build numpy --python 2.7 
+   ```
 
 ### 9. Test Full Anaconda Functionalities
 

@@ -1245,47 +1245,52 @@ Complete the following steps to build and install the NumPy package:
    conda build numpy --python 2.7 
    ```
 
-### 9. Test Full Anaconda Functionalities
+### 9. Testing the complete Anaconda functionality
 
-At this point, all the management functionalities should be available.
+To test the Anaconda functionality, all the management functions must be available.
 
 **Note:** The following tests are based on the [Anaconda 30 minutes test drive](https://conda.io/docs/test-drive.html).
 
-Verify that conda is installed
-```
-$ conda --version
-conda 4.3.22
-```
+Complete the following steps to test the Anaconda functionality:
 
-Manage Pythons and packages
+1. Run the following command to verify the version number of the conda that is installed:
+   
+   ```
+   $ conda --version
+   conda 4.3.22
+   ```
 
-```
-$ conda create -n <p36_env> python=3.6
-$ source activate <p36_env>
-(<p36_env>) $ python --version
-Python 3.6.1
-(<p36_env>) $ conda install nltk
-(<p36_env>) $ conda list
-# packages in environment at /<source_root>/miniconda3/envs/<p36_env>:
-#
-nltk                      3.2.4                    py36_0
-openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
-pip                       9.0.1                    py36_0    file://<source_root>/miniconda3/conda-bld
-python                    3.6.1                         0    file://<source_root>/miniconda3/conda-bld
-...
-(<p36_env>) $ conda remove nltk
-(<p36_env>) $ conda list
-# packages in environment at /<source_root>/miniconda3/envs/<p36_env>:
-#
-openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
-pip                       9.0.1                    py36_0    file://<source_root>/miniconda3/conda-bld
-python                    3.6.1                         0    file://<source_root>/miniconda3/conda-bld
-...
-(<p36_env>) $ source deactivate
-```
+2. Run the following commands to manage Python 3.6 environments and packages:
+   
+   ```
+   $ conda create -n <p36_env> python=3.6
+   $ source activate <p36_env>
+   (<p36_env>) $ python --version
+   Python 3.6.1
+   (<p36_env>) $ conda install nltk
+   (<p36_env>) $ conda list
+   # packages in environment at /<source_root>/miniconda3/envs/<p36_env>:
+   #
+   nltk                      3.2.4                    py36_0
+   openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
+   pip                       9.0.1                    py36_0    file://<source_root>/miniconda3/conda-bld
+   python                    3.6.1                         0    file://<source_root>/miniconda3/conda-bld
+   ...
+   (<p36_env>) $ conda remove nltk
+   (<p36_env>) $ conda list
+   # packages in environment at /<source_root>/miniconda3/envs/<p36_env>:
+   #
+   openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
+   pip                       9.0.1                    py36_0    file://<source_root>/miniconda3/conda-bld
+   python                    3.6.1                         0    file://<source_root>/miniconda3/conda-bld
+   ...
+   (<p36_env>) $ source deactivate
+   ```
 
-(Python 3.5 user only)
-```
+3.  (Optional) Run the following commands to manage Pythons 3.5 environments and packages:
+    ** Note:** Complete this step only when Python 3.5 is installed.
+    
+    ```
 $ conda create -n <p35_env> python=3.5
 $ source activate <p35_env>
 (<p35_env>) $ python --version

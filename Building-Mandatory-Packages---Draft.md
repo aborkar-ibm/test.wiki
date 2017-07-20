@@ -288,17 +288,16 @@ Complete the following steps to build the system package:
 
 ## 6. Building and installing Python 3.6 as a package
 
-Python 3.6 must be built and reinstalled as a package since Miniconda 3 is based on it.
+Miniconda 3 is based on Python 3.6. Therefore, you must build and reinstall Python 3.6 as a package.
 
-### 6.1 Python 3.6
+Complete the following steps to create the Python 3.6 recipe:
 
-#### 6.1.1 Preparing Python 3.6 recipe
-
-```shell
-cp -r conda-recipes/python/python-3.5 python-3.6
-```
-
-Go to https://www.python.org/downloads/source/ and find the version of Python that is required and verified on IBM Linux on z. The availablility of Python versions can be looked up on [this instruction](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python). Copy its version number, URL for tgz tarball, and MD5 value to update `meta.yaml`. This instruction uses Python version 3.6.1 as an example. Then add some tests to `meta.yaml` as well.
+1. Run the following command to copy the Python 3.6 recipe:
+   
+   ```shell
+   cp -r conda-recipes/python/python-3.5 python-3.6
+   ```
+2. Go to https://www.python.org/downloads/source/ and find the version of Python that is required and verified on IBM Linux z Systems. The availablility of Python versions can be looked up on [this instruction](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python). Copy its version number, URL for tgz tarball, and MD5 value to update `meta.yaml`. This instruction uses Python version 3.6.1 as an example. Then add some tests to `meta.yaml` as well.
 
 ```shell
 vim python-3.6/meta.yaml

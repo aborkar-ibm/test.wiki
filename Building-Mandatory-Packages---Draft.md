@@ -2,17 +2,17 @@
 
 The following are the mandatory packages that you must build. These packages are prerequisites if you want to install other packages. 
 
-* [conda-build](https://github.com/conda/conda-build)    (2.1.16),
-* [OpenSSL](https://github.com/openssl/openssl)          (1.0.2l),
-* [Python](https://www.python.org/)                      (2.7.13, 3.5.3, 3.6.1),
-* [readline](https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html) (6.2),
-* [SQLite](https://www.sqlite.org/)                      (3.9.2),
-* [zlib](https://zlib.net/)                              (1.2.11),
-* [tk](http://www.tcl.tk/)                               (8.5.19),
-* [pip](https://pypi.python.org/pypi/pip)                (9.0.1),
-* [wheel](https://pypi.python.org/pypi/wheel)            (0.30.0a0),
-* [setuptools](https://pypi.python.org/pypi/setuptools)  (27.2.0) and
-* [NumPy](http://www.numpy.org/)                         (1.13.0).
+* [conda-build](https://github.com/conda/conda-build)    (2.1.16)
+* [OpenSSL](https://github.com/openssl/openssl)          (1.0.2l)
+* [Python](https://www.python.org/)                      (2.7.13, 3.5.3, 3.6.1)
+* [readline](https://cnswww.cns.cwru.edu/php/chet/readline/rltop.html) (6.2)
+* [SQLite](https://www.sqlite.org/)                      (3.9.2)
+* [zlib](https://zlib.net/)                              (1.2.11)
+* [tk](http://www.tcl.tk/)                               (8.5.19)
+* [pip](https://pypi.python.org/pypi/pip)                (9.0.1)
+* [wheel](https://pypi.python.org/pypi/wheel)            (0.30.0a0)
+* [setuptools](https://pypi.python.org/pypi/setuptools)  (27.2.0) 
+* [NumPy](http://www.numpy.org/)                         (1.13.0)
 
 The instructions to build the packages are based on the Ubuntu (16.04) distribution. 
 

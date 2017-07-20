@@ -302,6 +302,7 @@ Complete the following steps to create the Python 3.6 recipe:
 2. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on IBM Linux z Systems. To check the availablility of Python versions, see [Building Python](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python). 
 3. Make a note of the version number, URL for tgz tarball, and MD5 value to update the `meta.yaml` file. 
 4. Run the following commands to create a `meta.yaml` file, and add some tests to it: 
+
    **Note:** These instruction use Python version 3.6.1 as an example. 
    
    ```shell
@@ -484,7 +485,7 @@ Complete the following steps to build and install the packages that are essentia
    cd ..
    ```
 
-####6.2.1 Building and installing the setuptools package       
+#### 6.2.1 Building and installing the setuptools package       
         
 Complete the following steps to build and install the setuptools package:
                
@@ -510,7 +511,7 @@ Complete the following steps to build and install the setuptools package:
    conda install setuptools
    ``` 
     
-####6.2.2 Building and installing pip package and its dependencies 
+#### 6.2.2 Building and installing pip package and its dependencies 
  
 Complete the following steps to build and install the pip package and its dependencies:
     
@@ -576,7 +577,7 @@ Complete the following steps to build and install the pip package and its depend
    conda install pip
    ```
 
-####6.2.3 Building and installing the NumPy package
+#### 6.2.3 Building and installing the NumPy package
 
 Complete the following steps to build and install the NumPy package:
 
@@ -656,286 +657,324 @@ Complete the following steps to build and install the NumPy package:
    ```
 
 
-### (For Python 3.5 users) 7. Building and Installing Python 3.5 as a package
+### 7. Building and Installing Python 3.5 as a package (Optional)
 
-If you need Python 3.5 environments and packages, follow the instructions below. Otherwise, this step can be skipped.
+**Note:** Complete the steps provided in this section only if you need Python 3.5 environments and packages. Else, you can skip this section.
 
-#### 7.1 Python 3.5
+#### 7.1 Building and installing Python 3.5
 
-##### 7.1.1 Preparing Python 3.5 recipe
+Complete the following steps to create the Python 3.5 recipe:
 
-```shell
-cp -r conda-recipes/python/python-3.5 python-3.5
-```
+1. Run the following command to copy the Python 3.5 recipe:
+   
+   ```shell
+   cp -r conda-recipes/python/python-3.5 python-3.5
+   ```
 
-Go to https://www.python.org/downloads/source/ and find the version of Python demanded. Copy its version number, URL for tgz tarball, and MD5 value to update `meta.yaml`. This instruction uses Python version 3.5.3 as an example. Then add some tests to `meta.yaml` as well.
+2. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on IBM Linux z Systems. 
 
-```shell
-vim python-3.5/meta.yaml
-```
-```diff
-@@ -1,11 +1,11 @@
-package:
-   name: python
--  version: 3.5.0b4
-+  version: 3.5.3
+3. Make a note of the version number, URL for tgz tarball, and MD5 value to update the `meta.yaml` file. 
 
-source:
--  fn: Python-3.5.0b4.tar.xz
--  url: https://www.python.org/ftp/python/3.5.0/Python-3.5.0b4.tar.xz
--  md5: 17a44df9ec94cfb00cad7c57256d4208
-+  fn: Python-3.5.3.tgz
-+  url: https://www.python.org/ftp/python/3.5.3/Python-3.5.3.tgz
-+  md5: 6192f0e45f02575590760e68c621a488
-
-build:
-   no_link: bin/python
-@@ -37,6 +37,56 @@ test:
-     - pydoc -h
-     - python3-config --help   [unix]
-
-+  imports:
-+    - platform
-+    - os
-+    - sys
-+    - subprocess
-+    - _bisect
-+    - _codecs_cn
-+    - _codecs_hk
-+    - _codecs_iso2022
-+    - _codecs_jp
-+    - _codecs_kr
-+    - _codecs_tw
-+    - _collections
-+    - _csv
-+    - _ctypes
-+    - _ctypes_test
-+    - _elementtree
-+    - _functools
-+    - _hashlib
-+    - _heapq
-+    - _io
-+    - _json
-+    - _locale
-+    - _lsprof
-+    - _multibytecodec
-+    - _multiprocessing
-+    - _pickle
-+    - _random
-+    - _socket
-+    - _sqlite3
-+    - _ssl
-+    - _struct
-+    - _testcapi
-+    - array
-+    - audioop
-+    - binascii
-+    - bz2
-+    - cmath
-+    - datetime
-+    - itertools
-+    - math
-+    - mmap
-+    - operator
-+    - parser
-+    - pyexpat
-+    - select
-+    - time
-+    - unicodedata
-+    - zlib
-+
-about:
-   home: http://www.python.org/
-   license: PSF
-```
-
-##### 7.1.2 Building Python 3.5 as a Package
-
-Build python
-
-```shell
-conda build python-3.5 --python 3.5
-```
-
-##### 7.1.3 Testing Python 3.5 in virtual environments
-
-Create a new environment with Python 3.5 just built
-```shell
-conda create --name <python-3.5_env> python=3.5
-```
-
-Activate the environment
-```shell
-source activate <python-3.5_env>
-```
-
-Run and test Python
-```shell
-(<python-3.5_env>) $ which python
-/<source_root>/miniconda3/envs/<python-3.5_env>/bin/python
-(<python-3.5_env>) $ python
-Python 3.5.3 (default, Jun 29 2017, 14:54:00)
-[GCC 5.4.0 20160609] on linux2
-Type "help", "copyright", "credits" or "license" for more information.
->>>
-```
-
-Deactivate the environment
-```shell
-source deactivate
-```
-
-#### 7.2 Building Essential Python Packages
-
-Create a directory to store all the recipes
-```shell
-mkdir 35_recipes
-cd 35_recipes
-```
-
-##### 7.2.1 setuptools
-
-Install the Anaconda setuptools package
-```shell
-conda create -n temp_env python=3.5
-source activate temp_env
-conda install setuptools=27.2.0
-source deactivate
-```
-
-Copy package to the local repository and update the repository index.
-```shell
-cp /<source_root>/miniconda3/pkgs/setuptools-27.2.0-py35_0.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64/
-conda index /<source_root>/miniconda3/conda-bld/linux-64/
-```
-
-##### 7.2.2 pip and its dependencies
-
-```shell
-conda skeleton pypi --python-version 3.5 wheel
-conda build wheel --python 3.5
-```
-
-Build other dependencies
-```shell
-conda skeleton pypi --python-version 3.5 scripttest
-conda skeleton pypi --python-version 3.5 mock
-conda skeleton pypi --python-version 3.5 pretend
-conda build scripttest mock pretent --python 3.5
-```
-
-Create and modify recipe
-```shell
-conda skeleton pypi pip
-vim pip/meta.yaml
-```
-```diff
-@@ -12,7 +12,7 @@ source:
-
- build:
-   # noarch: python
--  # preserve_egg_dir: True
-+  preserve_egg_dir: True
-   entry_points:
-     # Put any entry points (scripts to be generated automatically) here. The
-     # syntax is module:function.  For example
-```
-
-Add wheel to requirements
-```shell
-vim pip/meta.yaml
-```
-```diff
-@@ -36,6 +36,7 @@ requirements:
-
-   run:
-     - python
-+    - wheel
-
- test:
-   # Python imports
-```
-
-Build pip
-```shell
-conda build pip --python 3.5
-```
-
-##### 7.2.3 NumPy
-
-Disable the installation check of `pypi.py`
-
-```shell
-vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
-```
-
-```diff
-@@ -948,8 +948,8 @@ def get_pkginfo(package, filename, pypiurl, md5, python_version, extra_specs, co
-         print("working in %s" % tempdir)
-         src_dir = get_dir(tempdir)
-         # TODO: find args parameters needed by run_setuppy
--        run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
--                    setup_options=setup_options)
-+        #run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
-+        #            setup_options=setup_options)
-         try:
-             with open(join(tempdir, 'pkginfo.yaml')) as fn:
-                 pkg_info = yaml.load(fn)
-```
-
-Create the recipe
-
-```shell
-conda skeleton pypi numpy --version 1.13.0 --python-version 3.5 
-```
-
-Modify `meta.yaml`
-
-```shell
-vim numpy/meta.yaml
-```
-
-```diff
-@@ -29,6 +29,7 @@ source:
-requirements:
+4. Run the following commands to create a  `meta.yaml`  file, and add some tests to it:
+   
+   **Note:** These instruction use Python version 3.5.3 as an example.
+   
+   ```shell
+   vim python-3.5/meta.yaml
+   ```
+   ```diff
+   @@ -1,11 +1,11 @@
+   package:
+     name: python
+   -  version: 3.5.0b4
+   +  version: 3.5.3
+   
+   source:
+   -  fn: Python-3.5.0b4.tar.xz
+   -  url: https://www.python.org/ftp/python/3.5.0/Python-3.5.0b4.tar.xz
+   -  md5: 17a44df9ec94cfb00cad7c57256d4208
+   +  fn: Python-3.5.3.tgz
+   +  url: https://www.python.org/ftp/python/3.5.3/Python-3.5.3.tgz
+   +  md5: 6192f0e45f02575590760e68c621a488
+   
    build:
-     - python
-+    - setuptools
+      no_link: bin/python
+   @@ -37,6 +37,56 @@ test:
+        - pydoc -h
+        - python3-config --help   [unix]
+   
+   +  imports:
+   +    - platform
+   +    - os
+   +    - sys
+   +    - subprocess
+   +    - _bisect
+   +    - _codecs_cn
+   +    - _codecs_hk
+   +    - _codecs_iso2022
+   +    - _codecs_jp
+   +    - _codecs_kr
+   +    - _codecs_tw
+   +    - _collections
+   +    - _csv
+   +    - _ctypes
+   +    - _ctypes_test
+   +    - _elementtree
+   +    - _functools
+   +    - _hashlib
+   +    - _heapq
+   +    - _io
+   +    - _json
+   +    - _locale
+   +    - _lsprof
+   +    - _multibytecodec
+   +    - _multiprocessing
+   +    - _pickle
+   +    - _random
+   +    - _socket
+   +    - _sqlite3
+   +    - _ssl
+   +    - _struct
+   +    - _testcapi
+   +    - array
+   +    - audioop
+   +    - binascii
+   +    - bz2
+   +    - cmath
+   +    - datetime
+   +    - itertools
+   +    - math
+   +    - mmap
+   +    - operator
+   +    - parser
+   +    - pyexpat
+   +    - select
+   +    - time
+   +    - unicodedata
+   +    - zlib
+   +
+   about:
+      home: http://www.python.org/
+      license: PSF
+   ```
 
-   run:
-     - python
-```
+5. Run the following command to build Python 3.5 as a package:
+    
+   ```shell
+   conda build python-3.5 --python 3.5
+   ```
 
-Revert changes in `pypi.py`
+##### 7.1.1 Testing Python 3.5 in virtual environments
 
-```shell
-vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
-```
+Complete the following steps to test Python 3.5 in virtual environments:
 
-```diff
-@@ -948,8 +948,8 @@ def get_pkginfo(package, filename, pypiurl, md5, python_version, extra_specs, co
-         print("working in %s" % tempdir)
-         src_dir = get_dir(tempdir)
-         # TODO: find args parameters needed by run_setuppy
--        #run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
--        #            setup_options=setup_options)
-+        run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
-+                    setup_options=setup_options)
-         try:
-             with open(join(tempdir, 'pkginfo.yaml')) as fn:
-                 pkg_info = yaml.load(fn)
-```
+1. Run the following command to create a new environment with Python 3.5 that you built in the earlier section:
+   
+   ```shell
+   conda create --name <python-3.5_env> python=3.5
+   ```
 
-Build NumPy
+2. Run the following command to activate the environment:
+   
+   ```shell
+   source activate <python-3.5_env>
+   ```
 
-```shell
-conda build numpy --python 3.5 
-```
+3. Run and test Python 3.5:
+   
+   ```shell
+   (<python-3.5_env>) $ which python
+   /<source_root>/miniconda3/envs/<python-3.5_env>/bin/python
+   (<python-3.5_env>) $ python
+   Python 3.5.3 (default, Jun 29 2017, 14:54:00)
+   [GCC 5.4.0 20160609] on linux2
+   Type "help", "copyright", "credits" or "license" for more information.
+   >>>
+   ```
 
-#### 7.2.4 Exit to `/<source_root>/`
-```shell
-cd ..
-```
+4. Run the following command to deactivate the environment:
+   
+   ```shell
+   source deactivate
+   ```
+
+#### 7.2 Building and installing essential Python 3.5 packages
+
+Complete the following steps to build and install the packages that are essential for Python 3.5:
+
+1. Run the following commands to create a directory to store all the recipes:
+   
+   ```shell
+   mkdir 35_recipes
+   cd 35_recipes
+   ```
+
+2. Complete the following steps to install the packages that are essential for Python 3.5:
+
+ |  Sr. no.| Step                                       | Reference topic                                              |
+ | --------|:-------------------------------------------|:-------------------------------------------------------------|  
+ | 1.      | Build the setuptools package               | Building and installing the setuptools package               |
+ | 2.      | Build the pip package and its dependencies | Building and installing the pip package and its dependencies |
+ | 3.      | Build the NumPy package                    | Building and installing the NumPy package                    | 
+
+3. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
+   
+   ```shell
+   cd ..
+   ```
+
+##### 7.2.1 Building and installing the setuptools package
+
+Complete the following steps to build and install the setuptools package:
+
+1. Run the following commands to install the Anaconda setuptools package:
+    
+   ```shell
+   conda create -n temp_env python=3.5
+   source activate temp_env
+   conda install setuptools=27.2.0
+   source deactivate
+   ```
+
+2. Copy package to a local repository, and update the repository index:
+   
+   ```shell
+   cp /<source_root>/miniconda3/pkgs/setuptools-27.2.0-py35_0.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64/
+   conda index /<source_root>/miniconda3/conda-bld/linux-64/
+   ```
+
+##### 7.2.2  Building and installing pip package and its dependencies
+
+Complete the following steps to build and install the pip package and its dependencies:
+
+1. Run the following commands to build wheel:
+   
+   ```shell
+   conda skeleton pypi --python-version 3.5 wheel
+   conda build wheel --python 3.5
+   ```
+
+2. Run the following commands to build other dependencies:
+   
+   ```shell
+   conda skeleton pypi --python-version 3.5 scripttest
+   conda skeleton pypi --python-version 3.5 mock
+   conda skeleton pypi --python-version 3.5 pretend
+   conda build scripttest mock pretent --python 3.5
+   ```
+
+3. Run the following commands to create and modify the recipe:
+   
+   ```shell
+   conda skeleton pypi pip
+   vim pip/meta.yaml
+   ```
+   ```diff
+   @@ -12,7 +12,7 @@ source:
+    
+    build:
+      # noarch: python
+   -  # preserve_egg_dir: True
+   +  preserve_egg_dir: True
+      entry_points:
+        # Put any entry points (scripts to be generated automatically) here. The
+        # syntax is module:function.  For example
+   ```
+
+4. Run the following commands to add wheel to requirements:
+   
+   ```shell
+   vim pip/meta.yaml
+   ```
+   ```diff
+   @@ -36,6 +36,7 @@ requirements:
+      
+      run:
+        - python
+   +    - wheel
+   
+   test:
+     # Python imports
+   ```
+
+5. Run the following command to build pip:
+   
+   ```shell
+   conda build pip --python 3.5
+   ```
+
+##### 7.2.3 Building and installing the NumPy package
+
+Complete the following steps to build and install the NumPy package:
+
+1. Disable the installation check of the `pypi.py` file:
+   
+   ```shell
+   vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
+   ```
+   
+   ```diff
+   @@ -948,8 +948,8 @@ def get_pkginfo(package, filename, pypiurl, md5, python_version, extra_specs, co
+            print("working in %s" % tempdir)
+            src_dir = get_dir(tempdir)
+            # TODO: find args parameters needed by run_setuppy
+   -        run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
+   -                    setup_options=setup_options)
+   +        #run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
+   +        #            setup_options=setup_options)
+            try:
+                with open(join(tempdir, 'pkginfo.yaml')) as fn:
+                   pkg_info = yaml.load(fn)
+   ```
+
+2. Run the following command to create the recipe:
+   
+   ```shell
+   conda skeleton pypi numpy --version 1.13.0 --python-version 3.5 
+   ```
+
+3. Modify `meta.yaml` file:
+   
+   ```shell
+   vim numpy/meta.yaml
+   ```
+
+   ```diff
+   @@ -29,6 +29,7 @@ source:
+   requirements:
+      build:
+        - python
+   +    - setuptools
+      
+      run:
+        - python
+   ```
+
+4. Revert changes in the `pypi.py` file:
+   
+   ```shell
+   vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
+   ```
+   
+   ```diff
+   @@ -948,8 +948,8 @@ def get_pkginfo(package, filename, pypiurl, md5, python_version, extra_specs, co
+            print("working in %s" % tempdir)
+            src_dir = get_dir(tempdir)
+            # TODO: find args parameters needed by run_setuppy
+   -        #run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
+   -        #            setup_options=setup_options)
+   +        run_setuppy(src_dir, tempdir, python_version, extra_specs=extra_specs, config=config,
+   +                    setup_options=setup_options)
+            try:
+                with open(join(tempdir, 'pkginfo.yaml')) as fn:
+                   pkg_info = yaml.load(fn)
+   ``` 
+
+5. Run the following command to build the NumPy package:
+   
+   ```shell
+   conda build numpy --python 3.5 
+   ```
 
 ### (For Python 2.7 users) 8. Building and Installing Python 2.7 as a Package
 

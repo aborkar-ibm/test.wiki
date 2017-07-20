@@ -96,7 +96,7 @@ Complete the following steps to build and install OpenSSL:
    test:
    commands:
      - openssl version
-  ```
+   ```
   
 3. Run the following command to create a `build.sh` file:
    

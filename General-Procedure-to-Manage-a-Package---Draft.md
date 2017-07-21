@@ -85,14 +85,14 @@ Complete the following steps to create a build recipe:
      You must complete the steps that are provided in the [Troubleshooting recipe build errors](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#211-troubleshooting-recipe-build-errors) section to resolve the errors.
 
 3. Run the following command to build the package:
-
-```shell
-conda build <package-name-recipe> --python <x.y>
-```
-If the build succeeds, then an Anaconda package is added automatically to the local repository at the following location: 
+   
+   ```shell
+   conda build <package-name-recipe> --python <x.y>
+   ```
+   If the build succeeds, then an Anaconda package is added automatically to the local repository at the following location: 
 `/<source_root>/miniconda3/conda-bld/linux-64/`.
-
-However, if errors occur, you must resolve the errors. For more information about the error messages and their resolution, see [tutorial to build a package on x86_64 machine](http://conda-test.pydata.org/docs/build_tutorials/pkgs.html) or [z fixes for special packages](linklater).
+   
+   However, if errors occur, you must resolve the errors. For more information about the error messages and their resolution, see [tutorial to build a package on x86_64 machine](http://conda-test.pydata.org/docs/build_tutorials/pkgs.html) or [z fixes for special packages](linklater).
 
 ### 2.2 Troubleshooting recipe build errors
 

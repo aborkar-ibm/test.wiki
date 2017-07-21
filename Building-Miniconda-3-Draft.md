@@ -1,6 +1,6 @@
 # Building Miniconda 3
 
-[Anaconda](https://anaconda.org/) is an easy-to-install free package manager, environment manager, and Python distributor. Anaconda has a collection of various open source packages. Miniconda 3 is a minimum version of Python 3 based Anaconda that does not contain huge collection of software packages.
+[Anaconda](https://anaconda.org/) is an easy-to-install free package manager, environment manager, and Python distributor. Anaconda has a collection of various open source packages. Miniconda 3 is the minimum version of Python 3 based Anaconda that does not contain a huge collection of software packages.
 
 This page provides the steps to build Miniconda version 4.3.21 on Linux IBM z Systems for the following distributions:
 
@@ -16,17 +16,17 @@ _**Notes:**_
 
 ## 1. Prerequisites to install Miniconda 
 
-The following are the prerequisites to install Miniconda for the following distributions:
+The following prerequisites must be met to install Miniconda for the various distributions:
 
 * Ubuntu (16.04)
 
-  Ensure that you enable the source packages in the sources list. To enable the source packages, you must add the location of the source packages including URL, distribution name, and component name to `/etc/apt/sources.list`.
+  Ensure that you enable the source packages in the sources list. To enable the source packages, run the following command to add the location of the source packages including the URL, the distribution name, and the component name to the `/etc/apt/sources.list` file.
   
   ```shell
   sudo echo "deb-src http://archive.ubuntu.com/ubuntu/ xenial main" >> /etc/apt/sources.list
   ```
   
-  Update the package's index and install the build dependencies by using the following `apt` commands. 
+  To update the package index and install the build dependencies, run following `apt` commands. 
   
   ```shell
   sudo apt update
@@ -34,11 +34,11 @@ The following are the prerequisites to install Miniconda for the following distr
   sudo apt build-dep python3.5
   ```
 
-**Note:** As of now, `apt build-dep` does not support Python 3.6. However, dependency requirements are similar for Python 3.6 and Python 3.5.
+**Note:** Currently, the `apt build-dep` command does not support Python 3.6. However, the dependency requirements are similar for Python 3.6 and Python 3.5.
 
 *   RHEL (7.1, 7.2, 7.3)
     
-    Install the following dependencies:
+    To install the dependencies, run the following command:
  
     ```shell
     sudo yum install bzip2-devel sqlite-devel xz-devel tk-devel gdbm-devel readline-devel openssl-devel
@@ -46,17 +46,17 @@ The following are the prerequisites to install Miniconda for the following distr
 
 *   SLES (12 SP1)
     
-    Install the following dependencies:
+    To install the dependencies, run the following command:
 
     ```shell
     sudo zypper install libbz2-devel sqlite3-devel xz-devel tk-devel gdbm-devel readline-devel
     ```
 
-## 2. Downloading Miniconda installation script
+## 2. Downloading the Miniconda installation script
 
-Complete the following steps to download Miniconda installation script:
+Complete the following steps to download the Miniconda installation script:
 
-1. You can either run the following command or download the installation script from https://conda.io/miniconda.html, by selecting **Linux 64-bit (bash installer)** for **python3.6**:
+1. You can either download the installation script from https://conda.io/miniconda.html, by selecting **Linux 64-bit (bash installer)** for **Python3.6**, or you can run the following command:
    ```shell
    wget https://repo.continuum.io/miniconda/Miniconda3-4.3.21-Linux-x86_64.sh
    ```
@@ -75,26 +75,26 @@ Complete the following steps to install Miniconda:
  | 1.      | Build Python 3.6                     | [Building Python 3.6](https://github.com/aborkar-ibm/test/wiki/Building-Miniconda-3-Draft#31-building-python-36)                 |
  | 2.      | Modify the installation shell script | [Modifying the installation shell script](https://github.com/aborkar-ibm/test/wiki/Building-Miniconda-3-Draft#32-modifying-the-installation-shell-script)|
  | 3.      | Start the installation process       | [Installing Miniconda and modifying files](https://github.com/aborkar-ibm/test/wiki/Building-Miniconda-3-Draft#33-installing-miniconda-and-modifying-files)|
- | 4.      | Replace binaries                     | [Replacing binaries](https://github.com/aborkar-ibm/test/wiki/Building-Miniconda-3-Draft#34-replacing-binaries)| 
+ | 4.      | Replace binary files                     | [Replacing binaries](https://github.com/aborkar-ibm/test/wiki/Building-Miniconda-3-Draft#34-replacing-binaries)| 
  | 5.      | Configure Miniconda                  | [Configuring Miniconda](https://github.com/aborkar-ibm/test/wiki/Building-Miniconda-3-Draft#35-configuring-miniconda)|
 
 ### 3.1 Building Python 3.6
 
-Miniconda 3 depends on Python 3.6. Most operating systems do not have Python 3.6 installed on them by default, so you must first build Python 3.6.
+Miniconda 3 depends on Python 3.6. Most operating systems do not have Python 3.6 installed on them by default, therefore you must first build Python 3.6.
 
-You must build Python 3.6.1 in the `/<source_root>/` directory. For information about the steps to build Python 3.6, see [Instructions to Building Python 3.6.x](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.6.x). If the build succeeds, the Python binary `/<source_root>/Python-3.6.1/python` is created.
+You must build Python 3.6.1 in the `/<source_root>/` directory. For more information about the steps to build Python 3.6, see [Instructions to Building Python 3.6.x](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python-3.6.x). After the build succeeds, the Python binary `/<source_root>/Python-3.6.1/python` is created.
 
-**Note:** Do not execute the `make install` step. 
+**Note:** Do not run the `make install` step. 
 
 ### 3.2 Modifying the installation shell script
 
-You must modify `Miniconda3-4.3.21-Linux-s390x.sh` installation script so that it runs on s390x platform. You must also modify several dependencies that are contained within the tarball that is attached to the installation script. 
+You must modify `Miniconda3-4.3.21-Linux-s390x.sh` installation script such that it runs on s390x platform. You must also modify several dependencies that are contained within the `.tar` file that is attached to the installation script. 
 
-Modifying the tarball is a complicated task. Therefore, you must modify the dependencies at some points during the execution of the installation script. You must use Vim editor to modify the dependencies. The following modifications disable the size checker, and replace and alternate the x86_64 binaries.
+As the `.tar` file modification is a complex task, you must modify the dependencies at some points during the execution of the installation script. You must use the Vim editor to modify the dependencies. The following modifications disable the size checker, and replace and alternate the x86_64 binary files.
 
-**Note:** The installer locates the tarball by line number. Therefore, you must not add or delete lines in the installation shell script. 
+**Note:** The installer locates the `.tar` file by using the line number. Therefore, you must not add or delete lines in the installation shell script. 
 
-The following code snippet shows the modifications that you need to make to the `Miniconda3-4.3.21-Linux-s390x.sh` installation script by using Vim editor:
+The following code snippet shows the modifications that you must make to the `Miniconda3-4.3.21-Linux-s390x.sh` installation script by using the Vim editor:
 
 ```shell
 cd /<source_root>/
@@ -147,7 +147,7 @@ vim Miniconda3-4.3.21-Linux-s390x.sh
 
 ### 3.3 Installing Miniconda and modifying files 
 
-Complete the following steps to start Miniconda installation and modify files:
+Complete the following steps to start the Miniconda installation and modify the files:
 
 1. Run the following command to start the installation:
    
@@ -171,9 +171,9 @@ Complete the following steps to start Miniconda installation and modify files:
   [/<source_root>/miniconda3] >>>
   ```
 
-**Note:** If the default installation location is `/<source_root>/miniconda3`, press ENTER.
+**Note:** If the default installation location is `/<source_root>/miniconda3`, press Enter.
 
-4. Vim editor opens to display `files` located at `/<source_root>/miniconda3/pkgs/python-3.6.1-2/info/files`. Make the following changes to `files`:
+4. The Vim editor opens to display the contents of the `files` file that is located at `/<source_root>/miniconda3/pkgs/python-3.6.1-2/info/files`. Make the following changes to the `files` file:
    
    ```diff
    @@ -136,7 +136,7 @@ lib/python3.6/__pycache__/_pydecimal.cpython-36.pyc
@@ -196,9 +196,9 @@ Complete the following steps to start Miniconda installation and modify files:
    lib/python3.6/abc.py
    ```
 
-5. Save the changes, and run `:wq` command to close Vim editor.
+5. Save the changes, and run the `:wq` command to close the Vim editor.
 
-6. Another Vim interface opens, and displays `/<source_root>/miniconda3/pkgs/.install.py` file. Make the following changes to the `.install.py` file:
+6. Another Vim interface opens and displays the content of the `/<source_root>/miniconda3/pkgs/.install.py` file. Make the following changes to the `.install.py` file:
    
    ```diff
    @@ -577,7 +577,10 @@ def link_idists():
@@ -213,10 +213,11 @@ Complete the following steps to start Miniconda installation and modify files:
    
           for dist in duplicates_to_remove(linked(prefix), dists):
           meta_path = join(prefix, 'conda-meta', dist + '.json')
-  ```
-7. Save the changes, and run `:wq` command to close Vim editor.
+   ```
 
-8. Enter `yes` to change the installation PATH:
+7. Save the changes, and run the `:wq` command to close the Vim editor.
+
+8. Enter `yes` to change the installation path:
    
    ```shell
    Do you wish the installer to prepend the Miniconda3 install location
@@ -229,7 +230,7 @@ Complete the following steps to start Miniconda installation and modify files:
    source ~/.bashrc
    ```
 
-10. Run the following commands to verify that the Miniconda binaries are added to PATH:
+10. Run the following commands to verify that the Miniconda binary files are added to PATH:
     
     ```shell
     $ echo $PATH
@@ -243,13 +244,14 @@ Complete the following steps to start Miniconda installation and modify files:
     >>>
     ```
 
-### 3.4 Replacing binaries
-Complete the following steps to replace binaries:
+### 3.4 Replacing the binary files
 
-1. Rebuild two more packages named `ruamel.yaml` and `pycosat` separately inside a new virtual environment named `temp_env` that is created by `virtualenv`. 
-2. Add an empty `__init__.py` to the `ruamel` directory.
+Complete the following steps to replace the binary files:
+
+1. Rebuild the packages named `ruamel.yaml` and `pycosat` separately inside a new virtual environment named `temp_env` that is created by `virtualenv`. 
+2. Add an empty `__init__.py` file to the `ruamel` directory.
    
-   The following code snippet shows the installation of binaries:
+   The following code snippet shows the installation of the binary files:
    
    ```shell
    $ sudo pip install virtualenv
@@ -278,7 +280,7 @@ To configure Miniconda, run the following command to add the local repository as
 
 ## 4. Verifying Miniconda installation
 
-Complete the following steps to run and test Miniconda installation:
+Complete the following steps to run and test the Miniconda installation:
 
 1. To verify that Miniconda is installed, run the following commands to view its Help and version number:  
    
@@ -287,7 +289,7 @@ Complete the following steps to run and test Miniconda installation:
    conda -V
    ```
    
-2. Run the following commands to manage Miniconda environments:
+2. Run the following commands to manage the Miniconda environments:
 
    ```shell
    conda create -n <env>
@@ -297,7 +299,7 @@ Complete the following steps to run and test Miniconda installation:
    conda remove --name <env> --all
    ```
 
-**Note:** You cannot install packages on this environment as some basic packages, such as `python` and `openssl` must be built first on IBM z Systems. For more information about building the mandatory packages, see [Building Mandatory Packages Instruction](2.-Building-Mandatory-Packages).
+**Note:** You cannot install packages in this environment as some basic packages, such as `python` and `openssl` must be first built on IBM z Systems. For more information about building the mandatory packages, see [Building Mandatory Packages Instruction](2.-Building-Mandatory-Packages).
 
 ### Reference
 https://docs.continuum.io/

@@ -157,21 +157,21 @@ Complete the following steps to start the Miniconda installation and modify the 
 
 2. Accept the license terms.
 3. Enter `/<source_root>/miniconda3` as the location where you want to install Miniconda.
-
-**Note:** The default location is `/root/miniconda3`.
-  
-  ```shell
-  Miniconda3 will now be installed into this location:
-  /<source_root>/miniconda3
-  
-    - Press ENTER to confirm the location
-    - Press CTRL-C to abort the installation
-    - Or specify a different location below
-  
-  [/<source_root>/miniconda3] >>>
-  ```
-
-**Note:** If the default installation location is `/<source_root>/miniconda3`, press Enter.
+   
+   **Note:** The default location is `/root/miniconda3`.
+   
+   ```shell
+   Miniconda3 will now be installed into this location:
+   /<source_root>/miniconda3
+    
+     - Press ENTER to confirm the location
+     - Press CTRL-C to abort the installation
+     - Or specify a different location below
+   
+   [/<source_root>/miniconda3] >>>
+   ```
+   
+   **Note:** If the default installation location is `/<source_root>/miniconda3`, press Enter.
 
 4. The Vim editor opens to display the contents of the `files` file that is located at `/<source_root>/miniconda3/pkgs/python-3.6.1-2/info/files`. Make the following changes to the `files` file:
    
@@ -298,8 +298,8 @@ Complete the following steps to run and test the Miniconda installation:
    source deactivate
    conda remove --name <env> --all
    ```
-
-**Note:** You cannot install packages in this environment as some basic packages, such as `python` and `openssl` must be first built on IBM z Systems. For more information about building the mandatory packages, see [Building Mandatory Packages Instruction](2.-Building-Mandatory-Packages).
+   
+   **Note:** You cannot install packages in this environment as some basic packages, such as `python` and `openssl` must be first built on IBM z Systems. For more information about building the mandatory packages, see [Building Mandatory Packages Instruction](2.-Building-Mandatory-Packages).
 
 ### Reference
 https://docs.continuum.io/

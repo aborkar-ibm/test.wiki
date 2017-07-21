@@ -96,7 +96,7 @@ However, if errors occur, you must resolve the errors. For more information abou
 
 ### 2.2 Troubleshooting recipe build errors
 
-#### 2.1.1 Troubleshooting Error 1: `Could not find any versions of package <package-name>`
+#### 2.2.1 Troubleshooting Error 1: `Could not find any versions of package <package-name>`
 
 **Problem**
 
@@ -155,7 +155,7 @@ To create a recipe by using the Anaconda package tarball, complete the following
        cp -r conda-recipes/path/to/<package-name> <package-name-recipe>
   ```
 
-#### 2.1.2 Troubleshooting Error 2: `command failed: /<source_root>/miniconda3/conda-bld/...`
+#### 2.2.2 Troubleshooting Error 2: `command failed: /<source_root>/miniconda3/conda-bld/...`
 
 **Problem**
 

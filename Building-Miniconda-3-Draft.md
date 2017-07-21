@@ -33,8 +33,8 @@ The following prerequisites must be met to install Miniconda for the various dis
   sudo apt install curl wget vim python-pip
   sudo apt build-dep python3.5
   ```
-
-**Note:** Currently, the `apt build-dep` command does not support Python 3.6. However, the dependency requirements are similar for Python 3.6 and Python 3.5.
+  
+  **Note:** Currently, the `apt build-dep` command does not support Python 3.6. However, the dependency requirements are similar for Python 3.6 and Python 3.5.
 
 *   RHEL (7.1, 7.2, 7.3)
     

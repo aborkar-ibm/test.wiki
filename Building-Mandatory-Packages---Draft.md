@@ -28,7 +28,7 @@ _**Notes:**_
 
 Complete the following steps to install the conda-build package:
 
-1. Run the following command to disable a link error in the `link.py` file:
+1. Edit the `link.py` file to disable a link error:
    
    ```shell
    vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda/core/link.py
@@ -69,7 +69,7 @@ Complete the following steps to install the conda-build package:
 
 Complete the following steps to build and install the OpenSSL package:
 
-1. Create the following directory for the recipe:
+1. Create a directory for the recipe and go to that directory:
    
    ```shell
    mkdir openssl
@@ -78,7 +78,7 @@ Complete the following steps to build and install the OpenSSL package:
 
 2. Create a `meta.yaml` file by referring to the following example:
    
-   **Note:** The example uses version `1.0.2l` of OpenSSL. To use another version of OpenSSL, you must modify the `package version`, the `source fn`, and the `source URL` fields in the following example.
+   **Note:** The example uses version `1.0.2l` of OpenSSL. To use another version of OpenSSL, you must modify the `package version`, the `source fn`, and the `source url` fields in the following example.
    
    ```shell
    vim meta.yaml
@@ -98,7 +98,7 @@ Complete the following steps to build and install the OpenSSL package:
      - openssl version
    ```
   
-3. Run the following command to create a `build.sh` file:
+3. Create a `build.sh` file:
    
    **Note:** $PREFIX is set automatically during the build process.
    
@@ -222,10 +222,15 @@ Complete the following steps to build the readline, sqlite, xz, and zlib package
 
 Complete the following steps to build the tk package:
 
-1. Run the following commands to create a `meta.yaml` file:
+1. Create a directory for the package:
    
    ```shell
    mkdir tk
+   ```
+
+2. Create a `meta.yaml` file:
+   
+   ```shell
    vim tk/meta.yaml
    ```
    ```YAML
@@ -241,7 +246,7 @@ Complete the following steps to build the tk package:
        - tclsh8.5 -h
        - wish8.5 -h
    ```
-2. Run the following commands to create a `build.sh` file:
+2. Create a `build.sh` file:
    
    ```shell
    vim tk/build.sh
@@ -263,12 +268,17 @@ Complete the following steps to build the tk package:
 
 Complete the following steps to build the system package:
 
-1. Run the following commands to create a `meta.yaml` file:
+1.  Create a directory for the package:
+   
+   ```shell
+   mkdir system
+   ```
+
+2. Create a `meta.yaml` file:
    
    **Note:** You do not need to create a `build.sh` file.
    
    ```shell
-   mkdir system
    vim system/meta.yaml
    ```
    ```YAML
@@ -299,9 +309,9 @@ Complete the following steps to create the Python 3.6 recipe:
    ```
 2. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on IBM Linux z Systems. To check the availability of Python versions, see [Building Python](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python). 
 
-3. Make a note of the version number, the URL for tgz tarball, and the MD5 value of the Python 3.6 package. You need this information to update the `meta.yaml` file.  
+3. Make a note of the version number, the URL for the tgz tar file, and the MD5 value of the Python 3.6 package. You need this information to update the `meta.yaml` file.  
 
-4. Run the following commands to create a `meta.yaml` file, and add some tests to it: 
+4. Create a `meta.yaml` file, and add some tests to it: 
 
    **Note:** These instructions use Python version 3.6.1 as an example. 
    
@@ -383,7 +393,7 @@ Complete the following steps to create the Python 3.6 recipe:
      home: http://www.python.org/
      license: PSF
    ```
-5. In the `build.sh` file, change the version number from 3.5 to 3.6:
+5. Edit the `build.sh` file to change the version number from 3.5 to 3.6:
    
    ```shell
    vim python-3.6/build.sh
@@ -464,7 +474,7 @@ Complete the following steps to test Python in the virtual environments:
 
 Complete the following steps to build and install the packages that are essential for the Python 3.6 package:
 
-1. Run the following commands to create a directory to store all the recipes:
+1. Create a directory to store all the recipes and go to that directory:
    
    ```
    mkdir 36_recipes
@@ -549,7 +559,7 @@ Complete the following steps to build and install the pip package and its depend
          # syntax is module:function.  For example
    ```
 
-4. Run the following commands to add the wheel package to requirements:
+4. Edit the `meta.yaml` file to add the wheel package to requirements:
    
    ```shell
    vim pip/meta.yaml
@@ -581,7 +591,7 @@ Complete the following steps to build and install the pip package and its depend
 
 Complete the following steps to build and install the NumPy package:
 
-1. Run the following commands to disable the installation check in the `pypi.py` file:
+1. Edit the `pypi.py` file to disable the installation check:
    
    ```shell
    vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
@@ -607,7 +617,7 @@ Complete the following steps to build and install the NumPy package:
    conda skeleton pypi numpy --version 1.13.0
    ```
 
-3. Modify the `meta.yaml` file:
+3. Edit the `meta.yaml` file:
    
    ```shell
    vim numpy/meta.yaml
@@ -624,7 +634,7 @@ Complete the following steps to build and install the NumPy package:
         - python
    ```
 
-4. Revert changes in the `pypi.py` file:
+4. Revert the changes made to the `pypi.py` file:
     
    ```shell
    vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
@@ -657,7 +667,7 @@ Complete the following steps to build and install the NumPy package:
    ```
 
 
-## 7. (Optional) Building and installing the Python 3.5 package
+## 7. Building and installing the Python 3.5 package
 
 **Note:** Complete the steps provided in this section only if you need Python 3.5 environments and packages. Else, you can skip this section.
 
@@ -671,9 +681,9 @@ Complete the following steps to create the Python 3.5 recipe:
 
 2. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on IBM Linux z Systems. 
 
-3. Make a note of the version number, the URL for tgz tarball, and the MD5 value of the Python 3.5 package. You need this information to update the `meta.yaml` file. 
+3. Make a note of the version number, the URL for the tgz tar file, and the MD5 value of the Python 3.5 package. You need this information to update the `meta.yaml` file. 
 
-4. Run the following commands to create a  `meta.yaml`  file, and add some tests to it:
+4. Create a `meta.yaml` file, and add some tests to it:
    
    **Note:** These instructions use Python version 3.5.3 as an example.
    
@@ -800,7 +810,7 @@ Complete the following steps to test Python 3.5 in virtual environments:
 
 Complete the following steps to build and install the packages that are essential for the Python 3.5 package:
 
-1. Run the following commands to create a directory to store all the recipes:
+1. Create a directory to store all the recipes and go to that directory:
    
    ```shell
    mkdir 35_recipes
@@ -885,7 +895,7 @@ Complete the following steps to build and install the pip package and its depend
         # syntax is module:function.  For example
    ```
 
-4. Run the following commands to add the wheel package to requirements:
+4. Edit the `meta.yaml` file to add the wheel package to requirements:
    
    ```shell
    vim pip/meta.yaml
@@ -911,7 +921,7 @@ Complete the following steps to build and install the pip package and its depend
 
 Complete the following steps to build and install the NumPy package:
 
-1.  Run the following commands to disable the installation check in the `pypi.py` file:
+1.  Edit the `pypi.py` file to disable the installation check:
    
    ```shell
    vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
@@ -937,7 +947,7 @@ Complete the following steps to build and install the NumPy package:
    conda skeleton pypi numpy --version 1.13.0 --python-version 3.5 
    ```
 
-3. Modify the `meta.yaml` file:
+3. Edit the `meta.yaml` file:
    
    ```shell
    vim numpy/meta.yaml
@@ -954,7 +964,7 @@ Complete the following steps to build and install the NumPy package:
         - python
    ```
 
-4. Revert changes in the `pypi.py` file:
+4. Revert the changes made to the `pypi.py` file:
    
    ```shell
    vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
@@ -980,7 +990,7 @@ Complete the following steps to build and install the NumPy package:
    conda build numpy --python 3.5 
    ```
 
-## 8. (Optional) Building and Installing the Python 2.7 package
+## 8. Building and Installing the Python 2.7 package
       
       **Note:** Complete the steps provided in this section only if you need Python 2.7 environments and packages. Else, you can skip this section.
 
@@ -1000,14 +1010,16 @@ Complete the following steps to create the Python 2.7 recipe:
 
 3. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on IBM Linux z Systems.
 
-4. Make a note of the version number, the URL for tgz tarball, and the MD5 value of the Python 2.7 package. You need these values to update the `meta.yaml` file:
+4. Make a note of the version number, the URL for the tgz tar file, and the MD5 value of the Python 2.7 package. You need these values to update the `meta.yaml` file.
+
+5. Edit the `meta.yaml` file:
+   
+   **Note:** You must remove the `json-decode.patch` file.
    
    ```shell
    vim python-2.7/meta.yaml
    ```
-   
-   **Note:** You must remove the `json-decode.patch` file.
-   
+        
    ```diff
    @@ -1,13 +1,13 @@
    package:
@@ -1030,7 +1042,7 @@ Complete the following steps to create the Python 2.7 recipe:
         - win-find_exe.patch       [win]`
    ```
 
-5. Run the following commands to add tests:
+6. Edit the `run_tests.py` file to add tests:
     
    ```shell
    vim python-2.7/run_tests.py
@@ -1090,7 +1102,7 @@ Complete the following steps to test Python in virtual environments:
 
 Complete the following steps to build and install the packages that are essential for the Python 2.7 package:
 
-1. Run the following commands to create a directory to store all the recipes:
+1. Create a directory to store all the recipes and go to that directory:
    
    ```shell
    mkdir 27_recipes
@@ -1101,9 +1113,9 @@ Complete the following steps to build and install the packages that are essentia
 
  |  Sr. no.| Step                                       | Reference topic                                              |
  | --------|:-------------------------------------------|:-------------------------------------------------------------|  
- | 1.      | Build the setuptools package               | [Building and installing the setuptools package for Python 2.7](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#821-building-and-installing-the-setuptools-package-for-python-27)|
- | 2.      | Build the pip package and its dependencies | [Building and installing the pip package and its dependencies for Python 2.7](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#822--building-and-installing-the-pip-package-and-its-dependencies-for-python-27)|
- | 3.      | Build the NumPy package                    | [Building and installing the NumPy package for Python 2.7](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#823-building-and-installing-the-numpy-package-for-python-27)   | 
+ | a.      | Build the setuptools package               | [Building and installing the setuptools package for Python 2.7](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#821-building-and-installing-the-setuptools-package-for-python-27)|
+ | b.      | Build the pip package and its dependencies | [Building and installing the pip package and its dependencies for Python 2.7](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#822--building-and-installing-the-pip-package-and-its-dependencies-for-python-27)|
+ | c.      | Build the NumPy package                    | [Building and installing the NumPy package for Python 2.7](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#823-building-and-installing-the-numpy-package-for-python-27)   | 
 
 3. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
    
@@ -1185,7 +1197,7 @@ Complete the following steps to build and install the pip package and its depend
 
 Complete the following steps to build and install the NumPy package:
 
-1.  Run the following commands to disable the installation check in the `pypi.py` file:
+1.  Edit the `pypi.py` file to disable the installation check:
    
    ```shell
    vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
@@ -1211,7 +1223,7 @@ Complete the following steps to build and install the NumPy package:
    conda skeleton pypi numpy --version 1.13.0 --python-version 2.7 
    ```
 
-3. Modify the `meta.yaml` file:
+3. Edit the `meta.yaml` file:
    
    ```shell
    vim numpy/meta.yaml
@@ -1228,7 +1240,7 @@ Complete the following steps to build and install the NumPy package:
         - python
    ```
 
-4. Revert changes in the `pypi.py` file:
+4. Revert the changes made to the `pypi.py` file:
    
    ```shell
    vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
@@ -1296,10 +1308,8 @@ Complete the following steps to test the Anaconda functionality:
    (<p36_env>) $ source deactivate
    ```
 
-3.  (Optional) Run the following commands to manage Pythons 3.5 environments and packages:
-    
-    **Note:** Complete this step only when Python 3.5 is installed.
-    
+3.  If Python 3.5 is installed, run the following commands to manage its environments and packages:
+          
     ```
     $ conda create -n <p35_env> python=3.5
     $ source activate <p35_env>
@@ -1325,10 +1335,8 @@ Complete the following steps to test the Anaconda functionality:
     (<p35_env>) $ source deactivate
     ```
 
-4. (Optional) Run the following commands to manage Pythons 2.7 environments and packages:
-   
-    **Note:** Complete this step only when Python 2.7 is installed.
-   
+4. If Python 2.7 is installed, run the following commands to manage its environments and packages:
+          
    ```
    $ conda create -n <p27_env> python=2.7
    $ source activate <p27_env>

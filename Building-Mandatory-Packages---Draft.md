@@ -986,7 +986,7 @@ Complete the following steps to build and install the NumPy package:
 
 Complete the following steps to create the Python 2.7 recipe:
 
-1. Run the following command to install Ubuntu (16.04) dependencies:
+1. Run the following command to install the Ubuntu (16.04) dependencies:
    
    ```shell
    sudo apt build-dep python2.7

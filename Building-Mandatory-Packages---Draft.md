@@ -268,7 +268,7 @@ Complete the following steps to build the tk package:
 
 Complete the following steps to build the system package:
 
-1.  Create a directory for the package:
+1. Create a directory for the package:
    
    ```shell
    mkdir system
@@ -483,11 +483,11 @@ Complete the following steps to build and install the packages that are essentia
 
 2. Complete the following steps to install the packages that are essential for the Python 3.6 package:
 
- |  Sr. no.| Step                                       | Reference topic                                              |
- | --------|:-------------------------------------------|:-------------------------------------------------------------|  
- | 1.      | Build the setuptools package               | [Building and installing the setuptools package for Python 3.6](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#621-building-and-installing-the-setuptools-package-for-python-36)|
- | 2.      | Build the pip package and its dependencies | [Building and installing the pip package and its dependencies for Python 3.6](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#622-building-and-installing-the-pip-package-and-its-dependencies-for-python-36)|
- | 3.      | Build the NumPy package                    | [Building and installing the NumPy package for Python 3.6](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#623-building-and-installing-the-numpy-package-for-python-36) | 
+   |  Sr. no.| Step                                       | Reference topic                                              |
+   | --------|:-------------------------------------------|:-------------------------------------------------------------|  
+   | a.      | Build the setuptools package               | [Building and installing the setuptools package for Python 3.6](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#621-building-and-installing-the-setuptools-package-for-python-36)|
+   | b.      | Build the pip package and its dependencies | [Building and installing the pip package and its dependencies for Python 3.6](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#622-building-and-installing-the-pip-package-and-its-dependencies-for-python-36)|
+   | c.      | Build the NumPy package                    | [Building and installing the NumPy package for Python 3.6](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#623-building-and-installing-the-numpy-package-for-python-36) | 
 
 3. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
    
@@ -818,12 +818,12 @@ Complete the following steps to build and install the packages that are essentia
    ```
 
 2. Complete the following steps to install the packages that are essential for the Python 3.5 package:
-
- |  Sr. no.| Step                                       | Reference topic                                              |
- | --------|:-------------------------------------------|:-------------------------------------------------------------|  
- | 1.      | Build the setuptools package               | [Building and installing the setuptools package for Python 3.5](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#721-building-and-installing-the-setuptools-package-for-python-35)|
- | 2.      | Build the pip package and its dependencies | [Building and installing the pip package and its dependencies for Python 3.5](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#722--building-and-installing-pip-package-and-its-dependencies-for-python-35)|
- | 3.      | Build the NumPy package                    | [Building and installing the NumPy package for Python 3.5 ](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#723-building-and-installing-the-numpy-package-for-python-35)    | 
+   
+   |  Sr. no.| Step                                       | Reference topic                                              |
+   | --------|:-------------------------------------------|:-------------------------------------------------------------|  
+   | a.      | Build the setuptools package               | [Building and installing the setuptools package for Python 3.5](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#721-building-and-installing-the-setuptools-package-for-python-35)|
+   | b.      | Build the pip package and its dependencies | [Building and installing the pip package and its dependencies for Python 3.5](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#722--building-and-installing-pip-package-and-its-dependencies-for-python-35)|
+   | c.      | Build the NumPy package                    | [Building and installing the NumPy package for Python 3.5 ](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#723-building-and-installing-the-numpy-package-for-python-35)    | 
 
 3. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
    
@@ -1110,12 +1110,12 @@ Complete the following steps to build and install the packages that are essentia
    ```
 
 2. Complete the following steps to install the packages that are essential for Python 2.7:
-
- |  Sr. no.| Step                                       | Reference topic                                              |
- | --------|:-------------------------------------------|:-------------------------------------------------------------|  
- | a.      | Build the setuptools package               | [Building and installing the setuptools package for Python 2.7](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#821-building-and-installing-the-setuptools-package-for-python-27)|
- | b.      | Build the pip package and its dependencies | [Building and installing the pip package and its dependencies for Python 2.7](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#822--building-and-installing-the-pip-package-and-its-dependencies-for-python-27)|
- | c.      | Build the NumPy package                    | [Building and installing the NumPy package for Python 2.7](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#823-building-and-installing-the-numpy-package-for-python-27)   | 
+    
+   |  Sr. no.| Step                                       | Reference topic                                              |
+   | --------|:-------------------------------------------|:-------------------------------------------------------------|  
+   | a.      | Build the setuptools package               | [Building and installing the setuptools package for Python 2.7](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#821-building-and-installing-the-setuptools-package-for-python-27)|
+   | b.      | Build the pip package and its dependencies | [Building and installing the pip package and its dependencies for Python 2.7](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#822--building-and-installing-the-pip-package-and-its-dependencies-for-python-27)|
+   | c.      | Build the NumPy package                    | [Building and installing the NumPy package for Python 2.7](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#823-building-and-installing-the-numpy-package-for-python-27)   | 
 
 3. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
    

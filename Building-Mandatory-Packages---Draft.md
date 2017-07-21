@@ -426,7 +426,7 @@ Complete the following steps to create the Python 3.6 recipe:
    >>>
    ```
 
-### 6.1 Testing Python in virtual environments
+### 6.1 Testing Python 3.6 in virtual environments
 
 Complete the following steps to test Python in the virtual environments:
 
@@ -475,9 +475,9 @@ Complete the following steps to build and install the packages that are essentia
 
  |  Sr. no.| Step                                       | Reference topic                                              |
  | --------|:-------------------------------------------|:-------------------------------------------------------------|  
- | 1.      | Build the setuptools package               | Building and installing the setuptools package               |
- | 2.      | Build the pip package and its dependencies | Building and installing the pip package and its dependencies |
- | 3.      | Build the NumPy package                    | Building and installing the NumPy package                    | 
+ | 1.      | Build the setuptools package               | Building and installing the setuptools package for Python 3.6|
+ | 2.      | Build the pip package and its dependencies | Building and installing the pip package and its dependencies for Python 3.6|
+ | 3.      | Build the NumPy package                    | Building and installing the NumPy package for Python 3.6 | 
 
 3. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
    
@@ -485,7 +485,7 @@ Complete the following steps to build and install the packages that are essentia
    cd ..
    ```
 
-#### 6.2.1 Building and installing the setuptools package       
+#### 6.2.1 Building and installing the setuptools package for Python 3.6       
         
 Complete the following steps to build and install the setuptools package:
                
@@ -511,7 +511,7 @@ Complete the following steps to build and install the setuptools package:
    conda install setuptools
    ``` 
     
-#### 6.2.2 Building and installing the pip package and its dependencies 
+#### 6.2.2 Building and installing the pip package and its dependencies for Python 3.6
  
 Complete the following steps to build and install the pip package and its dependencies:
     
@@ -577,7 +577,7 @@ Complete the following steps to build and install the pip package and its depend
    conda install pip
    ```
 
-#### 6.2.3 Building and installing the NumPy package
+#### 6.2.3 Building and installing the NumPy package for Python 3.6
 
 Complete the following steps to build and install the NumPy package:
 
@@ -811,9 +811,9 @@ Complete the following steps to build and install the packages that are essentia
 
  |  Sr. no.| Step                                       | Reference topic                                              |
  | --------|:-------------------------------------------|:-------------------------------------------------------------|  
- | 1.      | Build the setuptools package               | Building and installing the setuptools package               |
- | 2.      | Build the pip package and its dependencies | Building and installing the pip package and its dependencies |
- | 3.      | Build the NumPy package                    | Building and installing the NumPy package                    | 
+ | 1.      | Build the setuptools package               | Building and installing the setuptools package for Python 3.5|
+ | 2.      | Build the pip package and its dependencies | Building and installing the pip package and its dependencies for Python 3.5|
+ | 3.      | Build the NumPy package                    | Building and installing the NumPy package for Python 3.5     | 
 
 3. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
    
@@ -821,7 +821,7 @@ Complete the following steps to build and install the packages that are essentia
    cd ..
    ```
 
-#### 7.2.1 Building and installing the setuptools package
+#### 7.2.1 Building and installing the setuptools package for Python 3.5
 
 Complete the following steps to build and install the setuptools package:
 
@@ -847,7 +847,7 @@ Complete the following steps to build and install the setuptools package:
    conda install setuptools
    ``` 
 
-#### 7.2.2  Building and installing pip package and its dependencies
+#### 7.2.2  Building and installing pip package and its dependencies for Python 3.5
 
 Complete the following steps to build and install the pip package and its dependencies:
 
@@ -907,7 +907,7 @@ Complete the following steps to build and install the pip package and its depend
    conda build pip --python 3.5
    ```
 
-#### 7.2.3 Building and installing the NumPy package
+#### 7.2.3 Building and installing the NumPy package for Python 3.5
 
 Complete the following steps to build and install the NumPy package:
 
@@ -1052,7 +1052,7 @@ Complete the following steps to create the Python 2.7 recipe:
    conda build python-2.7 --python 2.7
    ```
 
-### 8.1 Testing Python in virtual environments
+### 8.1 Testing Python 2.7 in virtual environments
 
 Complete the following steps to test Python in virtual environments:
 
@@ -1101,9 +1101,9 @@ Complete the following steps to build and install the packages that are essentia
 
  |  Sr. no.| Step                                       | Reference topic                                              |
  | --------|:-------------------------------------------|:-------------------------------------------------------------|  
- | 1.      | Build the setuptools package               | Building and installing the setuptools package               |
- | 2.      | Build the pip package and its dependencies | Building and installing the pip package and its dependencies |
- | 3.      | Build the NumPy package                    | Building and installing the NumPy package                    | 
+ | 1.      | Build the setuptools package               | Building and installing the setuptools package for Python 2.7|
+ | 2.      | Build the pip package and its dependencies | Building and installing the pip package and its dependencies for Python 2.7|
+ | 3.      | Build the NumPy package                    | Building and installing the NumPy package for Python 2.7   | 
 
 3. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:
    
@@ -1111,7 +1111,7 @@ Complete the following steps to build and install the packages that are essentia
    cd ..
    ```
 
-#### 8.2.1 Building and installing the setuptools package
+#### 8.2.1 Building and installing the setuptools package for Python 2.7
 
 Complete the following steps to build and install the setuptools package:
 
@@ -1137,7 +1137,7 @@ Complete the following steps to build and install the setuptools package:
    conda install setuptools
    ``` 
 
-#### 8.2.2  Building and installing the pip package and its dependencies
+#### 8.2.2  Building and installing the pip package and its dependencies for Python 2.7
 
 Complete the following steps to build and install the pip package and its dependencies:
 
@@ -1181,7 +1181,7 @@ Complete the following steps to build and install the pip package and its depend
    conda build pip --python 2.7
    ```
 
-#### 8.2.3 Building and installing the NumPy package
+#### 8.2.3 Building and installing the NumPy package for Python 2.7
 
 Complete the following steps to build and install the NumPy package:
 

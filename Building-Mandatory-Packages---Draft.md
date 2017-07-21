@@ -1291,55 +1291,57 @@ Complete the following steps to test the Anaconda functionality:
     ** Note:** Complete this step only when Python 3.5 is installed.
     
     ```
-$ conda create -n <p35_env> python=3.5
-$ source activate <p35_env>
-(<p35_env>) $ python --version
-Python 3.5.3
-(<p35_env>) $ conda install nltk
-(<p35_env>) $ conda list
-# packages in environment at /<source_root>/miniconda3/envs/<p36_env>:
-#
-nltk                      3.2.4                    py35_0
-openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
-pip                       9.0.1                    py35_0    file://<source_root>/miniconda3/conda-bld
-python                    3.5.3                         0    file://<source_root>/miniconda3/conda-bld
-...
-(<p35_env>) $ conda remove nltk
-(<p35_env>) $ conda list
-# packages in environment at /<source_root>/miniconda3/envs/<p35_env>:
-#
-openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
-pip                       9.0.1                    py35_0    file://<source_root>/miniconda3/conda-bld
-python                    3.5.3                         0    file://<source_root>/miniconda3/conda-bld
-...
-(<p35_env>) $ source deactivate
-```
+    $ conda create -n <p35_env> python=3.5
+    $ source activate <p35_env>
+    (<p35_env>) $ python --version
+    Python 3.5.3
+    (<p35_env>) $ conda install nltk
+    (<p35_env>) $ conda list
+    # packages in environment at /<source_root>/miniconda3/envs/<p36_env>:
+    #
+    nltk                      3.2.4                    py35_0
+    openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
+    pip                       9.0.1                    py35_0    file://<source_root>/miniconda3/conda-bld
+    python                    3.5.3                         0    file://<source_root>/miniconda3/conda-bld
+    ...
+    (<p35_env>) $ conda remove nltk
+    (<p35_env>) $ conda list
+    # packages in environment at /<source_root>/miniconda3/envs/<p35_env>:
+    #
+    openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
+    pip                       9.0.1                    py35_0    file://<source_root>/miniconda3/conda-bld
+    python                    3.5.3                         0    file://<source_root>/miniconda3/conda-bld
+    ...
+    (<p35_env>) $ source deactivate
+    ```
 
-(Python 2.7 user only)
-```
-$ conda create -n <p27_env> python=2.7
-$ source activate <p27_env>
-(<p27_env>) $ python --version
-Python 2.7.13
-(<p27_env>) $ conda install nltk
-(<p27_env>) $ conda list
-# packages in environment at /<source_root>/miniconda3/envs/<p27_env>:
-#
-nltk                      3.2.4                    py27_0
-openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
-pip                       9.0.1                    py27_0    file://<source_root>/miniconda3/conda-bld
-python                    2.7.13                        0    file://<source_root>/miniconda3/conda-bld
-...
-(<p27_env>) $ conda remove nltk
-(<p27_env>) $ conda list
-# packages in environment at /<source_root>/miniconda3/envs/<p27_env>:
-#
-openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
-pip                       9.0.1                    py27_0    file://<source_root>/miniconda3/conda-bld
-python                    2.7.13                        0    file://<source_root>/miniconda3/conda-bld
-...
-(<p27_env>) $ source deactivate
-```
+4. (Optional) Run the following commands to manage Pythons 2.7 environments and packages:
+   ** Note:** Complete this step only when Python 2.7 is installed.
+   
+   ```
+   $ conda create -n <p27_env> python=2.7
+   $ source activate <p27_env>
+   (<p27_env>) $ python --version
+   Python 2.7.13
+   (<p27_env>) $ conda install nltk
+   (<p27_env>) $ conda list
+   # packages in environment at /<source_root>/miniconda3/envs/<p27_env>:
+   #
+   nltk                      3.2.4                    py27_0
+   openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
+   pip                       9.0.1                    py27_0    file://<source_root>/miniconda3/conda-bld
+   python                    2.7.13                        0    file://<source_root>/miniconda3/conda-bld
+   ...
+   (<p27_env>) $ conda remove nltk
+   (<p27_env>) $ conda list
+   # packages in environment at /<source_root>/miniconda3/envs/<p27_env>:
+   #
+   openssl                   1.0.2l                        0    file://<source_root>/miniconda3/conda-bld
+   pip                       9.0.1                    py27_0    file://<source_root>/miniconda3/conda-bld
+   python                    2.7.13                        0    file://<source_root>/miniconda3/conda-bld
+   ...
+   (<p27_env>) $ source deactivate
+   ```
 
 ### References
 https://github.com/conda/conda-build

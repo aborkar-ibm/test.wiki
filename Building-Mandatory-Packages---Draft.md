@@ -1,6 +1,6 @@
 # Building Mandatory Packages
 
-The following are the mandatory packages that you must build. These packages are prerequisites if you want to install other packages. 
+You must build the following mandatory packages if you want to install other packages: 
 
 * [conda-build](https://github.com/conda/conda-build)    (2.1.16)
 * [OpenSSL](https://github.com/openssl/openssl)          (1.0.2l)
@@ -28,7 +28,7 @@ _**Notes:**_
 
 Complete the following steps to install conda-build:
 
-1. Disable a link error in the `link.py` file:
+1. Run the following command to disable a link error in the `link.py` file:
    
    ```shell
    vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda/core/link.py
@@ -52,7 +52,7 @@ Complete the following steps to install conda-build:
    conda install conda-build=2.1.16
    ```
 
-3. Replace Python binary:
+3. Run the following command to replace the Python binary file:
    
    ```shell
    cp /<source_root>/Python-3.6.1/python /<source_root>/miniconda3/bin/python
@@ -78,7 +78,7 @@ Complete the following steps to build and install OpenSSL:
 
 2. Create a `meta.yaml` file by referring to the following example:
    
-   **Note:** The example uses version `1.0.2l` of OpenSSL. If you want to use another version of OpenSSL, you must modify the `package version`, `source fn`, and `source URL` fields in the example.
+   **Note:** The following example uses version `1.0.2l` of OpenSSL. To use another version of OpenSSL, you must modify the `package version`, the `source fn`, and the `source URL` fields in the example.
    
    ```shell
    vim meta.yaml
@@ -207,7 +207,7 @@ Complete the following steps to build the readline, sqlite, xz, and zlib package
      number: 1
    ```
    
-   **Note:** If you want to update the packages to their latest versions, go to their homepages, copy their source code URLs and md5 values, and update their respective `<package>/meta.yaml` files. You must also modify the `version` and `fn` fields.
+   **Note:** If you want to update the packages to their latest versions, go to their homepages, copy their source code URLs and md5 values, and update their respective `<package>/meta.yaml` files. You must also modify the `version` and the `fn` fields.
 
 4. Run the following commands to build the packages:
    
@@ -300,7 +300,7 @@ Complete the following steps to create the Python 3.6 recipe:
    cp -r conda-recipes/python/python-3.5 python-3.6
    ```
 2. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on IBM Linux z Systems. To check the availablility of Python versions, see [Building Python](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python). 
-3. Make a note of the version number, URL for tgz tarball, and MD5 value to update the `meta.yaml` file. 
+3. Make a note of the version number, the URL for tgz tarball, and the MD5 value to update the `meta.yaml` file. 
 4. Run the following commands to create a `meta.yaml` file, and add some tests to it: 
 
    **Note:** These instruction use Python version 3.6.1 as an example. 
@@ -673,7 +673,7 @@ Complete the following steps to create the Python 3.5 recipe:
 
 2. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on IBM Linux z Systems. 
 
-3. Make a note of the version number, URL for tgz tarball, and MD5 value to update the `meta.yaml` file. 
+3. Make a note of the version number, the URL for tgz tarball, and the MD5 value to update the `meta.yaml` file. 
 
 4. Run the following commands to create a  `meta.yaml`  file, and add some tests to it:
    
@@ -997,7 +997,7 @@ Complete the following steps to create the Python 2.7 recipe:
    ```
 3. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on IBM Linux z Systems.
 
-4. Make a note of version number, URL for tgz tarball, and MD5 value of Python. You need these values to update `meta.yaml` file:
+4. Make a note of the version number, the URL for tgz tarball, and the MD5 value of Python. You need these values to update the `meta.yaml` file:
    
    ```shell
    vim python-2.7/meta.yaml

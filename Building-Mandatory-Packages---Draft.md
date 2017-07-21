@@ -288,8 +288,6 @@ Complete the following steps to build the system package:
 
 ## 6. Building and installing the Python 3.6 package
 
-### 6.1 Building and installing the Python 3.6 package
-
 **Note:** Miniconda 3 depends on Python 3.6. Therefore, you must build and reinstall the Python 3.6 package.
 
 Complete the following steps to create the Python 3.6 recipe:
@@ -428,7 +426,7 @@ Complete the following steps to create the Python 3.6 recipe:
    >>>
    ```
 
-#### 6.1.1 Testing Python in virtual environments
+### 6.1 Testing Python in virtual environments
 
 Complete the following steps to test Python in the virtual environments:
 
@@ -659,11 +657,9 @@ Complete the following steps to build and install the NumPy package:
    ```
 
 
-### 7. (Optional) Building and installing the Python 3.5 package
+## 7. (Optional) Building and installing the Python 3.5 package
 
 **Note:** Complete the steps provided in this section only if you need Python 3.5 environments and packages. Else, you can skip this section.
-
-#### 7.1 Building and installing the Python 3.5 package
 
 Complete the following steps to create the Python 3.5 recipe:
 
@@ -766,7 +762,7 @@ Complete the following steps to create the Python 3.5 recipe:
    conda build python-3.5 --python 3.5
    ```
 
-##### 7.1.1 Testing Python 3.5 in virtual environments
+### 7.1 Testing Python 3.5 in virtual environments
 
 Complete the following steps to test Python 3.5 in virtual environments:
 
@@ -800,7 +796,7 @@ Complete the following steps to test Python 3.5 in virtual environments:
    source deactivate
    ```
 
-#### 7.2 Building and installing the essential Python 3.5 packages
+### 7.2 Building and installing the essential Python 3.5 packages
 
 Complete the following steps to build and install the packages that are essential for the Python 3.5 package:
 
@@ -825,7 +821,7 @@ Complete the following steps to build and install the packages that are essentia
    cd ..
    ```
 
-##### 7.2.1 Building and installing the setuptools package
+#### 7.2.1 Building and installing the setuptools package
 
 Complete the following steps to build and install the setuptools package:
 
@@ -845,7 +841,7 @@ Complete the following steps to build and install the setuptools package:
    conda index /<source_root>/miniconda3/conda-bld/linux-64/
    ```
 
-##### 7.2.2  Building and installing pip package and its dependencies
+#### 7.2.2  Building and installing pip package and its dependencies
 
 Complete the following steps to build and install the pip package and its dependencies:
 
@@ -905,7 +901,7 @@ Complete the following steps to build and install the pip package and its depend
    conda build pip --python 3.5
    ```
 
-##### 7.2.3 Building and installing the NumPy package
+#### 7.2.3 Building and installing the NumPy package
 
 Complete the following steps to build and install the NumPy package:
 
@@ -978,11 +974,9 @@ Complete the following steps to build and install the NumPy package:
    conda build numpy --python 3.5 
    ```
 
-### 8. (Optional) Building and Installing the Python 2.7 package
+## 8. (Optional) Building and Installing the Python 2.7 package
 
        **Note:** Complete the steps provided in this section only if you need Python 2.7 environments and packages. Else, you can skip this section.
-
-#### 8.1 Building and installing the Python 2.7 package
 
 Complete the following steps to create the Python 2.7 recipe:
 
@@ -1052,7 +1046,7 @@ Complete the following steps to create the Python 2.7 recipe:
    conda build python-2.7 --python 2.7
    ```
 
-##### 8.1.1 Testing Python in virtual environments
+### 8.1 Testing Python in virtual environments
 
 Complete the following steps to test Python in virtual environments:
 
@@ -1086,7 +1080,7 @@ Complete the following steps to test Python in virtual environments:
    source deactivate
    ```
 
-#### 8.2 Building and installing the essential Python 2.7 packages
+### 8.2 Building and installing the essential Python 2.7 packages
 
 Complete the following steps to build and install the packages that are essential for the Python 2.7 package:
 
@@ -1111,7 +1105,7 @@ Complete the following steps to build and install the packages that are essentia
    cd ..
    ```
 
-##### 8.2.1 Building and installing the setuptools package
+#### 8.2.1 Building and installing the setuptools package
 
 Complete the following steps to build and install the setuptools package:
 
@@ -1131,7 +1125,7 @@ Complete the following steps to build and install the setuptools package:
    conda index /<source_root>/miniconda3/conda-bld/linux-64/
    ```
 
-##### 8.2.2  Building and installing the pip package and its dependencies
+#### 8.2.2  Building and installing the pip package and its dependencies
 
 Complete the following steps to build and install the pip package and its dependencies:
 
@@ -1175,7 +1169,7 @@ Complete the following steps to build and install the pip package and its depend
    conda build pip --python 2.7
    ```
 
-##### 8.2.3 Building and installing the NumPy package
+#### 8.2.3 Building and installing the NumPy package
 
 Complete the following steps to build and install the NumPy package:
 
@@ -1248,7 +1242,7 @@ Complete the following steps to build and install the NumPy package:
    conda build numpy --python 2.7 
    ```
 
-### 9. Testing the complete Anaconda functionality
+## 9. Testing the complete Anaconda functionality
 
 To test the Anaconda functionality, all the management functions must be available.
 
@@ -1346,7 +1340,7 @@ Complete the following steps to test the Anaconda functionality:
    (<p27_env>) $ source deactivate
    ```
 
-### References
+## References
 https://github.com/conda/conda-build
 
 https://docs.python.org/3/using/unix.html

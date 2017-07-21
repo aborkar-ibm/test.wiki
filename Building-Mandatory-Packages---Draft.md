@@ -1298,7 +1298,7 @@ Complete the following steps to test the Anaconda functionality:
 
 3.  (Optional) Run the following commands to manage Pythons 3.5 environments and packages:
     
-    ** Note:** Complete this step only when Python 3.5 is installed.
+    **Note:** Complete this step only when Python 3.5 is installed.
     
     ```
     $ conda create -n <p35_env> python=3.5
@@ -1327,7 +1327,7 @@ Complete the following steps to test the Anaconda functionality:
 
 4. (Optional) Run the following commands to manage Pythons 2.7 environments and packages:
    
-   ** Note:** Complete this step only when Python 2.7 is installed.
+    **Note:** Complete this step only when Python 2.7 is installed.
    
    ```
    $ conda create -n <p27_env> python=2.7
@@ -1352,6 +1352,7 @@ Complete the following steps to test the Anaconda functionality:
    python                    2.7.13                        0    file://<source_root>/miniconda3/conda-bld
    ...
    (<p27_env>) $ source deactivate
+   
    ```
 
 ## References

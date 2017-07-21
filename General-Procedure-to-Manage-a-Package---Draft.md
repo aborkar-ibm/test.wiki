@@ -82,7 +82,7 @@ Complete the following steps to create a build recipe:
      * Error 1: `Error: Could not find any versions of package <package-name>`
      * Error 2: `Error: command failed: /<source_root>/miniconda3/conda-bld/...`
 
-     You must complete the steps that are provided in the [Troubleshooting recipe build errors](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#211-troubleshooting-recipe-build-errors) section to resolve the errors.
+     You must complete the steps that are provided in the [Troubleshooting recipe build errors](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#22-troubleshooting-recipe-build-errors) section to resolve the errors.
 
 3. Run the following command to build the package:
    

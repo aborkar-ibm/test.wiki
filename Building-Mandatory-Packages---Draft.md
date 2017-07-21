@@ -825,7 +825,7 @@ Complete the following steps to build and install the packages that are essentia
    |  Sr. no. | Step                                       | Reference topic                                              |
    | ---------|:-------------------------------------------|:-------------------------------------------------------------|  
    | a.       | Build the setuptools package               | [Building and installing the setuptools package for Python 3.5](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#721-building-and-installing-the-setuptools-package-for-python-35)|
-   | b.       | Build the pip package and its dependencies | [Building and installing the pip package and its dependencies for Python 3.5](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#722--building-and-installing-pip-package-and-its-dependencies-for-python-35)|
+   | b.       | Build the pip package and its dependencies | [Building and installing the pip package and its dependencies for Python 3.5](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#722--building-and-installing-the-pip-package-and-its-dependencies-for-python-35)|
    | c.       | Build the NumPy package                    | [Building and installing the NumPy package for Python 3.5 ](https://github.com/aborkar-ibm/test/wiki/Building-Mandatory-Packages---Draft#723-building-and-installing-the-numpy-package-for-python-35)    | 
 
 3. After you build and install all the essential packages, run the following command to go to the `/<source_root>/` directory:

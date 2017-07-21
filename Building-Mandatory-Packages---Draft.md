@@ -995,7 +995,7 @@ Complete the following steps to build and install the NumPy package:
 
 ## 8. Building and Installing the Python 2.7 package
       
-      **Note:** Complete the steps provided in this section only if you need Python 2.7 environments and packages. Else, you can skip this section.
+     **Note:** Complete the steps provided in this section only if you need Python 2.7 environments and packages. Else, you can skip this section.
 
 Complete the following steps to create the Python 2.7 recipe:
 

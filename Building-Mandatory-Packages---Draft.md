@@ -26,7 +26,7 @@ _**Notes:**_
 
 ## 1. Installing the conda-build package
 
-Complete the following steps to install conda-build:
+Complete the following steps to install the conda-build package:
 
 1. Run the following command to disable a link error in the `link.py` file:
    
@@ -46,7 +46,7 @@ Complete the following steps to install conda-build:
                       "consider notifying the package maintainer", action, dist)
    ```
 
-2. Run the following command to install conda-build:
+2. Run the following command to install the conda-build package:
    
    ```shell
    conda install conda-build=2.1.16
@@ -58,7 +58,7 @@ Complete the following steps to install conda-build:
    cp /<source_root>/Python-3.6.1/python /<source_root>/miniconda3/bin/python
    ```
 
-4. To verify that conda-build is installed, run the following commands to view its Help and version number:
+4. To verify that the conda-build package is installed, run the following commands to view its Help and version number:
    
    ```shell
    conda build -h
@@ -67,7 +67,7 @@ Complete the following steps to install conda-build:
 
 ## 2. Building and installing the OpenSSL package
 
-Complete the following steps to build and install OpenSSL:
+Complete the following steps to build and install the OpenSSL package:
 
 1. Create the following directory for the recipe:
    
@@ -78,7 +78,7 @@ Complete the following steps to build and install OpenSSL:
 
 2. Create a `meta.yaml` file by referring to the following example:
    
-   **Note:** The following example uses version `1.0.2l` of OpenSSL. To use another version of OpenSSL, you must modify the `package version`, the `source fn`, and the `source URL` fields in the example.
+   **Note:** The example uses version `1.0.2l` of OpenSSL. To use another version of OpenSSL, you must modify the `package version`, the `source fn`, and the `source URL` fields in the following example.
    
    ```shell
    vim meta.yaml
@@ -100,7 +100,7 @@ Complete the following steps to build and install OpenSSL:
   
 3. Run the following command to create a `build.sh` file:
    
-   **Note:** $PREFIX is set automatically during the building process.
+   **Note:** $PREFIX is set automatically during the build process.
    
    ```shell
    vim build.sh
@@ -131,7 +131,7 @@ Complete the following steps to build and install OpenSSL:
    conda install openssl
    ```
 
-7. Run and test OpenSSL:
+7. Run and test the OpenSSL installation:
    
    ```shell
    $ which openssl
@@ -207,7 +207,7 @@ Complete the following steps to build the readline, sqlite, xz, and zlib package
      number: 1
    ```
    
-   **Note:** If you want to update the packages to their latest versions, go to their homepages, copy their source code URLs and md5 values, and update their respective `<package>/meta.yaml` files. You must also modify the `version` and the `fn` fields.
+   **Note:** To update the packages to use their latest versions, you must modify the `<package>/meta.yaml` file of each package to use its latest source code URL, md5 value, version, and file name. You can get the latest URL, md5, version, and file name information from the home page of each package.   
 
 4. Run the following commands to build the packages:
    
@@ -286,11 +286,11 @@ Complete the following steps to build the system package:
    conda build system
    ```
 
-## 6. Building and installing Python 3.6 as a package
+## 6. Building and installing the Python 3.6 package
 
-### 6.1 Building and installing Python 3.6
+### 6.1 Building and installing the Python 3.6 package
 
-Miniconda 3 depends on Python 3.6. Therefore, you must build and reinstall Python 3.6 as a package.
+**Note:** Miniconda 3 depends on Python 3.6. Therefore, you must build and reinstall the Python 3.6 package.
 
 Complete the following steps to create the Python 3.6 recipe:
 
@@ -300,7 +300,9 @@ Complete the following steps to create the Python 3.6 recipe:
    cp -r conda-recipes/python/python-3.5 python-3.6
    ```
 2. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on IBM Linux z Systems. To check the availablility of Python versions, see [Building Python](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python). 
-3. Make a note of the version number, the URL for tgz tarball, and the MD5 value to update the `meta.yaml` file. 
+
+3. Make a note of the version number, the URL for tgz tarball, and the MD5 value of the Python 3.6 package. You need this information to update the `meta.yaml` file.  
+
 4. Run the following commands to create a `meta.yaml` file, and add some tests to it: 
 
    **Note:** These instruction use Python version 3.6.1 as an example. 
@@ -400,15 +402,15 @@ Complete the following steps to create the Python 3.6 recipe:
    +ln -s pydoc3.6 pydoc
    ```
 
-6. Run the following command to build Python as a package:
+6. Run the following command to build the Python package:
    
    ```shell
    conda build python-3.6 --python 3.6
    ```
 
-7. Run the following command to install Python 3.6 in the Anaconda root environment:
+7. Run the following command to install the Python 3.6 package in the Anaconda root environment:
    
-   **Note:**  Regardless of the Python version that you want to use in the virtual environments, you must install Python 3.6 in the root environment as Miniconda 3 depends on Python 3.6.
+   **Note:**  Regardless of the Python version that you want to use in the virtual environments, you must install Python 3.6 in the Anaconda root environment as Miniconda 3 depends on Python 3.6.
     
    ```shell
    conda install python=3.6
@@ -428,7 +430,7 @@ Complete the following steps to create the Python 3.6 recipe:
 
 #### 6.1.1 Testing Python in virtual environments
 
-Complete the following steps to test Python in virtual environments:
+Complete the following steps to test Python in the virtual environments:
 
 1. Run the following command to create a new environment with Python 3.6 that you built in the earlier section:
    
@@ -460,9 +462,9 @@ Complete the following steps to test Python in virtual environments:
    source deactivate
    ```
 
-### 6.2 Building and installing essential Python 3.6 packages
+### 6.2 Building and installing the essential Python 3.6 packages
 
-Complete the following steps to build and install the packages that are essential for Python 3.6:
+Complete the following steps to build and install the packages that are essential for the Python 3.6 package:
 
 1. Run the following commands to create a directory to store all the recipes:
    
@@ -471,7 +473,7 @@ Complete the following steps to build and install the packages that are essentia
    cd 36_recipes
    ```
 
-2. Complete the following steps to install the packages that are essential for Python 3.6:
+2. Complete the following steps to install the packages that are essential for the Python 3.6 package:
 
  |  Sr. no.| Step                                       | Reference topic                                              |
  | --------|:-------------------------------------------|:-------------------------------------------------------------|  
@@ -498,31 +500,31 @@ Complete the following steps to build and install the setuptools package:
    source deactivate
    ```
  
-2. Copy package to a local repository, and update the repository index:
+2. Run the following command to copy the package to a local repository, and update the repository index:
     
    ```shell
    cp /<source_root>/miniconda3/pkgs/setuptools-27.2.0-py36_0.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64/
    conda index /<source_root>/miniconda3/conda-bld/linux-64/
    ```
  
-3. Run the following command to install setuptools in the Anaconda root environment:
+3. Run the following command to install the setuptools package in the Anaconda root environment:
     
    ```shell
    conda install setuptools
    ``` 
     
-#### 6.2.2 Building and installing pip package and its dependencies 
+#### 6.2.2 Building and installing the pip package and its dependencies 
  
 Complete the following steps to build and install the pip package and its dependencies:
     
-1. Run the following commands to build wheel: 
+1. Run the following commands to build the wheel package: 
    
    ```shell
    conda skeleton pypi wheel
    conda build wheel --python 3.6
    ```
 
-2. Run the following commands to build other dependencies:
+2. Run the following commands to build the other dependencies:
    
    ```shell
    conda skeleton pypi scripttest
@@ -549,7 +551,7 @@ Complete the following steps to build and install the pip package and its depend
          # syntax is module:function.  For example
    ```
 
-4. Run the following commands to add wheel to requirements:
+4. Run the following commands to add the wheel package to requirements:
    
    ```shell
    vim pip/meta.yaml
@@ -565,13 +567,13 @@ Complete the following steps to build and install the pip package and its depend
      # Python imports
    ```
 
-5. Run the following command to build pip:
+5. Run the following command to build the pip package:
    
    ```shell
    conda build pip --python 3.6
    ```
 
-6. Run the following command to install pip in the Anaconda root environment:
+6. Run the following command to install the pip package in the Anaconda root environment:
    
    ```shell
    conda install pip
@@ -581,7 +583,7 @@ Complete the following steps to build and install the pip package and its depend
 
 Complete the following steps to build and install the NumPy package:
 
-1. Disable the installation check of `pypi.py`:
+1. Run the following commands to disable the installation check in the `pypi.py` file:
    
    ```shell
    vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
@@ -650,18 +652,18 @@ Complete the following steps to build and install the NumPy package:
    conda build numpy --python 3.6 
    ```
 
-6. Run the following command to install NumPy in the Anaconda root environment:
+6. Run the following command to install the NumPy package in the Anaconda root environment:
     
    ```shell
    conda install numpy
    ```
 
 
-### 7. Building and Installing Python 3.5 as a package (Optional)
+### 7. (Optional) Building and installing the Python 3.5 package
 
 **Note:** Complete the steps provided in this section only if you need Python 3.5 environments and packages. Else, you can skip this section.
 
-#### 7.1 Building and installing Python 3.5
+#### 7.1 Building and installing the Python 3.5 package
 
 Complete the following steps to create the Python 3.5 recipe:
 
@@ -673,7 +675,7 @@ Complete the following steps to create the Python 3.5 recipe:
 
 2. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on IBM Linux z Systems. 
 
-3. Make a note of the version number, the URL for tgz tarball, and the MD5 value to update the `meta.yaml` file. 
+3. Make a note of the version number, the URL for tgz tarball, and the MD5 value of the Python 3.5 package. You need this information to update the `meta.yaml` file. 
 
 4. Run the following commands to create a  `meta.yaml`  file, and add some tests to it:
    
@@ -758,7 +760,7 @@ Complete the following steps to create the Python 3.5 recipe:
       license: PSF
    ```
 
-5. Run the following command to build Python 3.5 as a package:
+5. Run the following command to build the Python 3.5 package:
     
    ```shell
    conda build python-3.5 --python 3.5
@@ -768,7 +770,7 @@ Complete the following steps to create the Python 3.5 recipe:
 
 Complete the following steps to test Python 3.5 in virtual environments:
 
-1. Run the following command to create a new environment with Python 3.5 that you built in the earlier section:
+1. Run the following command to create a new environment with the Python 3.5 package that you built in the earlier section:
    
    ```shell
    conda create --name <python-3.5_env> python=3.5
@@ -798,9 +800,9 @@ Complete the following steps to test Python 3.5 in virtual environments:
    source deactivate
    ```
 
-#### 7.2 Building and installing essential Python 3.5 packages
+#### 7.2 Building and installing the essential Python 3.5 packages
 
-Complete the following steps to build and install the packages that are essential for Python 3.5:
+Complete the following steps to build and install the packages that are essential for the Python 3.5 package:
 
 1. Run the following commands to create a directory to store all the recipes:
    
@@ -809,7 +811,7 @@ Complete the following steps to build and install the packages that are essentia
    cd 35_recipes
    ```
 
-2. Complete the following steps to install the packages that are essential for Python 3.5:
+2. Complete the following steps to install the packages that are essential for the Python 3.5 package:
 
  |  Sr. no.| Step                                       | Reference topic                                              |
  | --------|:-------------------------------------------|:-------------------------------------------------------------|  
@@ -836,7 +838,7 @@ Complete the following steps to build and install the setuptools package:
    source deactivate
    ```
 
-2. Copy package to a local repository, and update the repository index:
+2. Run the following command to copy the package to a local repository, and update the repository index:
    
    ```shell
    cp /<source_root>/miniconda3/pkgs/setuptools-27.2.0-py35_0.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64/
@@ -847,7 +849,7 @@ Complete the following steps to build and install the setuptools package:
 
 Complete the following steps to build and install the pip package and its dependencies:
 
-1. Run the following commands to build wheel:
+1. Run the following commands to build the wheel package:
    
    ```shell
    conda skeleton pypi --python-version 3.5 wheel
@@ -881,7 +883,7 @@ Complete the following steps to build and install the pip package and its depend
         # syntax is module:function.  For example
    ```
 
-4. Run the following commands to add wheel to requirements:
+4. Run the following commands to add the wheel package to requirements:
    
    ```shell
    vim pip/meta.yaml
@@ -897,7 +899,7 @@ Complete the following steps to build and install the pip package and its depend
      # Python imports
    ```
 
-5. Run the following command to build pip:
+5. Run the following command to build the pip package:
    
    ```shell
    conda build pip --python 3.5
@@ -907,7 +909,7 @@ Complete the following steps to build and install the pip package and its depend
 
 Complete the following steps to build and install the NumPy package:
 
-1. Disable the installation check of the `pypi.py` file:
+1.  Run the following commands to disable the installation check in the `pypi.py` file:
    
    ```shell
    vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py
@@ -933,7 +935,7 @@ Complete the following steps to build and install the NumPy package:
    conda skeleton pypi numpy --version 1.13.0 --python-version 3.5 
    ```
 
-3. Modify `meta.yaml` file:
+3. Modify the `meta.yaml` file:
    
    ```shell
    vim numpy/meta.yaml
@@ -976,11 +978,11 @@ Complete the following steps to build and install the NumPy package:
    conda build numpy --python 3.5 
    ```
 
-### 8. Building and Installing Python 2.7 as a package (Optional)
+### 8. (Optional) Building and Installing the Python 2.7 package
 
        **Note:** Complete the steps provided in this section only if you need Python 2.7 environments and packages. Else, you can skip this section.
 
-#### 8.1 Building and installing Python 2.7
+#### 8.1 Building and installing the Python 2.7 package
 
 Complete the following steps to create the Python 2.7 recipe:
 
@@ -995,9 +997,10 @@ Complete the following steps to create the Python 2.7 recipe:
    ```shell
    cp -r conda-recipes/python/python-2.7.8 python-2.7
    ```
+
 3. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on IBM Linux z Systems.
 
-4. Make a note of the version number, the URL for tgz tarball, and the MD5 value of Python. You need these values to update the `meta.yaml` file:
+4. Make a note of the version number, the URL for tgz tarball, and the MD5 value of the Python 2.7 package. You need these values to update the `meta.yaml` file:
    
    ```shell
    vim python-2.7/meta.yaml
@@ -1043,7 +1046,7 @@ Complete the following steps to create the Python 2.7 recipe:
    import pyexpat
    ```
 
-6. Run the following command to build Python as a package:
+6. Run the following command to build the Python 2.7 package:
    
    ```shell
    conda build python-2.7 --python 2.7
@@ -1053,7 +1056,7 @@ Complete the following steps to create the Python 2.7 recipe:
 
 Complete the following steps to test Python in virtual environments:
 
-1. Run the following command to create a new environment with Python 2.7 that you built in the earlier section:
+1. Run the following command to create a new environment with the Python 2.7 pacakge that you built in the earlier section:
    
    ```shell
    conda create --name <python-2.7_env> python=2.7
@@ -1083,9 +1086,9 @@ Complete the following steps to test Python in virtual environments:
    source deactivate
    ```
 
-#### 8.2 Building and installing essential Python 2.7 packages
+#### 8.2 Building and installing the essential Python 2.7 packages
 
-Complete the following steps to build and install the packages that are essential for Python 2.7:
+Complete the following steps to build and install the packages that are essential for the Python 2.7 package:
 
 1. Run the following commands to create a directory to store all the recipes:
    
@@ -1121,18 +1124,18 @@ Complete the following steps to build and install the setuptools package:
    source deactivate
    ```
 
-2. Copy package to a local repository, and update the repository index:
+2. Run the following command to copy the package to a local repository, and update the repository index:
    
    ```shell
    cp /<source_root>/miniconda3/pkgs/setuptools-27.2.0-py27_0.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64/
    conda index /<source_root>/miniconda3/conda-bld/linux-64/
    ```
 
-##### 8.2.2  Building and installing pip package and its dependencies
+##### 8.2.2  Building and installing the pip package and its dependencies
 
 Complete the following steps to build and install the pip package and its dependencies:
 
-1. Run the following commands to build wheel:
+1. Run the following commands to build the wheel package:
    
    ```shell
    conda skeleton pypi --python-version 2.7 wheel
@@ -1166,7 +1169,7 @@ Complete the following steps to build and install the pip package and its depend
         # syntax is module:function.  For example
    ```
 
-3. Run the following command to build pip:
+3. Run the following command to build the pip package:
    
    ```shell
    conda build pip --python 2.7
@@ -1176,7 +1179,7 @@ Complete the following steps to build and install the pip package and its depend
 
 Complete the following steps to build and install the NumPy package:
 
-1. Disable the installation check of 'pypi.py' file:
+1.  Run the following commands to disable the installation check in the `pypi.py` file:
    
    ```shell
    vim /<source_root>/miniconda3/lib/python3.6/site-packages/conda_build/skeletons/pypi.py

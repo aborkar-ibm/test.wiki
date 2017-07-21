@@ -981,8 +981,8 @@ Complete the following steps to build and install the NumPy package:
    ```
 
 ## 8. (Optional) Building and Installing the Python 2.7 package
-
-       **Note:** Complete the steps provided in this section only if you need Python 2.7 environments and packages. Else, you can skip this section.
+      
+      **Note:** Complete the steps provided in this section only if you need Python 2.7 environments and packages. Else, you can skip this section.
 
 Complete the following steps to create the Python 2.7 recipe:
 
@@ -1297,6 +1297,7 @@ Complete the following steps to test the Anaconda functionality:
    ```
 
 3.  (Optional) Run the following commands to manage Pythons 3.5 environments and packages:
+    
     ** Note:** Complete this step only when Python 3.5 is installed.
     
     ```
@@ -1325,6 +1326,7 @@ Complete the following steps to test the Anaconda functionality:
     ```
 
 4. (Optional) Run the following commands to manage Pythons 2.7 environments and packages:
+   
    ** Note:** Complete this step only when Python 2.7 is installed.
    
    ```

@@ -299,7 +299,6 @@ Complete the following steps to build the system package:
    ```
 
 ## 6. Building and installing the Python 3.6 package
-
       **Note:** Miniconda 3 depends on Python 3.6. Therefore, you must build and reinstall the Python 3.6 package.
 
 Complete the following steps to create the Python 3.6 recipe:

@@ -841,6 +841,12 @@ Complete the following steps to build and install the setuptools package:
    conda index /<source_root>/miniconda3/conda-bld/linux-64/
    ```
 
+3. Run the following command to install the setuptools package in the Anaconda root environment:
+    
+   ```shell
+   conda install setuptools
+   ``` 
+
 #### 7.2.2  Building and installing pip package and its dependencies
 
 Complete the following steps to build and install the pip package and its dependencies:
@@ -1124,6 +1130,12 @@ Complete the following steps to build and install the setuptools package:
    cp /<source_root>/miniconda3/pkgs/setuptools-27.2.0-py27_0.tar.bz2 /<source_root>/miniconda3/conda-bld/linux-64/
    conda index /<source_root>/miniconda3/conda-bld/linux-64/
    ```
+
+3. Run the following command to install the setuptools package in the Anaconda root environment:
+    
+   ```shell
+   conda install setuptools
+   ``` 
 
 #### 8.2.2  Building and installing the pip package and its dependencies
 

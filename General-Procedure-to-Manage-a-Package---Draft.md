@@ -192,47 +192,48 @@ Complete the following steps to resolve the error:
    ```
 
 3. Add the missing dependencies to the `requirements` section of the `meta.yaml` file. The following are some examples of missing dependencies:
-  * building dependencies, `req1` and `req2`
-  * runtime dependencies, `req3` and `req4`
- 
-**Note:** Ensure that the dependency packages are already built in the local repository. For more information about the complete list of dependencies, see the package's home page or PyPI page.
-
-  ```shell
-  vim <package-name-recipe>/meta.yaml
-  ```
-  ```diff
-  @@ -30,9 +30,13 @@ requirements:
-   build:
-       - python
-       - setuptools
-  +    - req1
-  +    - req2
-
+   * building dependencies, `req1` and `req2`
+   * runtime dependencies, `req3` and `req4`
+   
+   **Note:** Ensure that the dependency packages are already built in the local repository. For more information about the complete list of dependencies, see the package's home page or PyPI page.
+   
+   ```shell
+   vim <package-name-recipe>/meta.yaml
+   ```
+   ```diff
+   @@ -30,9 +30,13 @@ requirements:
+    build:
+        - python
+        - setuptools
+   +    - req1
+   +    - req2
+   
      run:
-       - python
-  +    - req3
-  +    - req4
-
-   # test:
-     # Python imports
-  ```
-
-**Note:** The cause of the missing dependencies in the recipe error is not specific to IBM z Systems. You might encounter similar errors when you build packages on other platforms.
+        - python
+   +    - req3
+   +    - req4
+     
+    # test:
+      # Python imports
+   ```
+   
+   **Note:** The cause of the missing dependencies in the recipe error is not specific to IBM z Systems. You might encounter similar errors when you build packages on other platforms.
 
 ### 2.3. Verifying the package
 
 Complete the following steps to verify the package:
 1. Run the following command to search for the package in the local repository:
-
-```shell
-conda search -c file://<source_root>/miniconda3/conda-bld --override-channels <package-name>
-```
+   
+   ```shell
+   conda search -c file://<source_root>/miniconda3/conda-bld --override-channels <package-name>
+   ```
 
 2. Run the following command to install the package in a virtual environment:
-```shell
-$ conda create -n <test-env> python=<x.y>
-$ source activate <test-env>
-(<test-env>) $ conda install <package-name>
-```
+   
+   ```shell
+   $ conda create -n <test-env> python=<x.y>
+   $ source activate <test-env>
+   (<test-env>) $ conda install <package-name>
+   ```
 
 3. Test your use case in that virtual environment.

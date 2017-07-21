@@ -26,7 +26,7 @@ The following prerequisites must be met to install Miniconda for the various dis
   sudo echo "deb-src http://archive.ubuntu.com/ubuntu/ xenial main" >> /etc/apt/sources.list
   ```
   
-  To update the package index and install the build dependencies, run following `apt` commands. 
+  To update the package index and install the build dependencies, run following `apt` commands: 
   
   ```shell
   sudo apt update

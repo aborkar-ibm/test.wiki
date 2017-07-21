@@ -300,7 +300,7 @@ Complete the following steps to build the system package:
 
 ## 6. Building and installing the Python 3.6 package
 
-**Note:** Miniconda 3 depends on Python 3.6. Therefore, you must build and reinstall the Python 3.6 package.
+      **Note:** Miniconda 3 depends on Python 3.6. Therefore, you must build and reinstall the Python 3.6 package.
 
 Complete the following steps to create the Python 3.6 recipe:
 
@@ -422,7 +422,7 @@ Complete the following steps to create the Python 3.6 recipe:
 
 7. Run the following command to install the Python 3.6 package in the Anaconda root environment:
    
-   **Note:**  Regardless of the Python version that you want to use in the virtual environments, you must install Python 3.6 in the Anaconda root environment as Miniconda 3 depends on Python 3.6.
+   **Note:** Regardless of the Python version that you want to use in the virtual environments, you must install Python 3.6 in the Anaconda root environment as Miniconda 3 depends on Python 3.6.
     
    ```shell
    conda install python=3.6
@@ -672,7 +672,7 @@ Complete the following steps to build and install the NumPy package:
 
 ## 7. Building and installing the Python 3.5 package
 
-**Note:** Complete the steps provided in this section only if you need Python 3.5 environments and packages. Else, you can skip this section.
+      **Note:** Complete the steps provided in this section only if you need Python 3.5 environments and packages. Else, you can skip this section.
 
 Complete the following steps to create the Python 3.5 recipe:
 

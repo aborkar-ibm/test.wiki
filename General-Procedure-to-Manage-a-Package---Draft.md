@@ -71,7 +71,7 @@ Complete the following steps to create a build recipe:
    ```
 2. Complete any one of the following steps, based on whether the command fails or succeeds: 
     
-  * If the command succeeds, a new `<package-name>` directory is created. The directory must contain the `meta.yaml` and `build.sh` files. If the files are present in the directory, you can build the package by using the command provided later in this section.
+  * If the command succeeds, a new `<package-name>` directory is created. The directory must contain the `meta.yaml` and `build.sh` files. If the files are present in the directory, you can build the package by using the command that is provided later in this section.
     
     ```shell
     mv <package-name> <package-name-recipe>

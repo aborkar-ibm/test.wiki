@@ -71,7 +71,7 @@ Complete the following steps to create a build recipe:
    ```
 2. Complete any one of the following steps, based on whether the command fails or succeeds: 
     
-  * If the command succeeds, a new `<package-name>` directory is created. The directory must contain the `meta.yaml` and `build.sh` files. If the files are present in the directory, you can complete the steps that are provided in the [Building the package from recipe](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#22-building-the-package-from-recipe) section, and use the directory as the recipe.
+  * If the command succeeds, a new `<package-name>` directory is created. The directory must contain the `meta.yaml` and `build.sh` files. If the files are present in the directory, you can build the package by using the command provided later in this section.
     
     ```shell
     mv <package-name> <package-name-recipe>
@@ -84,9 +84,19 @@ Complete the following steps to create a build recipe:
 
      You must complete the steps that are provided in the [Troubleshooting recipe build errors](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#211-troubleshooting-recipe-build-errors) section to resolve the errors.
 
-#### 2.1.1 Troubleshooting recipe build errors
+3. Run the following command to build the package:
 
-##### 2.1.1.1 Troubleshooting Error 1: `Could not find any versions of package <package-name>`
+```shell
+conda build <package-name-recipe> --python <x.y>
+```
+If the build succeeds, then an Anaconda package is added automatically to the local repository at the following location: 
+`/<source_root>/miniconda3/conda-bld/linux-64/`.
+
+However, if errors occur, you must resolve the errors. For more information about the error messages and their resolution, see [tutorial to build a package on x86_64 machine](http://conda-test.pydata.org/docs/build_tutorials/pkgs.html) or [z fixes for special packages](linklater).
+
+### 2.2 Troubleshooting recipe build errors
+
+#### 2.1.1 Troubleshooting Error 1: `Could not find any versions of package <package-name>`
 
 **Problem**
 
@@ -103,7 +113,7 @@ Complete any one of the following steps to create a recipe:
 * [Approach 1 - Creating a recipe by using Anaconda package tarball](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#approach-1---creating-a-recipe-by-using-anaconda-package-tarball)
 * [Approach 2 - Creating a recipe by using conda-recipe repo](https://github.com/aborkar-ibm/test/wiki/General-Procedure-to-Manage-a-Package---Draft#approach-2---creating-a-recipe-by-using-conda-recipe-repo)
 
-###### **Approach 1 - Creating a recipe by using Anaconda package tarball**
+##### **Approach 1 - Creating a recipe by using Anaconda package tarball**
 
 To create a recipe by using the Anaconda package tarball, complete the following steps:
 
@@ -137,7 +147,7 @@ To create a recipe by using the Anaconda package tarball, complete the following
      $ mv recipe <package-name-recipe>
     ```
 
-###### **Approach 2 - Creating a recipe by using conda-recipe repo**
+##### **Approach 2 - Creating a recipe by using conda-recipe repo**
 
  If the recipe exists at https://github.com/conda/conda-recipes, you must use the recipe:
 
@@ -145,7 +155,7 @@ To create a recipe by using the Anaconda package tarball, complete the following
        cp -r conda-recipes/path/to/<package-name> <package-name-recipe>
   ```
 
-##### 2.1.1.2 Troubleshooting Error 2: `command failed: /<source_root>/miniconda3/conda-bld/...`
+#### 2.1.2 Troubleshooting Error 2: `command failed: /<source_root>/miniconda3/conda-bld/...`
 
 **Problem**
 
@@ -208,18 +218,6 @@ Complete the following steps to resolve the error:
   ```
 
 **Note:** The cause of the missing dependencies in the recipe error is not specific to IBM z Systems. You might encounter similar errors when you build packages on other platforms.
-
-### 2.2. Building the package from recipe
-
-Run the following command to build the package:
-
-```shell
-conda build <package-name-recipe> --python <x.y>
-```
-If the build succeeds, then an Anaconda package is added automatically to the local repository at the following location: 
-`/<source_root>/miniconda3/conda-bld/linux-64/`.
-
-However, if errors occur, you must resolve the errors. For more information about the error messages and their resolution, see [tutorial to build a package on x86_64 machine](http://conda-test.pydata.org/docs/build_tutorials/pkgs.html) or [z fixes for special packages](linklater).
 
 ### 2.3. Verifying the package
 

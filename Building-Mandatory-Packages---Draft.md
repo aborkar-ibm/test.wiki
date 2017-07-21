@@ -297,13 +297,13 @@ Complete the following steps to create the Python 3.6 recipe:
    ```shell
    cp -r conda-recipes/python/python-3.5 python-3.6
    ```
-2. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on IBM Linux z Systems. To check the availablility of Python versions, see [Building Python](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python). 
+2. Go to https://www.python.org/downloads/source/, and find the version of Python that is required and verified on IBM Linux z Systems. To check the availability of Python versions, see [Building Python](https://github.com/linux-on-ibm-z/docs/wiki/Building-Python). 
 
 3. Make a note of the version number, the URL for tgz tarball, and the MD5 value of the Python 3.6 package. You need this information to update the `meta.yaml` file.  
 
 4. Run the following commands to create a `meta.yaml` file, and add some tests to it: 
 
-   **Note:** These instruction use Python version 3.6.1 as an example. 
+   **Note:** These instructions use Python version 3.6.1 as an example. 
    
    ```shell
    vim python-3.6/meta.yaml
@@ -675,7 +675,7 @@ Complete the following steps to create the Python 3.5 recipe:
 
 4. Run the following commands to create a  `meta.yaml`  file, and add some tests to it:
    
-   **Note:** These instruction use Python version 3.5.3 as an example.
+   **Note:** These instructions use Python version 3.5.3 as an example.
    
    ```shell
    vim python-3.5/meta.yaml
@@ -847,7 +847,7 @@ Complete the following steps to build and install the setuptools package:
    conda install setuptools
    ``` 
 
-#### 7.2.2  Building and installing pip package and its dependencies for Python 3.5
+#### 7.2.2  Building and installing the pip package and its dependencies for Python 3.5
 
 Complete the following steps to build and install the pip package and its dependencies:
 
@@ -1056,7 +1056,7 @@ Complete the following steps to create the Python 2.7 recipe:
 
 Complete the following steps to test Python in virtual environments:
 
-1. Run the following command to create a new environment with the Python 2.7 pacakge that you built in the earlier section:
+1. Run the following command to create a new environment with the Python 2.7 package that you built in the earlier section:
    
    ```shell
    conda create --name <python-2.7_env> python=2.7

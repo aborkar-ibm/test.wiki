@@ -64,7 +64,7 @@ Complete the following steps to install an Anaconda package:
 
 Complete the following steps to create a build recipe:
 
-1. Run the following command to automatically create a recipe for the package:
+1. Run the following command to create a recipe for the package:
 
    ```shell
    conda skeleton pypi --python-version <x.y> <package-name>

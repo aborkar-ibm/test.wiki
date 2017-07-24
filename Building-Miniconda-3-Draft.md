@@ -90,7 +90,7 @@ You must build Python 3.6.1 in the `/<source_root>/` directory. For more informa
 
 You must modify `Miniconda3-4.3.21-Linux-s390x.sh` installation script such that it runs on s390x platform. You must also modify several dependencies that are contained within the `.tar` file that is attached to the installation script. 
 
-As the `.tar` file modification is a complex task, you must modify the dependencies at some points during the execution of the installation script. You must use the Vim editor to modify the dependencies. The following modifications disable the size checker, and replace and alternate the x86_64 binary files.
+As the `.tar` file modification is a complex task, you must modify the dependencies at some points during the execution of the installation script. The following modifications disable the size checker, and replace and alternate the x86_64 binary files.
 
 **Note:** The installer locates the `.tar` file by using the line number. Therefore, you must not add or delete lines in the installation shell script. 
 

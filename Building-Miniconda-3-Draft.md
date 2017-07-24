@@ -192,7 +192,7 @@ Complete the following steps to start the Miniconda installation and modify the 
    lib/python3.6/abc.py
    ```
 
-5. Save the changes, and run the `:wq` command to close the Vim editor.
+5. Run the `:wq` command to save and close the Vim editor.
 
 6. Another Vim interface opens and displays the content of the `/<source_root>/miniconda3/pkgs/.install.py` file. Make the following changes to the `.install.py` file:
    

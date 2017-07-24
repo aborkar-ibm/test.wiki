@@ -94,12 +94,8 @@ As the `.tar` file modification is a complex task, you must modify the dependenc
 
 **Note:** The installer locates the `.tar` file by using the line number. Therefore, you must not add or delete lines in the installation shell script. 
 
-The following code snippet shows the modifications that you must make to the `Miniconda3-4.3.21-Linux-s390x.sh` installation script by using the Vim editor:
+The following code snippet shows the modifications that you must make to the `Miniconda3-4.3.21-Linux-s390x.sh` installation script:
 
-```shell
-cd /<source_root>/
-vim Miniconda3-4.3.21-Linux-s390x.sh
-```
 ```diff
 @@ -56,12 +56,12 @@ Installs Miniconda3 4.3.21
      esac

@@ -123,6 +123,7 @@ _**Note:** Ensure that `/usr/local/lib` has sufficient user permissions._
 	cd /<source_root>/
 	git clone https://github.com/java-native-access/jna.git
 	cd jna
+	git checkout 4.2.1
     ant native       #Java should be installed and JAVA_HOME should be set properly
     ant jar          #to execute these steps
 	

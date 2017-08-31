@@ -1,7 +1,7 @@
 # Building DC/OS
 DC/OS is a distributed operating system which is based on the distributed systems kernel of Apache Mesos. It allows the user to manage several systems and their resources automatically including the process management as well as scheduling thereby making the management of distributed services a lot easier and simpler.
 
-DCOS 1.8 has been successfully built on Linux on IBM Z at the time of creation of this document. Following instructions can be used on RHEL 7.3.
+DCOS 1.8 has been successfully built and verified on Linux on IBM Z at the time of creation of these build instructions. Following instructions can be used on RHEL 7.3.
 
 Please note that the following instructions are just for reference. Since this is not the latest version of DC/OS, you might face issues like failures while downloading some packages which might have been outdated by the time.
 
